@@ -200,7 +200,6 @@ export const ExplorerPane: React.FC<ExplorerPaneProps> = ({
               }}
               onMouseEnter={() => onHoverNode(node.id)}
               onMouseLeave={() => onHoverNode(null)}
-              title={`${node.qualifiedName} (${node.kind}) — double-click containers to drill · right-click for actions`}
             >
               {hasChildren ? (
                 <button
@@ -224,16 +223,15 @@ export const ExplorerPane: React.FC<ExplorerPaneProps> = ({
               {stepNum !== undefined && !isTethered ? (
                 <span
                   className={`tree-badge ${isCriticalPathActive ? 'step-critical' : 'step'}`}
-                  title={`${isCriticalPathActive ? 'Critical Path' : 'Circuit'} step #${stepNum}`}
                 >
                   {stepNum}
                 </span>
               ) : !isTethered && node.isDominator ? (
-                <span className="tree-badge dom" title="Mandatory dominator spine concept">
+                <span className="tree-badge dom">
                   spine
                 </span>
               ) : !isTethered && node.metrics.fanIn > 0 ? (
-                <span className="tree-badge metric" title={`Fan-in: ${node.metrics.fanIn}`}>
+                <span className="tree-badge metric">
                   {node.metrics.fanIn}
                 </span>
               ) : null}

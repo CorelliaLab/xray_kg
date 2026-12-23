@@ -671,9 +671,6 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                     onJumpToGhost(ghost);
                   }}
                 >
-                  <title>
-                    External {isPrereqLeft ? 'Prerequisite' : 'Parent / Unlocks'}: {ghost.node.qualifiedName} — Click to jump there
-                  </title>
                   <rect width={pos.width} height={pos.height} className="ghost-card" />
                   <circle
                     cx={isPrereqLeft ? pos.width : 0}
@@ -764,10 +761,6 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                   onMouseEnter={() => onHoverNode(node.id)}
                   onMouseLeave={() => onHoverNode(null)}
                 >
-                  <title>
-                    {node.qualifiedName} ({formatNodeSublabel(node)} · {node.metrics.fanOut} prereq → unlocks {node.metrics.fanIn})
-                    {drillable ? ' — Double-click to drill · Right-click for actions' : ' — Right-click for actions'}
-                  </title>
                   <rect width={pos.width} height={pos.height} className="schematic-card" />
                   <rect x={0} y={0} width={5.5} height={pos.height} rx={2.5} fill={fill} />
                   <circle

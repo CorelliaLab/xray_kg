@@ -2092,33 +2092,52 @@ select {
   box-shadow: 0 1px 4px rgba(21, 25, 31, 0.09);
 }
 
-.view-tab-sep {
-  width: 1px;
-  height: 18px;
-  background: var(--border-strong);
-  margin: 0 3px;
-  opacity: 0.7;
+.major-action-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: all 140ms var(--ease-out);
 }
 
-.view-tab-hologram {
-  color: var(--critical-deep);
+.major-action-btn:hover {
+  border-color: var(--ink-muted);
+  background: var(--bg-pane);
 }
 
-.view-tab-hologram:hover {
+.major-action-hologram {
   background: var(--critical-soft);
+  border-color: rgba(91, 61, 245, 0.36);
   color: var(--critical-deep);
 }
 
-.view-tab-hologram.active {
+.major-action-hologram:hover {
+  background: #e5e0ff;
+  border-color: var(--critical);
+  color: var(--critical-deep);
+}
+
+.major-action-hologram.active {
   background: var(--critical);
   color: #ffffff;
   border-color: var(--critical-deep);
   box-shadow: 0 2px 8px rgba(91, 61, 245, 0.28);
 }
 
-.view-tab-hologram.minimized {
+.major-action-hologram.minimized {
   background: var(--critical-soft);
-  border-color: rgba(91, 61, 245, 0.42);
+  border-color: var(--critical);
   color: var(--critical-deep);
 }
 
@@ -2126,13 +2145,13 @@ select {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(91, 61, 245, 0.12);
+  background: rgba(91, 61, 245, 0.14);
   color: var(--critical-deep);
 }
 
-.view-tab-hologram.active .view-tab-count {
+.major-action-hologram.active .view-tab-count {
   background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
@@ -2145,7 +2164,17 @@ select {
   box-shadow: 0 0 0 2px #ffffff;
 }
 
-.view-tab-xml.active {
+.major-action-xml {
+  color: var(--ink-primary);
+}
+
+.major-action-xml:hover {
+  border-color: var(--depth-0);
+  color: var(--depth-0);
+  background: #f5f9f9;
+}
+
+.major-action-xml.active {
   background: #1d2935;
   color: #ffffff;
   border-color: #151e27;

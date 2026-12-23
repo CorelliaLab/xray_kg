@@ -24,7 +24,7 @@
 
 ## Streamlined Educational Schematic UI
 
-- **Header:** Primary workspace switcher in the center (**Schematic · Metrics List · Holograms (3) · XML Sitemap**) separated cleanly from secondary map overlay toggles on the right (**Overlays: Tethers `T` · Spine `D`**).
+- **Header:** **`Schematic | Catalog`** view switcher alongside standalone **`Holograms (3)`** and **`Export XML`** buttons in the center, separated cleanly from secondary map overlay toggles on the right (**Overlays: Tethers `T` · Spine `D`**).
 - **Two-Row Subbar:** Full-width semantic-zoom **Breadcrumbs** on row 1; wrapping **Paths** strip (`Clear`, Royal Violet **Critical Path**, and all 6 Emerald sub-circuits) on row 2 so nothing is clipped.
 - **Educational Schematic Canvas (Center):** Partitioned ELK Layered diagram flowing **left-to-right from Child/Foundations (`L4`) → Parent/Horizon (`L0`)** with arrows pointing from prerequisites into the concepts they unlock. Subtle rounded-corner background watermark boxes mark **Start · Foundations (`L4`)** on the left and **Proxima VIII · Project Scope (`L1 → L0`)** on the right so project boundaries stay unmistakable.
 - **Concept Inspector (Left) & Concept Sitemap (Right):** Swapped panel layout paired with mirrored Altium tethers. The Left Inspector holds twin status pills, context-aware **Hologram** launch, **Critical Path Study Order (`1 → 18`)**, clickable **Primary Sources**, **Joints** (`Prerequisites → Unlocks`), and **Grounded Source** Markdown preview with **`Open in new tab`**.

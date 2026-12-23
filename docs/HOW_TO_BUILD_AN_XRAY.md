@@ -30,7 +30,7 @@ Every faithful X-Ray MUST satisfy all seven requirements:
 2. **Strict Containment Ontology Separated from Typed Flow Edges:** Every node has exactly one canonical parent forming a tree (`workspace → package → file → type → callable → state`), while directed dependency/prerequisite edges live at the finest resolved grain.
 3. **Multi-Level Abstraction with Deterministic Edge Lifting & Semantic Zoom:** Show **one stratum at a time** (Layers ↔ Concepts ↔ Drilled Container ↔ Isolated Path Concepts), automatically rolling up fine-grained edges onto visible ancestors, with a full-width breadcrumb bar and **Ghost Boundary Ports** (`Upstream Concepts` on the left, `Prerequisites` on the right) whenever drilled inside a container.
 4. **Altium OutJob Cross-Pane Vector Tethers (`T` hotkey, ON by default):** A full-viewport `pointer-events: none` SVG layer physically drawing crisp routed dogleg leader lines with numbered gutter badges (`1`, `2`, `3`...) from Left Explorer rows across the pane divider straight to their matching Schematic nodes—colored Royal Violet when the Layer 3 Critical Path is active and Surgical Emerald for sub-circuits.
-5. **Two Focused Views + Interactive Intuition Holograms:** (a) **Schematic** (default — ELK Layered left-to-right orthogonal blocks with port pins and a compact single-row bottom-left legend) and (b) **Metrics List** (sortable structural table), paired with **Intuition Holograms** (real-time interactive sculptures collapsing reconverging diamonds; see [`HOW_TO_BUILD_HOLOGRAMS.md`](HOW_TO_BUILD_HOLOGRAMS.md)). *Do not add a Constellation view.*
+5. **Two Focused Views + Interactive Intuition Holograms:** (a) **Schematic** (default — ELK Layered left-to-right orthogonal blocks with port pins and a compact single-row bottom-left legend) and (b) **Catalog** (sortable structural metrics table), paired with **Intuition Holograms** (real-time interactive sculptures collapsing reconverging diamonds; see [`HOW_TO_BUILD_HOLOGRAMS.md`](HOW_TO_BUILD_HOLOGRAMS.md)). *Do not add a Constellation view.*
 6. **Layer 3 Critical Path, Sub-Circuits, Dominator Spine & Bottom-Up Study Order:** Dedicated wrapping **Paths** row below the breadcrumbs so every path pill stays visible; activating a path dims unrelated nodes, animates flow pulses, numbers nodes sequentially, syncs numbered Altium tethers, and displays a bottom-up **Study Order** (foundational leaves → dominator hinges → horizon target).
 7. **Grounded Left Inspector + Right-Click Context Menu:** Left pane starts scrolled cleanly at the top, shows twin-frontier/spine badges, context-aware **Hologram** launcher, 4 structural metrics (`Centrality`, `Hinge`, `Prereqs`, `Unlocks`), Study Order, clickable **Primary Sources**, clickable **Joints** (`Prerequisites → Unlocks`), **Grounded Source** preview with **`Open in new tab`**, and **Copy Agent Pack**. Right-clicking any Schematic or Sitemap node exposes **Hologram**, **Drill Inside**, expandable **Joints**, **Primary Sources**, **Open Note**, and **Copy Agent Pack** directly on the spot.
 
@@ -96,7 +96,7 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
 
 ### Forbidden Visual Anti-Patterns (DO NOT DO THESE)
 - **NO Constellation / force-directed hairball view** — Schematic orthogonal layout is clearer for prerequisite DAGs and diamonds.
-- **NO cluttered header** — omit `"DETERMINISTIC"`, dataset selector dropdowns, and `"Try Your Code"` upload modals. Keep **Schematic · Metrics List · Holograms · XML Sitemap** promoted as primary views, separate from lightweight **Overlays** (`Tethers`, `Spine`).
+- **NO cluttered header** — omit `"DETERMINISTIC"`, dataset selector dropdowns, and `"Try Your Code"` upload modals. Use a **`Schematic | Catalog`** view switcher plus standalone **`Holograms`** and **`Export XML`** buttons in the center, separate from lightweight **Overlays** (`Tethers`, `Spine`).
 - **NO redundant bottom summary panel under the canvas** — keep the full vertical viewport for the Schematic; place Primary Sources and notes in the Left Inspector.
 - **NO dark-mode neon UI or grid-line backgrounds** — use the calm radial paper ground `#f8f7f3`.
 - **NO clipped single-line circuit strips** — place breadcrumbs on Row 1 and wrap Paths/Circuits cleanly across Row 2 (`flex-wrap: wrap`).
@@ -110,7 +110,7 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
 +---------------------------------------------------------------------------------------------------+
 | TOPBAR (52px, #ffffff, 1px bottom border #e5e2d9)                                                 |
 | [Icon] X-Ray | 32 concepts · 212 bones · 224 joints                                               |
-|   [ Schematic | Metrics List  |  ✦ Holograms 3 | </> XML Sitemap ]   Overlays: [Tethers T][Spine D]
+|   [ Schematic | Catalog ]  [ ✦ Holograms 3 ]  [ </> Export XML ]      Overlays: [Tethers T][Spine D]
 +---------------------------------------------------------------------------------------------------+
 | SUBBAR ROW 1 (Breadcrumbs — full width): [Home Root] > [Layer] > [Concept]                        |
 | SUBBAR ROW 2 (Paths — flex-wrap): PATHS (7): [Clear] [★ Critical Path] [Circuit 1] [Circuit 2]... |
@@ -269,17 +269,17 @@ Re-measure on `requestAnimationFrame` whenever pan/zoom, layout, Explorer scroll
 
 ---
 
-## 7. Graph Layout & Visual Encoding (Schematic + Metrics List + Holograms)
+## 7. Graph Layout & Visual Encoding (Schematic + Catalog + Holograms)
 
 Reference implementation: [`web/src/engine/layout.ts`](../web/src/engine/layout.ts) and [`web/src/components/GraphCanvas.tsx`](../web/src/components/GraphCanvas.tsx).
 
 ### Mode 1: Schematic (Default — ELK Layered Orthogonal Flow)
-- Use `elkjs` with `elk.algorithm: 'layered'`, `elk.direction: 'RIGHT'`, `elk.edgeRouting: 'ORTHOGONAL'`, `elk.layered.nodePlacement.strategy: 'NETWORK_SIMPLEX'`, `elk.layered.crossingMinimization.strategy: 'LAYER_SWEEP'`.
-- Pin Ghost In-Ports with `'elk.layered.layering.layerConstraint': 'FIRST'` and Ghost Out-Ports with `'LAST'`.
-- Render crisp white rounded module cards (`196×58px`, `rx=8`) with a `5.5px` left depth color bar, left/right schematic port pin circles (`r=3.5`), monospace title, twin-frontier/role subtitle, violet (Critical Path) or emerald (sub-circuit) step badge or ochre `SPINE` tag, and rounded-corner orthogonal routed edges (`radius = 7px`).
-- Bottom-left legend displays ONLY the single compact row (`Critical Path · Sub-Circuit · Spine · Dbl-click to drill`).
+- Use `elkjs` with `elk.algorithm: 'layered'`, `elk.direction: 'RIGHT'`, `elk.edgeRouting: 'ORTHOGONAL'`, `elk.partitioning.activate: 'true'`, `elk.layered.nodePlacement.strategy: 'NETWORK_SIMPLEX'`, `elk.layered.crossingMinimization.strategy: 'LAYER_SWEEP'`.
+- Route edges from child/prerequisite (`e.target`) → parent/horizon (`e.source`), placing Ghost Prerequisites on the left and Ghost Unlocks/Parents on the right.
+- Render crisp white rounded module cards (`196×58px`, `rx=8`) with a `5.5px` left depth color bar, left/right schematic port pin circles (`r=3.5`), monospace title, twin-frontier/role subtitle, violet (Critical Path) or emerald (sub-circuit) step badge or ochre `SPINE` tag, rounded-corner orthogonal routed edges (`radius = 7px`), and zero native `<title>` hover tooltips on nodes.
+- Bottom-left legend displays ONLY the single compact row (`Critical Path · Sub-Circuit · Spine · Dbl-click drill · Right-click menu`).
 
-### Mode 2: Metrics List
+### Mode 2: Catalog
 - Sortable sticky-header table with stratum filter pills (`Files`, `Callables`, `Types`, `Packages`, `All Bones`).
 - Columns: `Component`, `Role (+ spine badge)`, `Centrality`, `Hinge`, `Fan-In`, `Fan-Out`, `Depth`, `Circuits`, `LOC`, plus `Drill` action button.
 
@@ -312,7 +312,7 @@ Read docs/HOW_TO_BUILD_AN_XRAY.md, docs/HOW_TO_BUILD_HOLOGRAMS.md, and AGENTS.md
 Build an X-Ray Knowledge Map for <YOUR TWIN / HORIZON>.
 - Emit deterministic X-Ray IR v1 JSON (schema/xray-ir.schema.json) + companion extras (primary sources & Hologram bindings).
 - Keep the streamlined educational Schematic-first UI:
-  1. Clean header: X-Ray + stats | Primary Views [Schematic | Metrics List | Holograms (N) | XML Sitemap] | Overlays [Tethers T] [Spine D] (NO Constellation view, NO dataset dropdown, NO "DETERMINISTIC" label, NO "Try Your Code" button).
+  1. Clean header: X-Ray + stats | [Schematic | Catalog] [Holograms (N)] [Export XML] | Overlays [Tethers T] [Spine D] (NO Constellation view, NO node hover tooltips, NO dataset dropdown, NO "DETERMINISTIC" label, NO "Try Your Code" button).
   2. Two-row subbar: full-width breadcrumbs on row 1; wrapping Paths/Circuits on row 2 (Royal Violet Layer 3 Critical Path + Emerald sub-circuits).
   3. Educational 3-pane layout: Left Concept Inspector | Full-height ELK Schematic flowing left-to-right from Child/Foundations (L4) -> Parent/Horizon (L0) with rounded-corner background watermark boxes framing Foundations and Target Project Scope | Right Concept Sitemap with mirrored Altium tethers.
   4. Left Inspector with context-aware Hologram launcher, bottom-up Study Order, clickable Primary Sources, Prereq/Unlock Joints, and Grounded Source with "Open in new tab".
@@ -328,8 +328,8 @@ Verify every item in the Verification Checklist in a real browser before finishi
 
 An agent implementing or modifying X-Ray KG MUST verify all items visually and functionally:
 
-- [ ] **Header Hierarchy & Two-Row Subbar:** Center primary view bar promotes `Schematic | Metrics List | Holograms (N) | XML Sitemap`; right-side `Overlays` holds lighter `Tethers [T]` and `Spine [D]` toggles. Row 1 shows full-width breadcrumbs; Row 2 wraps ALL path pills cleanly with zero clipping.
-- [ ] **Educational Progression & Project Watermark:** ELK Schematic places `L4` Foundations on the LEFT and `L1 → L0` Target Project on the RIGHT with arrows pointing `Child/Prereq → Parent/Horizon`, framed by subtle rounded-corner background watermark boxes (`START · FOUNDATIONS` and `PROJECT SCOPE`).
+- [ ] **Header Hierarchy & Two-Row Subbar:** Center header has `[Schematic | Catalog]` view switcher alongside standalone `Holograms (N)` and `Export XML` buttons; right-side `Overlays` holds lighter `Tethers [T]` and `Spine [D]` toggles. Row 1 shows full-width breadcrumbs; Row 2 wraps ALL path pills cleanly with zero clipping.
+- [ ] **Educational Progression & Project Watermark:** ELK Schematic places `L4` Foundations on the LEFT and `L1 → L0` Target Project on the RIGHT with arrows pointing `Child/Prereq → Parent/Horizon`, framed by subtle rounded-corner background watermark boxes (`START · FOUNDATIONS` and `PROJECT SCOPE`), with zero native hover tooltips on nodes.
 - [ ] **Swapped Panels & Mirrored Altium Tethers:** Concept Inspector sits on the LEFT, Concept Sitemap on the RIGHT, with numbered Altium leader lines routing cleanly from the right Sitemap seam to Schematic cards and HUD pills floating cleanly above tethers (`z-index: 50 > 45`).
 - [ ] **Ghost Boundary Ports & Drill-Down:** Double-clicking any concept drills inside cleanly with left `Prerequisites (Foundations)` and right `Unlocks / Parents` Ghost Boundary Ports.
 - [ ] **Interactive Holograms & Textbook-Bookmark Peeking:** All Hologram tabs render cleanly at 60fps; clicking any attached concept chip (or `Peek Map`) minimizes the Hologram into the top bookmark bar (`Return to Hologram ↩`) while preserving slider/simulation state.

@@ -64,9 +64,9 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
       </div>
 
-      {/* Primary Workspace Views: Schematic, Metrics List, Holograms, XML Sitemap */}
+      {/* Primary View Switcher (Schematic | Catalog) + Prominent Action Buttons (Holograms, Export XML) */}
       <div className="topbar-center">
-        <nav className="primary-views-bar" role="tablist" aria-label="Primary workspaces">
+        <div className="primary-views-bar" role="tablist" aria-label="Map view">
           <button
             id="mode-schematic"
             type="button"
@@ -87,46 +87,40 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-selected={isListActive}
             className={`view-tab ${isListActive ? 'active' : ''}`}
             onClick={() => onChangeViewMode('list')}
-            title="Sortable structural metrics table"
+            title="Sortable concept catalog and structural metrics table"
           >
             <Table2 size={14} />
-            <span>Metrics List</span>
+            <span>Catalog</span>
           </button>
+        </div>
 
-          <span className="view-tab-sep" aria-hidden="true" />
+        <button
+          id="open-holograms-btn"
+          type="button"
+          className={`major-action-btn major-action-hologram ${isHologramActive ? 'active' : ''} ${isHologramMinimized ? 'minimized' : ''}`}
+          onClick={onOpenHolograms}
+          title={
+            isHologramMinimized
+              ? 'Resume your paused Intuition Hologram right where you left off'
+              : 'Open the interactive Intuition Holograms collapsing this knowledge map into 3 physical sculptures'
+          }
+        >
+          <Sparkles size={14} />
+          <span>Holograms</span>
+          <span className="view-tab-count">{hologramCount}</span>
+          {isHologramMinimized && <span className="view-tab-dot" aria-label="Hologram paused" />}
+        </button>
 
-          <button
-            id="open-holograms-btn"
-            type="button"
-            role="tab"
-            aria-selected={isHologramActive}
-            className={`view-tab view-tab-hologram ${isHologramActive ? 'active' : ''} ${isHologramMinimized ? 'minimized' : ''}`}
-            onClick={onOpenHolograms}
-            title={
-              isHologramMinimized
-                ? 'Resume your paused Intuition Hologram right where you left off'
-                : 'Open the interactive Intuition Holograms workspace collapsing this map into 3 physical sculptures'
-            }
-          >
-            <Sparkles size={14} />
-            <span>Holograms</span>
-            <span className="view-tab-count">{hologramCount}</span>
-            {isHologramMinimized && <span className="view-tab-dot" aria-label="Hologram paused" />}
-          </button>
-
-          <button
-            id="open-xml-btn"
-            type="button"
-            role="tab"
-            aria-selected={xmlModalOpen}
-            className={`view-tab view-tab-xml ${xmlModalOpen ? 'active' : ''}`}
-            onClick={onOpenXmlModal}
-            title="Inspect & export the canonical X-Ray IR v1 XML / JSON Sitemap Ontology"
-          >
-            <Code2 size={14} />
-            <span>XML Sitemap</span>
-          </button>
-        </nav>
+        <button
+          id="open-xml-btn"
+          type="button"
+          className={`major-action-btn major-action-xml ${xmlModalOpen ? 'active' : ''}`}
+          onClick={onOpenXmlModal}
+          title="Inspect & export the canonical X-Ray IR v1 XML / JSON Sitemap"
+        >
+          <Code2 size={14} />
+          <span>Export XML</span>
+        </button>
       </div>
 
       {/* Secondary Map Overlay Toggles */}
