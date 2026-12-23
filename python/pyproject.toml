@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xray-code"
+version = "0.1.0"
+description = "100% deterministic structural X-Ray for software: sitemap ontology, lifted dependency graphs, dominator spines, and automatic information-flow circuits."
+readme = "../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+xray = "xray.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

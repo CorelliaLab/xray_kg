@@ -1,0 +1,1302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xray-map version="1.0" id="proxima_viii_kg" name="Proxima VIII · BSEE Knowledge Map" domain="knowledge-graph" language="Markdown KG" extractor="KGMarkdownExtractor (Proxima VIII × BSEE Twin)">
+  <stats files="32" nodes="212" edges="224" circuits="7" loc="959">Layer 2 prerequisite knowledge graph expanding Proxima Volume VIII ('Can We Let Go?') down 4 layers to sophomore BSEE foundations via a faux BSEE digital twin, with the Layer 3 Critical Path highlighted.</stats>
+  <sitemap>
+    <node id="kg:root" name="Proxima VIII · BSEE Knowledge Map" kind="workspace" role="root" loc="959" fanIn="0" fanOut="0" pagerank="0.000" betweenness="0.000">
+      <summary>Layer 2 prerequisite knowledge graph expanding Proxima Volume VIII ('Can We Let Go?') down 4 layers to sophomore BSEE foundations via a faux BSEE digital twin, with the Layer 3 Critical Path highlighted.</summary>
+      <node id="pkg:L0_horizon" name="L0 · Horizon (Proxima VIII)" kind="package" role="entrypoint" loc="83" fanIn="0" fanOut="2" pagerank="0.253" betweenness="0.000" depth="0">
+        <summary>Target conclusions of Project Proxima Volume VIII ('Can We Let Go?'): open-loop proof-of-existence, closed-loop robustness, and finite withdrawal.</summary>
+        <node id="file:h0_can_we_let_go" name="Can We Let Go? (Horizon)" kind="file" role="entrypoint" loc="29" fanIn="0" fanOut="8" pagerank="0.201" betweenness="0.000" depth="0" path="kg/concepts/h0_can_we_let_go.md" span="1-29" community="comm:1">
+          <summary>Proxima VIII verdict: a 50 kg gravitational machine can deliver a free particle 60 cm in 60 h and withdraw cleanly — open-loop works for one exact initial state (PPPP), while robust 50/50 quiet delivery requires closed-loop sensing and physical withdrawal.</summary>
+          <node id="concept:h0_can_we_let_go" name="Can We Let Go? (Horizon)" kind="callable" role="entrypoint" loc="18" fanIn="0" fanOut="12" pagerank="0.201" betweenness="0.000" depth="0" path="kg/concepts/h0_can_we_let_go.md" span="1-18" community="comm:1">
+            <signature>[horizon] L0 · Horizon (Proxima VIII)</signature>
+            <summary>Proxima VIII verdict: a 50 kg gravitational machine can deliver a free particle 60 cm in 60 h and withdraw cleanly — open-loop works for one exact initial state (PPPP), while robust 50/50 quiet delivery requires closed-loop sensing and physical withdrawal.</summary>
+          </node>
+          <node id="sec:h0_can_we_let_go:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_can_we_let_go.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Starting from Volume VIII's headline question: how can a 50 kg carriage use only gravity to pick up a free particle, carry it 60 cm, let go, and leave it behind without dragging it back — and why does open-loop fail in p</summary>
+          </node>
+          <node id="sec:h0_can_we_let_go:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="8" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_can_we_let_go.md" span="11-18" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Think of this like building a contactless magnetic or electrostatic tweezers, except gravity has only one sign of 'charge' (mass is always positive) and you cannot turn it off with a switch.</summary>
+          </node>
+          <node id="sec:h0_can_we_let_go:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_can_we_let_go.md" span="20-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Course &amp; Budget (`MONOGRAPH-VIII.md` §0):** `M = 50 kg`, `60 cm` travel in `60 h`, bore clearance `&gt;= 8 cm`, carrying 100% of 3D gravity from loading through `+24 h` post-release.</summary>
+          </node>
+          <node id="sec:h0_can_we_let_go:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_can_we_let_go.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>This is pure classical Newtonian gravity in an extreme drag-free micro-g environment (`|a_bg| &lt; 2.7 × 10⁻¹² m/s²`, matching LISA Pathfinder rather than an Earth lab where vertical gravity gradient is `~3,080 E`). No rela</summary>
+          </node>
+        </node>
+        <node id="file:h0_open_vs_closed_verdict" name="Open-Loop Fragility vs. Feedback" kind="file" role="entrypoint" loc="25" fanIn="1" fanOut="4" pagerank="0.224" betweenness="0.093" depth="0" path="kg/concepts/h0_open_vs_closed_verdict.md" span="1-25" community="comm:1">
+          <summary>Explains the central P8C–P8D contrast: open-loop Hamiltonian trapping preserves phase-space area (0.9999x) and fails 0/50 held-out trials at 156 E tide, whereas optical closed-loop feedback exports entropy for 51,437x compression, &lt;0.01 E tide, and 50/50 delivery.</summary>
+          <node id="concept:h0_open_vs_closed_verdict" name="Open-Loop Fragility vs. Feedback" kind="callable" role="entrypoint" loc="15" fanIn="1" fanOut="8" pagerank="0.224" betweenness="0.093" depth="0" path="kg/concepts/h0_open_vs_closed_verdict.md" span="1-15" community="comm:1">
+            <signature>[horizon] L0 · Horizon (Proxima VIII)</signature>
+            <summary>Explains the central P8C–P8D contrast: open-loop Hamiltonian trapping preserves phase-space area (0.9999x) and fails 0/50 held-out trials at 156 E tide, whereas optical closed-loop feedback exports entropy for 51,437x compression, &lt;0.01 E tide, and 50/50 delivery.</summary>
+          </node>
+          <node id="sec:h0_open_vs_closed_verdict:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_open_vs_closed_verdict.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why did the open-loop 3-ring Paul trap pass all four targets on the nominal run yet collapse to 0/50 on held-out Monte Carlo trials — and how does optical feedback simultaneously make the ride 10,000x quieter?</summary>
+          </node>
+          <node id="sec:h0_open_vs_closed_verdict:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_open_vs_closed_verdict.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>In ML terms, open-loop `B4-W1` is severely **overfit to one training trajectory**: it hits `(1.02 mm, 0.013 µm/s)` by timing two braking kicks to sub-minute precision on a razor-thin saddle point. Evaluate it on 50 held-</summary>
+          </node>
+          <node id="sec:h0_open_vs_closed_verdict:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_open_vs_closed_verdict.md" span="17-21" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Single-Parameter Cliffs (`P8D.1`):** Shifting Pulse 2 start by just `±120 s` (`0.04%` of 76 h) blows 24 h drift from `1.97 mm` to `18.6–19.0 mm`. Drive frequency error `±0.10%` → `25.0 mm`; initial offset `±0.50 mm` </summary>
+          </node>
+          <node id="sec:h0_open_vs_closed_verdict:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_open_vs_closed_verdict.md" span="23-25" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>As `PAPERS_TO_CODE.md` notes for §4.2, the Monte Carlo comparison changes both the hardware geometry (3-ring vs. 8-mass cube) and the controller (open-loop vs. feedback) together — isolating pure feedback gain would hold</summary>
+          </node>
+        </node>
+        <node id="file:h0_receiver_and_agency" name="Withdrawal, Recoil &amp; Catcher Limit" kind="file" role="entrypoint" loc="29" fanIn="1" fanOut="3" pagerank="0.220" betweenness="0.058" depth="0" path="kg/concepts/h0_receiver_and_agency.md" span="1-29" community="comm:1">
+          <summary>Returning 50 kg to X=0 pulls the delivered particle 1,109 mm back; only physical withdrawal (-120 m intact or ±8 m recoil-free split) releases cleanly, fixed railways fail, and any passive witness &gt;= 0.74 µg captures the particle gravitationally.</summary>
+          <node id="concept:h0_receiver_and_agency" name="Withdrawal, Recoil &amp; Catcher Limit" kind="callable" role="entrypoint" loc="17" fanIn="1" fanOut="7" pagerank="0.220" betweenness="0.058" depth="0" path="kg/concepts/h0_receiver_and_agency.md" span="1-17" community="comm:1">
+            <signature>[horizon] L0 · Horizon (Proxima VIII)</signature>
+            <summary>Returning 50 kg to X=0 pulls the delivered particle 1,109 mm back; only physical withdrawal (-120 m intact or ±8 m recoil-free split) releases cleanly, fixed railways fail, and any passive witness &gt;= 0.74 µg captures the particle gravitationally.</summary>
+          </node>
+          <node id="sec:h0_receiver_and_agency:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_receiver_and_agency.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Once you brake the particle to near-zero speed at X = 0.60 m, why can't you just park the machine back at X = 0, why don't stationary ring railways work, and why did the receiver mass audit matter?</summary>
+          </node>
+          <node id="sec:h0_receiver_and_agency:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_receiver_and_agency.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Gravity has **infinite range and no off-switch**. Even after your particle is stopped dead at `X = 0.60 m`, leaving `50 kg` sitting `60 cm` away exerts a continuous `9.3 × 10⁻⁹ m/s²` acceleration — over 24 hours (`86,400</summary>
+          </node>
+          <node id="sec:h0_receiver_and_agency:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_receiver_and_agency.md" span="19-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Return to Start (`X = 0.00 m`):** `24 h` drift = **`1,108.9 mm`** (catastrophic failure).</summary>
+          </node>
+          <node id="sec:h0_receiver_and_agency:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/h0_receiver_and_agency.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Intact withdrawal assumes a clear path to `-120 m` and an external frame/reaction mass; symmetric split eliminates net external recoil while still requiring internal linear actuators (`0.234 N`).</summary>
+          </node>
+        </node>
+      </node>
+      <node id="pkg:L1_mechanisms" name="L1 · Trap &amp; Delivery Mechanics" kind="package" role="hub" loc="210" fanIn="1" fanOut="3" pagerank="0.432" betweenness="1.000" depth="1">
+        <summary>Concrete Proxima VIII architectures and physical protocols: 3-ring gravitational Paul trap, quiet-start ramp, 2-pulse separatrix brake, withdrawal, and cubic 3-design feedback.</summary>
+        <node id="file:m1_paul_trap" name="Gravitational Paul Trap (3-Ring)" kind="file" role="container" loc="32" fanIn="1" fanOut="4" pagerank="0.224" betweenness="0.264" depth="1" path="kg/concepts/m1_paul_trap.md" span="1-32" dominator="true" community="comm:1">
+          <summary>Oscillating the radii of 3 coaxial rings (50 kg total) alternates axial and radial gravitational quadrupole tides to passively trap a particle in 3D, outperforming a far-field tractor tow under transverse perturbations.</summary>
+          <node id="concept:m1_paul_trap" name="Gravitational Paul Trap (3-Ring)" kind="callable" role="orchestrator" loc="17" fanIn="1" fanOut="9" pagerank="0.224" betweenness="0.264" depth="1" path="kg/concepts/m1_paul_trap.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>Oscillating the radii of 3 coaxial rings (50 kg total) alternates axial and radial gravitational quadrupole tides to passively trap a particle in 3D, outperforming a far-field tractor tow under transverse perturbations.</summary>
+          </node>
+          <node id="sec:m1_paul_trap:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_paul_trap.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>What is this 3-ring 'gravitational Paul trap', and what did the falsification controls in P8A prove it actually buys over simply towing the particle with a 50 kg block?</summary>
+          </node>
+          <node id="sec:m1_paul_trap:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_paul_trap.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>If you remember RF ion traps (Paul traps) from physics or semiconductor/mass-spec instrumentation, this is the **exact same mechanism** with oscillating masses instead of oscillating voltages.</summary>
+          </node>
+          <node id="sec:m1_paul_trap:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_paul_trap.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Geometry (`P8A`):** Total `50 kg` split across a center ring + two flanking rings (`R ∈ [0.12, 0.45] m`), cycling sinusoidally with period `T` to alternate `T_xx` and `T_rr = -½ T_xx`.</summary>
+          </node>
+          <node id="sec:m1_paul_trap:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_paul_trap.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Open-loop Paul trapping provides passive 3D confinement against moderate perturbations, but it is strictly Hamiltonian (no damping) and inherently noisy in tidal gradient (`156 E` RMS).</summary>
+          </node>
+          <node id="sec:m1_paul_trap:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_paul_trap.md" span="29-32" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- P8A alternating-gradient trap</summary>
+          </node>
+        </node>
+        <node id="file:m1_quiet_start_ramp" name="Zero-DC Quiet-Start Ramp" kind="file" role="container" loc="27" fanIn="1" fanOut="4" pagerank="0.220" betweenness="0.218" depth="1" path="kg/concepts/m1_quiet_start_ramp.md" span="1-27" community="comm:1">
+          <summary>Captures a particle from a static zero-tide park (0.02 E) by ramping ring oscillation along an exact cycle-averaged zero-DC curve &lt;T_xx(η)&gt; = 0, avoiding the -48.15 E defocusing bias that causes naive midpoint ramps to spill.</summary>
+          <node id="concept:m1_quiet_start_ramp" name="Zero-DC Quiet-Start Ramp" kind="callable" role="orchestrator" loc="17" fanIn="1" fanOut="8" pagerank="0.220" betweenness="0.218" depth="1" path="kg/concepts/m1_quiet_start_ramp.md" span="1-17" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>Captures a particle from a static zero-tide park (0.02 E) by ramping ring oscillation along an exact cycle-averaged zero-DC curve &lt;T_xx(η)&gt; = 0, avoiding the -48.15 E defocusing bias that causes naive midpoint ramps to spill.</summary>
+          </node>
+          <node id="sec:m1_quiet_start_ramp:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_quiet_start_ramp.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why did simply ramping up the ring oscillation from the midpoint radius (28.5 cm) spill the particle in 6.4 hours, and what is a 'Zero-DC Variable-Stroke Ramp'?</summary>
+          </node>
+          <node id="sec:m1_quiet_start_ramp:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_quiet_start_ramp.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Think of an AC-coupled amplifier or DC-biased switching converter: if your waveform has an unintended **DC offset** during soft-start, your signal rails before the AC loop ever takes hold.</summary>
+          </node>
+          <node id="sec:m1_quiet_start_ramp:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_quiet_start_ramp.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Naive Midpoint Ramp (`R_c = R_f = 28.5 cm`, 6 cycles):** `R_f &gt; √2 d_flank = 20.78 cm` produces **`-48.15 E` static DC radial defocusing** → **`SPILLED` at `6.41 h`**.</summary>
+          </node>
+          <node id="sec:m1_quiet_start_ramp:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_quiet_start_ramp.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Guarantees zero cycle-averaged DC bias only at the nominal center; large initial offsets or background static gradients (`&gt;= 0.20 E`) still break the symmetry.</summary>
+          </node>
+        </node>
+        <node id="file:m1_two_pulse_brake" name="Two-Pulse Separatrix Brake" kind="file" role="container" loc="28" fanIn="2" fanOut="3" pagerank="0.263" betweenness="0.355" depth="1" path="kg/concepts/m1_two_pulse_brake.md" span="1-28" dominator="true" community="comm:1">
+          <summary>Uses front-back mirror symmetry at X=0.60 m to decouple axial and radial braking into two timed defocusing pulses, dropping one nominal trajectory to 1.02 mm and 0.013 µm/s — at the price of razor-thin ±120 s timing fragility.</summary>
+          <node id="concept:m1_two_pulse_brake" name="Two-Pulse Separatrix Brake" kind="callable" role="hub" loc="18" fanIn="2" fanOut="7" pagerank="0.263" betweenness="0.355" depth="1" path="kg/concepts/m1_two_pulse_brake.md" span="1-18" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>Uses front-back mirror symmetry at X=0.60 m to decouple axial and radial braking into two timed defocusing pulses, dropping one nominal trajectory to 1.02 mm and 0.013 µm/s — at the price of razor-thin ±120 s timing fragility.</summary>
+          </node>
+          <node id="sec:m1_two_pulse_brake:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_two_pulse_brake.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why did turning off the trap at 60 h or ramping it down adiabatically fail to leave the particle stationary, and how does this 'Two-Pulse Separatrix Brake' stop it in both x and r?</summary>
+          </node>
+          <node id="sec:m1_two_pulse_brake:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="8" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_two_pulse_brake.md" span="11-18" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Inside a Paul trap, the particle is continuously sloshing around like a lossless LC resonator (`r ≈ 2 mm, v ≈ 0.35 µm/s`). If you just let go at 60 h (`B1`), it coasts `34 mm` away. If you ramp down slowly (`B3`), conser</summary>
+          </node>
+          <node id="sec:m1_two_pulse_brake:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_two_pulse_brake.md" span="20-24" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Why Alternatives Fail (`P8B.2`):** Raw release `B1` (`34.3 mm`), turning-point `B2` (`r = 3.27 mm &gt; 2 mm`), adiabatic ramp-down `B3` (`29.5 mm`), single-pulse `B4-1P` (couples `x` and `r`, misses at `2.18 mm, 0.0504 </summary>
+          </node>
+          <node id="sec:m1_two_pulse_brake:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_two_pulse_brake.md" span="26-28" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Strictly open-loop phase-space rotation — works only for a single known initial state because Liouville's theorem forbids compressing an ensemble.</summary>
+          </node>
+        </node>
+        <node id="file:m1_finite_withdrawal" name="Finite Withdrawal &amp; Split Park" kind="file" role="container" loc="33" fanIn="2" fanOut="4" pagerank="0.299" betweenness="0.331" depth="1" path="kg/concepts/m1_finite_withdrawal.md" span="1-33" dominator="true" community="comm:1">
+          <summary>Moving the retracted 50 kg carriage away imparts an axial impulse |Δv|_w ≈ GM/(R_max v_w). Intact withdrawal needs -120 m at &gt;=0.5 m/s (0.856 mm pull); symmetric split parking (±8 m) cuts footprint 15x with zero net recoil.</summary>
+          <node id="concept:m1_finite_withdrawal" name="Finite Withdrawal &amp; Split Park" kind="callable" role="orchestrator" loc="17" fanIn="2" fanOut="9" pagerank="0.299" betweenness="0.331" depth="1" path="kg/concepts/m1_finite_withdrawal.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>Moving the retracted 50 kg carriage away imparts an axial impulse |Δv|_w ≈ GM/(R_max v_w). Intact withdrawal needs -120 m at &gt;=0.5 m/s (0.856 mm pull); symmetric split parking (±8 m) cuts footprint 15x with zero net recoil.</summary>
+          </node>
+          <node id="sec:m1_finite_withdrawal:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_finite_withdrawal.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>What sets the exact distance (-120 m) and speed (0.50 m/s) needed to take the 50 kg machine away, and why does splitting it in half let you park only 8 meters away?</summary>
+          </node>
+          <node id="sec:m1_finite_withdrawal:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_finite_withdrawal.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Two competing effects happen when you pull `50 kg` away from the particle:</summary>
+          </node>
+          <node id="sec:m1_finite_withdrawal:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_finite_withdrawal.md" span="19-24" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Impulse Law (`P8B.1`):** `|Δv|_w = ∫ G M s(t) / (s(t)² + R_max²)^(3/2) dt ≈ G M / (R_max v_w) = 7.416 × 10⁻⁹ / v_w` (m/s).</summary>
+          </node>
+          <node id="sec:m1_finite_withdrawal:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_finite_withdrawal.md" span="26-28" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Intact withdrawal needs an unobstructed clear bore so no source mass sweeps across the particle (which caused the 34.35 m octahedral slingshot before switching to the cubic bore).</summary>
+          </node>
+          <node id="sec:m1_finite_withdrawal:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_finite_withdrawal.md" span="30-33" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- P8B.1 withdrawal impulse scaling</summary>
+          </node>
+        </node>
+        <node id="file:m1_closed_loop_cubic" name="Closed-Loop Cubic 3-Design" kind="file" role="hub" loc="32" fanIn="2" fanOut="4" pagerank="0.281" betweenness="0.548" depth="1" path="kg/concepts/m1_closed_loop_cubic.md" span="1-32" dominator="true" community="comm:1">
+          <summary>Eight 6.25 kg corner masses on cube diagonals (36.7 cm clear bore) cancel static dipole, quadrupole, and octupole fields (&lt;0.01 E RMS) while optical-sensing corner trims steer the particle to 50/50 held-out delivery.</summary>
+          <node id="concept:m1_closed_loop_cubic" name="Closed-Loop Cubic 3-Design" kind="callable" role="hub" loc="17" fanIn="2" fanOut="9" pagerank="0.281" betweenness="0.548" depth="1" path="kg/concepts/m1_closed_loop_cubic.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>Eight 6.25 kg corner masses on cube diagonals (36.7 cm clear bore) cancel static dipole, quadrupole, and octupole fields (&lt;0.01 E RMS) while optical-sensing corner trims steer the particle to 50/50 held-out delivery.</summary>
+          </node>
+          <node id="sec:m1_closed_loop_cubic:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_closed_loop_cubic.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>What is an '8-mass Cubic 3-Design carriage', why did an earlier 6-mass octahedron slingshot the particle 34 meters, and how does tiny corner breathing steer the particle with &lt;0.01 E tide?</summary>
+          </node>
+          <node id="sec:m1_closed_loop_cubic:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_closed_loop_cubic.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Picture placing 8 identical `6.25 kg` balls on the 8 corners of a cube surrounding the particle. By pure cubic symmetry, the static force (`l=1`), tidal gradient (`l=2`), and next distortion (`l=3`) **all cancel to exact</summary>
+          </node>
+          <node id="sec:m1_closed_loop_cubic:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_closed_loop_cubic.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Geometry (`P8C` §3):** `8 × 6.25 kg = 50 kg` along `u_s = (±1, ±1, ±1)/√3` at `R_0 = 0.45 m` (`36.74 cm` clear axial bore); radial trims `R_s = R_0 - s·δ` generate isotropic control `a = (2 G M / (√3 R_0³)) δ`.</summary>
+          </node>
+          <node id="sec:m1_closed_loop_cubic:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_closed_loop_cubic.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Requires optical sensing (meaning the particle is no longer strictly unmeasured) and space-grade drag-free isolation (`|a_bg| &lt; 2.7 × 10⁻¹² m/s²`). Finite corner-mass machining errors (`±0.1%`) may require integral trim </summary>
+          </node>
+          <node id="sec:m1_closed_loop_cubic:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_closed_loop_cubic.md" span="29-32" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- P8C quiet closed-loop carriage</summary>
+          </node>
+        </node>
+        <node id="file:m1_moving_vs_railway" name="Moving Carriage vs. Fixed Railway" kind="file" role="container" loc="29" fanIn="2" fanOut="3" pagerank="0.274" betweenness="0.319" depth="1" path="kg/concepts/m1_moving_vs_railway.md" span="1-29" dominator="true" community="comm:1">
+          <summary>A stationary array of modulated mass stations along the track fails both transit (21-station radial-iris spills at 2.11 h) and release (even symmetric retracted stations exert 5.7–105 mm/day static tidal pull).</summary>
+          <node id="concept:m1_moving_vs_railway" name="Moving Carriage vs. Fixed Railway" kind="callable" role="orchestrator" loc="17" fanIn="2" fanOut="7" pagerank="0.274" betweenness="0.319" depth="1" path="kg/concepts/m1_moving_vs_railway.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>A stationary array of modulated mass stations along the track fails both transit (21-station radial-iris spills at 2.11 h) and release (even symmetric retracted stations exert 5.7–105 mm/day static tidal pull).</summary>
+          </node>
+          <node id="sec:m1_moving_vs_railway:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_moving_vs_railway.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Could you avoid moving a 50 kg carriage 120 meters away by instead building a stationary phased-array 'gravitational railway' of rings along the track that hands off the particle like a linear motor?</summary>
+          </node>
+          <node id="sec:m1_moving_vs_railway:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_moving_vs_railway.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>In EE, a linear induction motor or phased-array antenna moves a wave *without* moving the coils — so it's a super natural question to ask whether stationary modulated rings can do the same for gravity.</summary>
+          </node>
+          <node id="sec:m1_moving_vs_railway:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_moving_vs_railway.md" span="19-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Active Transit Test (`P8D.4`):** 21-station `50 kg` fixed modulated radial-iris railway (`[-0.20, +0.80] m`) spills at **`t = 2.11 h`** (`x = 8.02 cm`).</summary>
+          </node>
+          <node id="sec:m1_moving_vs_railway:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_moving_vs_railway.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Closes fixed modulated ring tracks within a `0.45 m` envelope; larger-bore fixed infrastructure would scale total mass as `R³` to maintain the same transit gradient.</summary>
+          </node>
+        </node>
+        <node id="file:m1_catcher_threshold" name="Gravitational Catcher Threshold" kind="file" role="container" loc="29" fanIn="1" fanOut="3" pagerank="0.260" betweenness="0.078" depth="1" path="kg/concepts/m1_catcher_threshold.md" span="1-29" community="comm:1">
+          <summary>At B4-W1's ultra-slow release (0.01 µm/s at 1 mm), any passive receiver heavier than 0.74 µg gravitationally captures the particle; meanwhile an unclamped target present during transit gets pulled 8.50 m off station.</summary>
+          <node id="concept:m1_catcher_threshold" name="Gravitational Catcher Threshold" kind="callable" role="orchestrator" loc="17" fanIn="1" fanOut="7" pagerank="0.260" betweenness="0.078" depth="1" path="kg/concepts/m1_catcher_threshold.md" span="1-17" community="comm:1">
+            <signature>[unfamiliar] L1 · Trap &amp; Delivery Mechanics</signature>
+            <summary>At B4-W1's ultra-slow release (0.01 µm/s at 1 mm), any passive receiver heavier than 0.74 µg gravitationally captures the particle; meanwhile an unclamped target present during transit gets pulled 8.50 m off station.</summary>
+          </node>
+          <node id="sec:m1_catcher_threshold:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_catcher_threshold.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why does Volume VIII audit unclamped receivers and distant beacons, and where does the tiny 0.74 microgram 'gravitational catcher' number come from?</summary>
+          </node>
+          <node id="sec:m1_catcher_threshold:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_catcher_threshold.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>In lab metrology you always check whether your **probe disturbs the measurement** (like loading a high-impedance node with a `10×` scope probe).</summary>
+          </node>
+          <node id="sec:m1_catcher_threshold:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_catcher_threshold.md" span="19-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Escape-Mass Threshold (`P8B.3`):** Setting `½ v² = G m_cap / r` at `r = 1.02 mm, v = 0.0099 µm/s` gives **`m_cap = r v² / (2 G) ≈ 0.74 µg`**.</summary>
+          </node>
+          <node id="sec:m1_catcher_threshold:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/m1_catcher_threshold.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Shows why free delivery must be verified against an inertial frame or a `&gt;= 460 m` distant witness rather than a co-located passive mass.</summary>
+          </node>
+        </node>
+      </node>
+      <node id="pkg:L2_theory" name="L2 · Dynamical &amp; Field Theory" kind="package" role="hub" loc="261" fanIn="2" fanOut="2" pagerank="0.488" betweenness="1.000" depth="2">
+        <summary>Core classical-physics and dynamical-systems machinery required to derive and bound the Proxima VIII mechanisms: tidal tensors, pseudopotentials, Mathieu tongues, Liouville conservation, and Parseval quietness.</summary>
+        <node id="file:t2_tidal_tensor" name="Gravitational Tidal Tensor (T_ij)" kind="file" role="hub" loc="37" fanIn="6" fanOut="3" pagerank="0.613" betweenness="1.000" depth="2" path="kg/concepts/t2_tidal_tensor.md" span="1-37" dominator="true" community="comm:1">
+          <summary>The 3×3 spatial gradient of gravity T_ij = ∂_i g_j = -∂_i ∂_j Φ (measured in Eötvös, 1 E = 10⁻⁹ s⁻²). Laplace's equation forces Tr(T) = 0 in empty space, locking axial focusing to radial defocusing.</summary>
+          <node id="concept:t2_tidal_tensor" name="Gravitational Tidal Tensor (T_ij)" kind="callable" role="hub" loc="19" fanIn="6" fanOut="8" pagerank="0.613" betweenness="1.000" depth="2" path="kg/concepts/t2_tidal_tensor.md" span="1-19" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>The 3×3 spatial gradient of gravity T_ij = ∂_i g_j = -∂_i ∂_j Φ (measured in Eötvös, 1 E = 10⁻⁹ s⁻²). Laplace's equation forces Tr(T) = 0 in empty space, locking axial focusing to radial defocusing.</summary>
+          </node>
+          <node id="sec:t2_tidal_tensor:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_tidal_tensor.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Every table in Proxima VIII quotes numbers in 'E' (Eötvös) like '348 E' or '0.01 E' and talks about T_xx and T_ij. What exactly is the gravitational tidal tensor?</summary>
+          </node>
+          <node id="sec:t2_tidal_tensor:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="9" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_tidal_tensor.md" span="11-19" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>If gravitational potential `Φ(r)` is the **voltage landscape** and gravitational acceleration `g = -∇Φ` is the **electric field**, then the **tidal tensor `T_ij`** is the **Hessian matrix (local curvature)** of that land</summary>
+          </node>
+          <node id="sec:t2_tidal_tensor:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_tidal_tensor.md" span="21-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Definition:** `T_ij(r) = ∂g_j / ∂x_i = -∂²Φ / (∂x_i ∂x_j)` (symmetric `3×3` matrix, units `s⁻²`, `1 E = 10⁻⁹ s⁻²`).</summary>
+          </node>
+          <node id="sec:t2_tidal_tensor:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_tidal_tensor.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Linear tidal approximation `g(r_0 + Δr) ≈ g(r_0) + T Δr` holds near the center; higher-order multipoles (`l &gt;= 4`, like the Gerlich box's `r⁵` wall) appear when `T_ij = 0`.</summary>
+          </node>
+          <node id="sec:t2_tidal_tensor:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_tidal_tensor.md" span="31-37" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Paul trap alternating tides (P8A)</summary>
+          </node>
+        </node>
+        <node id="file:t2_pseudopotential" name="Ponderomotive Pseudopotential" kind="file" role="hub" loc="34" fanIn="3" fanOut="4" pagerank="0.365" betweenness="0.923" depth="2" path="kg/concepts/t2_pseudopotential.md" span="1-34" dominator="true" community="comm:1">
+          <summary>Oscillating an inhomogeneous saddle gradient T(t) = T_0 cos(Ωt) creates tiny out-of-phase micromotion that time-averages into a strictly positive 3D trapping bowl U_eff ∝ (T_0² / 4Ω²) r².</summary>
+          <node id="concept:t2_pseudopotential" name="Ponderomotive Pseudopotential" kind="callable" role="hub" loc="17" fanIn="3" fanOut="9" pagerank="0.365" betweenness="0.923" depth="2" path="kg/concepts/t2_pseudopotential.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Oscillating an inhomogeneous saddle gradient T(t) = T_0 cos(Ωt) creates tiny out-of-phase micromotion that time-averages into a strictly positive 3D trapping bowl U_eff ∝ (T_0² / 4Ω²) r².</summary>
+          </node>
+          <node id="sec:t2_pseudopotential:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_pseudopotential.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Wait — if a ring pushes outward half the time and pulls inward half the time with zero average force, why doesn't the net effect just cancel out to zero? How does oscillation create a stable trap?</summary>
+          </node>
+          <node id="sec:t2_pseudopotential:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_pseudopotential.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>This is pure **DSP demodulation / nonlinear rectification** applied to mechanics! Suppose a particle sits at average position `X &gt; 0` while the gradient oscillates `T(t) = T_0 cos(Ωt)`:</summary>
+          </node>
+          <node id="sec:t2_pseudopotential:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_pseudopotential.md" span="19-24" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Equation of Motion:** `x'' = T(t) x` with `T(t) = T_0 cos(Ωt)` and `Ω &gt;&gt; ω_sec`.</summary>
+          </node>
+          <node id="sec:t2_pseudopotential:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_pseudopotential.md" span="26-28" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>The adiabatic pseudopotential approximation breaks down when the drive frequency `Ω` is too slow relative to `√T_0` — that is exactly where the full Mathieu equation stability boundary (`q &gt; 0.908`) takes over.</summary>
+          </node>
+          <node id="sec:t2_pseudopotential:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_pseudopotential.md" span="30-34" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Paul trap 3D confinement (P8A)</summary>
+          </node>
+        </node>
+        <node id="file:t2_mathieu_stability" name="Mathieu Equation &amp; Stability" kind="file" role="hub" loc="33" fanIn="3" fanOut="3" pagerank="0.400" betweenness="0.673" depth="2" path="kg/concepts/t2_mathieu_stability.md" span="1-33" dominator="true" community="comm:1">
+          <summary>Periodic quadrupole motion obeys x'' + (a - 2q cos 2τ) x = 0. Stability holds only for q &lt; 0.908 (at a = 0): driving too slowly or pulsing at 25% duty crosses the boundary into exponential parametric spill.</summary>
+          <node id="concept:t2_mathieu_stability" name="Mathieu Equation &amp; Stability" kind="callable" role="hub" loc="17" fanIn="3" fanOut="8" pagerank="0.400" betweenness="0.673" depth="2" path="kg/concepts/t2_mathieu_stability.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Periodic quadrupole motion obeys x'' + (a - 2q cos 2τ) x = 0. Stability holds only for q &lt; 0.908 (at a = 0): driving too slowly or pulsing at 25% duty crosses the boundary into exponential parametric spill.</summary>
+          </node>
+          <node id="sec:t2_mathieu_stability:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_mathieu_stability.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why did pulsing the Paul trap at 25% duty cycle to buy more quiet time suddenly spill at 13 hours, and what is the 'Mathieu instability boundary q_max ≈ 0.908'?</summary>
+          </node>
+          <node id="sec:t2_mathieu_stability:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_mathieu_stability.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>The pseudopotential story assumes the drive `Ω` is much faster than the particle's oscillation. What if you slow `Ω` down (or crank up `T_0` / pulse harder at lower duty cycle) to keep the same trapping stiffness?</summary>
+          </node>
+          <node id="sec:t2_mathieu_stability:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_mathieu_stability.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Canonical Mathieu ODE:** `d²x/dτ² + (a - 2 q cos 2τ) x = 0`, where `τ = Ω t / 2`, `a = -4 T_DC / Ω²`, and `q = 2 T_AC / Ω²`.</summary>
+          </node>
+          <node id="sec:t2_mathieu_stability:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_mathieu_stability.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Exact Mathieu applies to pure sinusoidal `T(t)`; pulsed/square waveforms use generalized Meissner/Hill Floquet matrices with the same stability-tongue structure.</summary>
+          </node>
+          <node id="sec:t2_mathieu_stability:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_mathieu_stability.md" span="29-33" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Paul trap drive period limit</summary>
+          </node>
+        </node>
+        <node id="file:t2_liouville_theorem" name="Liouville Phase-Space Conservation" kind="file" role="hub" loc="35" fanIn="3" fanOut="3" pagerank="0.385" betweenness="0.653" depth="2" path="kg/concepts/t2_liouville_theorem.md" span="1-35" dominator="true" community="comm:1">
+          <summary>Any open-loop Hamiltonian gravity schedule preserves 6D phase-space volume identically (det J = 1; verified 0.9999x in P8D.3). It can shear errors but never cool a cloud — only sensing + dissipative feedback can compress emittance (51,437x).</summary>
+          <node id="concept:t2_liouville_theorem" name="Liouville Phase-Space Conservation" kind="callable" role="hub" loc="17" fanIn="3" fanOut="8" pagerank="0.385" betweenness="0.653" depth="2" path="kg/concepts/t2_liouville_theorem.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Any open-loop Hamiltonian gravity schedule preserves 6D phase-space volume identically (det J = 1; verified 0.9999x in P8D.3). It can shear errors but never cool a cloud — only sensing + dissipative feedback can compress emittance (51,437x).</summary>
+          </node>
+          <node id="sec:t2_liouville_theorem:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_liouville_theorem.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why does Volume VIII treat 'Liouville's Theorem' as an unbreakable wall separating open-loop traps from closed-loop feedback, even when the rings move in clever time-dependent ways?</summary>
+          </node>
+          <node id="sec:t2_liouville_theorem:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_liouville_theorem.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Imagine a drop of ink floating in an incompressible liquid (water). You can stir, stretch, twist, and fold that drop into a paper-thin ribbon, **but its total volume can never shrink**.</summary>
+          </node>
+          <node id="sec:t2_liouville_theorem:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_liouville_theorem.md" span="19-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Liouville's Theorem:** For any Hamiltonian `H(q, p, t)` (including explicitly time-dependent open-loop `Φ(r, t)`), the phase-space flow has `∇·(q̇, ṗ) = 0`, so symplectic map Jacobian satisfies `det(J) ≡ 1` and phas</summary>
+          </node>
+          <node id="sec:t2_liouville_theorem:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_liouville_theorem.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Liouville forbids shrinking *ensemble* phase-space volume open-loop; it does NOT forbid steering a single perfectly known point to `(0, 0)` (which is why `B4-W1` passes nominal `PPPP` while failing `0/50` perturbed trial</summary>
+          </node>
+          <node id="sec:t2_liouville_theorem:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_liouville_theorem.md" span="31-35" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Open-loop 0/50 Monte Carlo ceiling (P8D.2)</summary>
+          </node>
+        </node>
+        <node id="file:t2_parseval_quietness" name="Parseval RMS-Tide Obstruction" kind="file" role="hub" loc="31" fanIn="2" fanOut="3" pagerank="0.290" betweenness="0.785" depth="2" path="kg/concepts/t2_parseval_quietness.md" span="1-31" dominator="true" community="comm:1">
+          <summary>Combines the ponderomotive stiffness bound ω_sec² &lt;= T_rms²/Ω² with Parseval's theorem to prove that open-loop linear Paul capture cannot simultaneously stay below 1 E and hold a particle during 60 cm / 60 h transit.</summary>
+          <node id="concept:t2_parseval_quietness" name="Parseval RMS-Tide Obstruction" kind="callable" role="hub" loc="18" fanIn="2" fanOut="7" pagerank="0.290" betweenness="0.785" depth="2" path="kg/concepts/t2_parseval_quietness.md" span="1-18" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Combines the ponderomotive stiffness bound ω_sec² &lt;= T_rms²/Ω² with Parseval's theorem to prove that open-loop linear Paul capture cannot simultaneously stay below 1 E and hold a particle during 60 cm / 60 h transit.</summary>
+          </node>
+          <node id="sec:t2_parseval_quietness:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_parseval_quietness.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>How does Parseval's theorem from DSP show up in a gravity paper to forbid a 'quiet' open-loop Paul trap?</summary>
+          </node>
+          <node id="sec:t2_parseval_quietness:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="8" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_parseval_quietness.md" span="11-18" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>In DSP, Parseval's theorem says you cannot cheat signal energy by reshaping a waveform in time — total time-domain mean-square power `T_rms²` equals the sum of harmonic powers `Σ |T_k|²`.</summary>
+          </node>
+          <node id="sec:t2_parseval_quietness:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="8" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_parseval_quietness.md" span="20-27" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Harmonic Stiffness Bound (`P8C` §1):** Expanding zero-mean periodic `T(t) = Σ_k T_k e^{ikΩt}` gives `ω_sec² ≈ Σ_{k&gt;=1} |T_k|² / (k² Ω²) &lt;= (1/Ω²) Σ |T_k|² = T_rms² / Ω²` (by Parseval's theorem).</summary>
+          </node>
+          <node id="sec:t2_parseval_quietness:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_parseval_quietness.md" span="29-31" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Applies strictly to open-loop linear quadrupole (`l = 2`) ponderomotive trapping; higher multipoles (`l = 4` Gerlich) or active dipole feedback bypass it.</summary>
+          </node>
+        </node>
+        <node id="file:t2_separatrix_braking" name="Phase-Space Saddle &amp; Separatrix" kind="file" role="container" loc="28" fanIn="1" fanOut="3" pagerank="0.291" betweenness="0.157" depth="2" path="kg/concepts/t2_separatrix_braking.md" span="1-28" community="comm:1">
+          <summary>A static defocusing gravitational hill (x'' = +λ² x) creates a hyperbolic saddle in (x, v) phase space whose stable manifold (separatrix) decelerates an inbound particle to rest at the crest — with exponential e^{+λt} sensitivity.</summary>
+          <node id="concept:t2_separatrix_braking" name="Phase-Space Saddle &amp; Separatrix" kind="callable" role="transform" loc="18" fanIn="1" fanOut="7" pagerank="0.291" betweenness="0.157" depth="2" path="kg/concepts/t2_separatrix_braking.md" span="1-18" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>A static defocusing gravitational hill (x'' = +λ² x) creates a hyperbolic saddle in (x, v) phase space whose stable manifold (separatrix) decelerates an inbound particle to rest at the crest — with exponential e^{+λt} sensitivity.</summary>
+          </node>
+          <node id="sec:t2_separatrix_braking:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_separatrix_braking.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>What is a 'separatrix' in the Two-Pulse Separatrix Brake, and why does riding it produce exact stopping on paper yet extreme sensitivity to tiny errors?</summary>
+          </node>
+          <node id="sec:t2_separatrix_braking:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="8" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_separatrix_braking.md" span="11-18" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Picture a ball rolling toward the top of a smooth symmetric hill (`x = 0`). In `(x, v)` phase space, the trajectories form an **X-shaped saddle**:</summary>
+          </node>
+          <node id="sec:t2_separatrix_braking:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_separatrix_braking.md" span="20-24" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Saddle Dynamics:** `x'' = +λ² x` (`λ = √T_hill &gt; 0`) → `x(t) = c_- e^{-λt} + c_+ e^{+λt}`.</summary>
+          </node>
+          <node id="sec:t2_separatrix_braking:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_separatrix_braking.md" span="26-28" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Open-loop separatrix braking is equivalent to delta-kick cooling on a single state; it requires `δt_rel` accuracy better than `±58 s` out of `76.3 hours`.</summary>
+          </node>
+        </node>
+        <node id="file:t2_multipole_cancellation" name="Multipole Cancellation &amp; 3-Design" kind="file" role="container" loc="36" fanIn="1" fanOut="4" pagerank="0.270" betweenness="0.412" depth="2" path="kg/concepts/t2_multipole_cancellation.md" span="1-36" dominator="true" community="comm:1">
+          <summary>Arranging equal masses on a spherical 3-design (cube corners) zeroes l=1, 2, 3 multipoles simultaneously; an l=4 Gerlich box cancels l=2 everywhere (0.1 E stationary) but its soft r⁵ wall cannot sustain 60 cm transit.</summary>
+          <node id="concept:t2_multipole_cancellation" name="Multipole Cancellation &amp; 3-Design" kind="callable" role="hub" loc="21" fanIn="1" fanOut="9" pagerank="0.270" betweenness="0.412" depth="2" path="kg/concepts/t2_multipole_cancellation.md" span="1-21" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Arranging equal masses on a spherical 3-design (cube corners) zeroes l=1, 2, 3 multipoles simultaneously; an l=4 Gerlich box cancels l=2 everywhere (0.1 E stationary) but its soft r⁵ wall cannot sustain 60 cm transit.</summary>
+          </node>
+          <node id="sec:t2_multipole_cancellation:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_multipole_cancellation.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>What do 'spherical 3-design', 'octupole cancellation', and an 'l=4 Gravitational Gerlich box' mean — and why did the Gerlich box stay quiet when stationary yet spill during transit?</summary>
+          </node>
+          <node id="sec:t2_multipole_cancellation:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="11" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_multipole_cancellation.md" span="11-21" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Just as a Fourier series decomposes a 1D waveform into harmonics (`1f, 2f, 3f, 4f...`), a **multipole expansion** decomposes a 3D gravitational field around the center into geometric orders:</summary>
+          </node>
+          <node id="sec:t2_multipole_cancellation:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_multipole_cancellation.md" span="23-27" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Spherical 3-Design (Cube):** `8` equal masses at `u_s = (±1, ±1, ±1)/√3` satisfy `Σ u_s = 0`, `Σ (u_s⊗u_s - ⅓I) = 0`, `Σ u_s⊗u_s⊗u_s = 0` → exact `l = 1, 2, 3` cancellation (`T_ij(0) ≡ 0`).</summary>
+          </node>
+          <node id="sec:t2_multipole_cancellation:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_multipole_cancellation.md" span="29-31" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Perfect multipole cancellation assumes exact mass equality and symmetry; real machining tolerances (`±0.1%`) reintroduce small static `l = 1, 2` leakage that feedback must trim.</summary>
+          </node>
+          <node id="sec:t2_multipole_cancellation:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_multipole_cancellation.md" span="33-36" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- P8C l=4 Gerlich box</summary>
+          </node>
+        </node>
+        <node id="file:t2_adiabatic_ramp" name="Adiabatic Invariance &amp; DC Drift" kind="file" role="container" loc="27" fanIn="1" fanOut="3" pagerank="0.260" betweenness="0.322" depth="2" path="kg/concepts/t2_adiabatic_ramp.md" span="1-27" dominator="true" community="comm:1">
+          <summary>Slowly varying trap strength preserves phase-space action J = ∮ p dq — which helps capture during a zero-DC ramp-up, hurts during ramp-down (widening the orbit), and fails immediately if any static DC tide tilts the well.</summary>
+          <node id="concept:t2_adiabatic_ramp" name="Adiabatic Invariance &amp; DC Drift" kind="callable" role="transform" loc="17" fanIn="1" fanOut="7" pagerank="0.260" betweenness="0.322" depth="2" path="kg/concepts/t2_adiabatic_ramp.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[unfamiliar] L2 · Dynamical &amp; Field Theory</signature>
+            <summary>Slowly varying trap strength preserves phase-space action J = ∮ p dq — which helps capture during a zero-DC ramp-up, hurts during ramp-down (widening the orbit), and fails immediately if any static DC tide tilts the well.</summary>
+          </node>
+          <node id="sec:t2_adiabatic_ramp:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_adiabatic_ramp.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why does slowly ramping the trap UP capture cleanly (B4-Quiet), yet slowly ramping the trap DOWN (protocol B3) fail to leave the particle stationary?</summary>
+          </node>
+          <node id="sec:t2_adiabatic_ramp:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_adiabatic_ramp.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Think of slowly shortening or lengthening a pendulum string (or slowly tuning the capacitance of an LC tank): the energy changes, **but the ratio `E / ω` (the phase-space area `J = ∮ p dq`) stays constant**!</summary>
+          </node>
+          <node id="sec:t2_adiabatic_ramp:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_adiabatic_ramp.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Adiabatic Action Invariant:** `J = ∮ p dq = π m ω_sec A² ≈ const` when `|ω̇_sec| &lt;&lt; ω_sec²`.</summary>
+          </node>
+          <node id="sec:t2_adiabatic_ramp:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/t2_adiabatic_ramp.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Adiabatic invariance requires slow parameter change (`&gt;&gt; 1` secular period) and breaks near zero stiffness (`ω_sec → 0`) where the secular period diverges.</summary>
+          </node>
+        </node>
+      </node>
+      <node id="pkg:L3_bridges" name="L3 · EE–Physics Bridges" kind="package" role="container" loc="235" fanIn="2" fanOut="1" pagerank="0.597" betweenness="0.000" depth="3">
+        <summary>Intermediate principles translating undergraduate EE intuition (electrostatics, RF demodulation, state-space control) into gravitational dynamics. Marked rusty-review for the BSEE twin.</summary>
+        <node id="file:b3_earnshaw_theorem" name="Earnshaw's Theorem (No Static Trap)" kind="file" role="container" loc="33" fanIn="3" fanOut="2" pagerank="0.542" betweenness="0.407" depth="3" path="kg/concepts/b3_earnshaw_theorem.md" span="1-33" dominator="true" community="comm:1">
+          <summary>Because ∇²Φ = 0 in empty space, a static gravitational (or electrostatic) potential cannot have a 3D local minimum — only saddle points. Every static trap leaks along at least one axis, forcing dynamic oscillation or active feedback.</summary>
+          <node id="concept:b3_earnshaw_theorem" name="Earnshaw's Theorem (No Static Trap)" kind="callable" role="hub" loc="17" fanIn="3" fanOut="7" pagerank="0.542" betweenness="0.407" depth="3" path="kg/concepts/b3_earnshaw_theorem.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>Because ∇²Φ = 0 in empty space, a static gravitational (or electrostatic) potential cannot have a 3D local minimum — only saddle points. Every static trap leaks along at least one axis, forcing dynamic oscillation or active feedback.</summary>
+          </node>
+          <node id="sec:b3_earnshaw_theorem:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_earnshaw_theorem.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Wait — why can't we just arrange a clever static cage of masses that holds the particle peacefully in the middle with zero moving parts?</summary>
+          </node>
+          <node id="sec:b3_earnshaw_theorem:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_earnshaw_theorem.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>You probably saw this in sophomore/junior E&amp;M under **conductor &amp; electrostatic physics**: you cannot levitate a static point charge in empty space using only static charges or DC electrodes!</summary>
+          </node>
+          <node id="sec:b3_earnshaw_theorem:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_earnshaw_theorem.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Laplace Condition (Source-Free):** `∇²Φ = ∂_xx Φ + ∂_yy Φ + ∂_zz Φ = 0`.</summary>
+          </node>
+          <node id="sec:b3_earnshaw_theorem:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_earnshaw_theorem.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Applies to static conservative inverse-square fields in source-free space. Time-varying fields (Paul trap), active sensing feedback (Cubic 3-Design), or diamagnetism (`μ_r &lt; 1`, which has no gravitational analog!) are re</summary>
+          </node>
+          <node id="sec:b3_earnshaw_theorem:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_earnshaw_theorem.md" span="29-33" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Why static gravity cannot trap (P8A)</summary>
+          </node>
+        </node>
+        <node id="file:b3_time_scale_averaging" name="Fast/Slow Time-Scale Averaging" kind="file" role="container" loc="34" fanIn="2" fanOut="2" pagerank="0.373" betweenness="0.223" depth="3" path="kg/concepts/b3_time_scale_averaging.md" span="1-34" dominator="true" community="comm:1">
+          <summary>Splits particle motion into slow baseband drift X(t) plus fast carrier jitter ξ(t) (ω_sec &lt;&lt; Ω). Substituting ξ back into the oscillating force rectifies cos²(Ωt) into a steady DC restoring force — the exact twin of synchronous DSP demodulation.</summary>
+          <node id="concept:b3_time_scale_averaging" name="Fast/Slow Time-Scale Averaging" kind="callable" role="transform" loc="19" fanIn="2" fanOut="7" pagerank="0.373" betweenness="0.223" depth="3" path="kg/concepts/b3_time_scale_averaging.md" span="1-19" dominator="true" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>Splits particle motion into slow baseband drift X(t) plus fast carrier jitter ξ(t) (ω_sec &lt;&lt; Ω). Substituting ξ back into the oscillating force rectifies cos²(Ωt) into a steady DC restoring force — the exact twin of synchronous DSP demodulation.</summary>
+          </node>
+          <node id="sec:b3_time_scale_averaging:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_time_scale_averaging.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>How do you mathematically separate the fast ring-cycle wiggle from the slow overall motion of the particle to derive the effective trapping bowl?</summary>
+          </node>
+          <node id="sec:b3_time_scale_averaging:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="9" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_time_scale_averaging.md" span="11-19" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>This is literally **RF carrier vs. baseband envelope separation** (or synchronous demodulation) from DSP!</summary>
+          </node>
+          <node id="sec:b3_time_scale_averaging:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_time_scale_averaging.md" span="21-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Two-Scale Ansatz (Kapitza / Dehmelt method):** `x(t) = X(t) + ξ(t)` with `|ξ| &lt;&lt; |X|` and `ω_sec &lt;&lt; Ω`.</summary>
+          </node>
+          <node id="sec:b3_time_scale_averaging:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_time_scale_averaging.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Requires clear spectral separation `Ω &gt;&gt; ω_sec` (just like baseband bandwidth `&lt;&lt;` carrier frequency in AM/FM). When `Ω` drops toward `ω_sec`, sidebands overlap and you enter Mathieu instability.</summary>
+          </node>
+          <node id="sec:b3_time_scale_averaging:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_time_scale_averaging.md" span="31-34" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Ponderomotive derivation</summary>
+          </node>
+        </node>
+        <node id="file:b3_parametric_floquet" name="Parametric Excitation &amp; Floquet" kind="file" role="container" loc="29" fanIn="1" fanOut="2" pagerank="0.347" betweenness="0.087" depth="3" path="kg/concepts/b3_parametric_floquet.md" span="1-29" community="comm:1">
+          <summary>When an oscillator's stiffness varies periodically (ω²(t + T) = ω²(t)), one-period evolution is a 2×2 matrix M (monodromy matrix). Stability holds iff both eigenvalues satisfy |μ| &lt;= 1; |μ| &gt; 1 causes exponential pumping.</summary>
+          <node id="concept:b3_parametric_floquet" name="Parametric Excitation &amp; Floquet" kind="callable" role="transform" loc="19" fanIn="1" fanOut="6" pagerank="0.347" betweenness="0.087" depth="3" path="kg/concepts/b3_parametric_floquet.md" span="1-19" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>When an oscillator's stiffness varies periodically (ω²(t + T) = ω²(t)), one-period evolution is a 2×2 matrix M (monodromy matrix). Stability holds iff both eigenvalues satisfy |μ| &lt;= 1; |μ| &gt; 1 causes exponential pumping.</summary>
+          </node>
+          <node id="sec:b3_parametric_floquet:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_parametric_floquet.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>In undergraduate ODEs we mostly solved constant-coefficient systems; how do you analyze stability when the coefficient itself oscillates periodically in time?</summary>
+          </node>
+          <node id="sec:b3_parametric_floquet:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="9" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_parametric_floquet.md" span="11-19" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Think of **discrete-time state-space poles** (`z`-plane!) from DSP and digital control, applied once per drive period `T`!</summary>
+          </node>
+          <node id="sec:b3_parametric_floquet:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_parametric_floquet.md" span="21-25" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Floquet Map:** `s((n+1)T) = M s(nT)` with `s = [x, x']^T` and `det(M) = 1` (by Abel–Liouville identity).</summary>
+          </node>
+          <node id="sec:b3_parametric_floquet:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_parametric_floquet.md" span="27-29" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Notice that `|μ| = 1` means *marginal* stability (never strictly inside the unit circle `|μ| &lt; 1`), which is another way of seeing Liouville's no-cooling rule!</summary>
+          </node>
+        </node>
+        <node id="file:b3_hamiltonian_phase_space" name="Hamiltonian Flow &amp; Phase Space" kind="file" role="hub" loc="33" fanIn="3" fanOut="3" pagerank="0.490" betweenness="0.577" depth="3" path="kg/concepts/b3_hamiltonian_phase_space.md" span="1-33" dominator="true" community="comm:1">
+          <summary>Viewing mechanics in (position, velocity) state space turns Newton's 2nd law into a 2D/6D vector flow (ẋ, v̇). Conservative forces have strictly zero phase-space divergence (∂ẋ/∂x + ∂v̇/∂v = 0), preserving area identically.</summary>
+          <node id="concept:b3_hamiltonian_phase_space" name="Hamiltonian Flow &amp; Phase Space" kind="callable" role="hub" loc="17" fanIn="3" fanOut="8" pagerank="0.490" betweenness="0.577" depth="3" path="kg/concepts/b3_hamiltonian_phase_space.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>Viewing mechanics in (position, velocity) state space turns Newton's 2nd law into a 2D/6D vector flow (ẋ, v̇). Conservative forces have strictly zero phase-space divergence (∂ẋ/∂x + ∂v̇/∂v = 0), preserving area identically.</summary>
+          </node>
+          <node id="sec:b3_hamiltonian_phase_space:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_hamiltonian_phase_space.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>I remember plotting state-space trajectories in control theory, so what makes a 'Hamiltonian' phase-space flow special compared to an ordinary damped circuit?</summary>
+          </node>
+          <node id="sec:b3_hamiltonian_phase_space:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_hamiltonian_phase_space.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>You already know **phase portraits** from Control (`(x, ẋ)`) and **RLC circuits** (`(v_C, i_L)`):</summary>
+          </node>
+          <node id="sec:b3_hamiltonian_phase_space:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_hamiltonian_phase_space.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Hamilton's Equations:** `q̇_i = ∂H/∂p_i`, `ṗ_i = -∂H/∂q_i` with `H = |p|²/(2m) + m Φ(q, t)`.</summary>
+          </node>
+          <node id="sec:b3_hamiltonian_phase_space:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_hamiltonian_phase_space.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Holds strictly for conservative forces without velocity-dependent damping or measurement feedback. Once optical sensing drives an actuator `u(x̂, v̂)`, `∂v̇/∂v = -k_d &lt; 0` breaks divergence-free flow!</summary>
+          </node>
+          <node id="sec:b3_hamiltonian_phase_space:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_hamiltonian_phase_space.md" span="29-33" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Liouville proof substrate</summary>
+          </node>
+        </node>
+        <node id="file:b3_state_space_feedback" name="State-Space Feedback &amp; Entropy" kind="file" role="container" loc="32" fanIn="2" fanOut="2" pagerank="0.372" betweenness="0.314" depth="3" path="kg/concepts/b3_state_space_feedback.md" span="1-32" dominator="true" community="comm:1">
+          <summary>Optical position sensing + PD actuation adds synthetic damping u = -k_p x̂ - k_d v̂, making phase-space divergence strictly negative (Tr(A - BK) &lt; 0) and shrinking uncertainty 51,437x down to the sensor-noise floor.</summary>
+          <node id="concept:b3_state_space_feedback" name="State-Space Feedback &amp; Entropy" kind="callable" role="transform" loc="17" fanIn="2" fanOut="7" pagerank="0.372" betweenness="0.314" depth="3" path="kg/concepts/b3_state_space_feedback.md" span="1-17" dominator="true" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>Optical position sensing + PD actuation adds synthetic damping u = -k_p x̂ - k_d v̂, making phase-space divergence strictly negative (Tr(A - BK) &lt; 0) and shrinking uncertainty 51,437x down to the sensor-noise floor.</summary>
+          </node>
+          <node id="sec:b3_state_space_feedback:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_state_space_feedback.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>How does closed-loop feedback 'legally' break Liouville's theorem and shrink the particle's phase-space volume by 51,437x?</summary>
+          </node>
+          <node id="sec:b3_state_space_feedback:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_state_space_feedback.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>This is home turf for a BSEE! Look at a standard linear plant `ẋ = A x + B u` (a free particle is just a double integrator `x'' = u`):</summary>
+          </node>
+          <node id="sec:b3_state_space_feedback:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_state_space_feedback.md" span="19-23" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Double Integrator with PD Feedback:** `x'' = -k_p (x + n_x) - k_d (x' + n_v)` → `Tr(A_cl) = -k_d &lt; 0`.</summary>
+          </node>
+          <node id="sec:b3_state_space_feedback:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_state_space_feedback.md" span="25-27" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Latency `τ_lat` introduces phase lag `e^{-s τ_lat}`, capping closed-loop bandwidth `ω_bw &lt;&lt; 1/τ_lat`; fortunately gravitational transit timescales (`60 h`) are so slow that `60–300 s` latency is negligible!</summary>
+          </node>
+          <node id="sec:b3_state_space_feedback:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_state_space_feedback.md" span="29-32" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Closed-loop cooling (P8D.3)</summary>
+          </node>
+        </node>
+        <node id="file:b3_recoil_and_com" name="Action–Reaction &amp; Non-Inertial Frames" kind="file" role="container" loc="34" fanIn="3" fanOut="2" pagerank="0.391" betweenness="0.078" depth="3" path="kg/concepts/b3_recoil_and_com.md" span="1-34" community="comm:1">
+          <summary>Accelerating the 50 kg carriage creates a fictitious force -m A(t) in the carriage frame and shifts system center-of-mass by M ΔX = 30 kg·m (6,030 kg·m on -120 m withdrawal), requiring external thrust unless symmetrically split.</summary>
+          <node id="concept:b3_recoil_and_com" name="Action–Reaction &amp; Non-Inertial Frames" kind="callable" role="transform" loc="17" fanIn="3" fanOut="7" pagerank="0.391" betweenness="0.078" depth="3" path="kg/concepts/b3_recoil_and_com.md" span="1-17" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>Accelerating the 50 kg carriage creates a fictitious force -m A(t) in the carriage frame and shifts system center-of-mass by M ΔX = 30 kg·m (6,030 kg·m on -120 m withdrawal), requiring external thrust unless symmetrically split.</summary>
+          </node>
+          <node id="sec:b3_recoil_and_com:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_recoil_and_com.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why does Volume VIII keep auditing 'agency, center-of-mass, and reaction forces' in P8D.4 — isn't this just moving a 50 kg machine along a track?</summary>
+          </node>
+          <node id="sec:b3_recoil_and_com:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_recoil_and_com.md" span="11-17" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Remember Project Proxima started from a warp-drive / reactionless-propulsion inquiry — so `P8D.4` performs an airtight **Newton's 3rd law audit** to make sure zero 'magic propulsion' snuck into the simulation.</summary>
+          </node>
+          <node id="sec:b3_recoil_and_com:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_recoil_and_com.md" span="19-24" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Non-Inertial Transform:** `ξ'' = g_rings(ξ, t) - X''(t)` (verified lab vs. carriage match in `P8A.1`).</summary>
+          </node>
+          <node id="sec:b3_recoil_and_com:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_recoil_and_com.md" span="26-28" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Confirms the apparatus is an externally powered gravitational tweezers, never a reactionless drive.</summary>
+          </node>
+          <node id="sec:b3_recoil_and_com:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_recoil_and_com.md" span="30-34" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- Carriage frame equivalence (P8A.1)</summary>
+          </node>
+        </node>
+        <node id="file:b3_ring_potential" name="Axisymmetric Ring Gravity &amp; Bore" kind="file" role="hub" loc="40" fanIn="5" fanOut="3" pagerank="0.483" betweenness="0.664" depth="3" path="kg/concepts/b3_ring_potential.md" span="1-40" dominator="true" community="comm:1">
+          <summary>A mass ring of radius R produces exact axial field g_x = -G M x / (x² + R²)^(3/2) — identical to a charged ring in E&amp;M. Its axial gradient T_xx changes sign precisely at |x| = R/√2, dictating every ring geometry in Proxima VIII.</summary>
+          <node id="concept:b3_ring_potential" name="Axisymmetric Ring Gravity &amp; Bore" kind="callable" role="hub" loc="21" fanIn="5" fanOut="8" pagerank="0.483" betweenness="0.664" depth="3" path="kg/concepts/b3_ring_potential.md" span="1-21" dominator="true" community="comm:1">
+            <signature>[rusty-review] L3 · EE–Physics Bridges</signature>
+            <summary>A mass ring of radius R produces exact axial field g_x = -G M x / (x² + R²)^(3/2) — identical to a charged ring in E&amp;M. Its axial gradient T_xx changes sign precisely at |x| = R/√2, dictating every ring geometry in Proxima VIII.</summary>
+          </node>
+          <node id="sec:b3_ring_potential:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_ring_potential.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>Why did R_f = 28.5 cm &gt; √2 d_flank suddenly flip the sign of the tidal force in quiet-start, and why does the withdrawal impulse formula have (s² + R_max²)^(3/2) in the denominator?</summary>
+          </node>
+          <node id="sec:b3_ring_potential:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="11" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_ring_potential.md" span="11-21" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Remember the classic sophomore Physics II / E&amp;M exam problem: **find the electric field on the axis of a uniformly charged ring of radius `R`**! By circular symmetry, sideways components cancel and every mass element con</summary>
+          </node>
+          <node id="sec:b3_ring_potential:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_ring_potential.md" span="23-28" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **On-Axis Ring Field:** `g_x(x) = -G M x / (x² + R²)^(3/2)`.</summary>
+          </node>
+          <node id="sec:b3_ring_potential:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_ring_potential.md" span="30-32" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Off-axis ring gravity (`r_⊥ &gt; 0`) has no elementary closed form and is computed via complete elliptic integrals (`K(m), E(m)`) in `p8_core.py`.</summary>
+          </node>
+          <node id="sec:b3_ring_potential:merged_from_multiple_branches" name="Merged From Multiple Branches" kind="state" role="data" loc="7" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/b3_ring_potential.md" span="34-40" community="comm:1">
+            <signature>## Merged From Multiple Branches</signature>
+            <summary>- 3-ring Paul trap kernel</summary>
+          </node>
+        </node>
+      </node>
+      <node id="pkg:L4_foundations" name="L4 · Sophomore BSEE Leaves" kind="package" role="hub" loc="170" fanIn="3" fanOut="0" pagerank="1.000" betweenness="0.000" depth="4">
+        <summary>Familiar sophomore EE and Physics I/II anchor concepts where recursive questioning stops (with crisp refresher notes).</summary>
+        <node id="file:f4_newton_gravity" name="Newtonian Gravity &amp; Potential (1/r)" kind="file" role="hub" loc="25" fanIn="6" fanOut="0" pagerank="1.000" betweenness="0.000" depth="4" path="kg/concepts/f4_newton_gravity.md" span="1-25" community="comm:1">
+          <summary>Familiar BSEE leaf: inverse-square gravity g = -∇Φ with Φ = -GM/r obeys linear superposition just like Coulomb electrostatics (q/4πε₀ ↔ -GM), except mass is strictly positive (no negative shielding).</summary>
+          <node id="concept:f4_newton_gravity" name="Newtonian Gravity &amp; Potential (1/r)" kind="callable" role="sink" loc="16" fanIn="6" fanOut="4" pagerank="1.000" betweenness="0.000" depth="4" path="kg/concepts/f4_newton_gravity.md" span="1-16" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: inverse-square gravity g = -∇Φ with Φ = -GM/r obeys linear superposition just like Coulomb electrostatics (q/4πε₀ ↔ -GM), except mass is strictly positive (no negative shielding).</summary>
+          </node>
+          <node id="sec:f4_newton_gravity:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_newton_gravity.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on Newtonian gravitational potential and its exact mapping to Coulomb electrostatics.</summary>
+          </node>
+          <node id="sec:f4_newton_gravity:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_newton_gravity.md" span="11-16" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Every electrostatic intuition you already have transfers **verbatim** to Newtonian gravity under one substitution:</summary>
+          </node>
+          <node id="sec:f4_newton_gravity:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_newton_gravity.md" span="18-21" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Point-Mass Potential &amp; Field:** `Φ(r) = -G M / r`, `g(r) = -∇Φ = -G M r̂ / r²`.</summary>
+          </node>
+          <node id="sec:f4_newton_gravity:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_newton_gravity.md" span="23-25" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Physics I + E&amp;M Coulomb twin). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_laplace_gauss" name="Gauss's Law &amp; Laplace (∇²Φ = 0)" kind="file" role="utility" loc="24" fanIn="3" fanOut="0" pagerank="0.640" betweenness="0.000" depth="4" path="kg/concepts/f4_laplace_gauss.md" span="1-24" community="comm:1">
+          <summary>Familiar BSEE leaf: ∇·g = -4πGρ reduces to Laplace's equation ∇²Φ = 0 in empty space — the exact twin of Gauss's law in source-free electrostatics/conductors, powering Earnshaw's theorem and zero-trace tides.</summary>
+          <node id="concept:f4_laplace_gauss" name="Gauss's Law &amp; Laplace (∇²Φ = 0)" kind="callable" role="sink" loc="15" fanIn="3" fanOut="4" pagerank="0.640" betweenness="0.000" depth="4" path="kg/concepts/f4_laplace_gauss.md" span="1-15" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: ∇·g = -4πGρ reduces to Laplace's equation ∇²Φ = 0 in empty space — the exact twin of Gauss's law in source-free electrostatics/conductors, powering Earnshaw's theorem and zero-trace tides.</summary>
+          </node>
+          <node id="sec:f4_laplace_gauss:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_laplace_gauss.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on Gauss's law and Laplace's equation from E&amp;M / conductor physics.</summary>
+          </node>
+          <node id="sec:f4_laplace_gauss:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_laplace_gauss.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>In sophomore E&amp;M and conductor physics, you used **`∇·E = ρ / ε₀`** and **`∇²V = 0`** in charge-free regions all the time (solving capacitor/waveguide potentials, uniqueness theorems, harmonic functions).</summary>
+          </node>
+          <node id="sec:f4_laplace_gauss:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_laplace_gauss.md" span="17-20" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Poisson's Equation:** `∇²Φ = 4π G ρ` (electrostatic twin: `∇²V = -ρ / ε₀`).</summary>
+          </node>
+          <node id="sec:f4_laplace_gauss:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_laplace_gauss.md" span="22-24" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Conductor physics / E&amp;M core). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_harmonic_oscillator" name="2nd-Order ODEs &amp; RLC Oscillators" kind="file" role="hub" loc="25" fanIn="6" fanOut="0" pagerank="0.922" betweenness="0.000" depth="4" path="kg/concepts/f4_harmonic_oscillator.md" span="1-25" community="comm:1">
+          <summary>Familiar BSEE leaf: x'' + ω² x = 0 (imaginary poles ±jω, stable oscillation) vs. x'' - λ² x = 0 (real poles ±λ, unstable saddle) — identical to lossless LC tanks vs. unstable positive-feedback circuits.</summary>
+          <node id="concept:f4_harmonic_oscillator" name="2nd-Order ODEs &amp; RLC Oscillators" kind="callable" role="sink" loc="16" fanIn="6" fanOut="4" pagerank="0.922" betweenness="0.000" depth="4" path="kg/concepts/f4_harmonic_oscillator.md" span="1-16" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: x'' + ω² x = 0 (imaginary poles ±jω, stable oscillation) vs. x'' - λ² x = 0 (real poles ±λ, unstable saddle) — identical to lossless LC tanks vs. unstable positive-feedback circuits.</summary>
+          </node>
+          <node id="sec:f4_harmonic_oscillator:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_harmonic_oscillator.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on 2nd-order linear ODE poles: stable oscillation vs. exponential saddle instability.</summary>
+          </node>
+          <node id="sec:f4_harmonic_oscillator:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="6" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_harmonic_oscillator.md" span="11-16" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>You've solved `L C v'' + v = 0` a hundred times in circuits and signals:</summary>
+          </node>
+          <node id="sec:f4_harmonic_oscillator:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_harmonic_oscillator.md" span="18-21" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Stable Valley:** `x'' + ω² x = 0 ⇒ x(t) = c_1 cos(ωt) + c_2 sin(ωt)`.</summary>
+          </node>
+          <node id="sec:f4_harmonic_oscillator:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_harmonic_oscillator.md" span="23-25" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Sophomore Circuits / DiffEq). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_fourier_parseval" name="Fourier, Parseval &amp; Demodulation" kind="file" role="utility" loc="24" fanIn="3" fanOut="0" pagerank="0.598" betweenness="0.000" depth="4" path="kg/concepts/f4_fourier_parseval.md" span="1-24" community="comm:1">
+          <summary>Familiar BSEE leaf: DSP core — Parseval equates time-domain RMS power to spectral energy Σ|X_k|², and multiplying two signals at frequency Ω rectifies cos²(Ωt) into a 1/2 DC component.</summary>
+          <node id="concept:f4_fourier_parseval" name="Fourier, Parseval &amp; Demodulation" kind="callable" role="sink" loc="15" fanIn="3" fanOut="4" pagerank="0.598" betweenness="0.000" depth="4" path="kg/concepts/f4_fourier_parseval.md" span="1-15" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: DSP core — Parseval equates time-domain RMS power to spectral energy Σ|X_k|², and multiplying two signals at frequency Ω rectifies cos²(Ωt) into a 1/2 DC component.</summary>
+          </node>
+          <node id="sec:f4_fourier_parseval:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_fourier_parseval.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on Parseval's theorem and trigonometric carrier rectification from Signals &amp; Systems / DSP.</summary>
+          </node>
+          <node id="sec:f4_fourier_parseval:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_fourier_parseval.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Two DSP identities you already carry in muscle memory power both the **Paul trap** and its **quietness limit**:</summary>
+          </node>
+          <node id="sec:f4_fourier_parseval:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_fourier_parseval.md" span="17-20" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Parseval's Identity (Periodic):** `T_rms² = (1/T) ∫_0^T |T(t)|² dt = Σ_{k=-∞}^{∞} |T_k|²`.</summary>
+          </node>
+          <node id="sec:f4_fourier_parseval:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_fourier_parseval.md" span="22-24" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (DSP / Signals &amp; Systems core). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_taylor_jacobian" name="Taylor Expansion &amp; Jacobian Matrix" kind="file" role="hub" loc="24" fanIn="7" fanOut="0" pagerank="0.992" betweenness="0.000" depth="4" path="kg/concepts/f4_taylor_jacobian.md" span="1-24" community="comm:1">
+          <summary>Familiar BSEE leaf: linearizing nonlinear dynamics around an operating point via first derivatives (Jacobian J), curvatures (Hessian H), and local volume scaling |det J| — shared by Control, ML, and mechanics.</summary>
+          <node id="concept:f4_taylor_jacobian" name="Taylor Expansion &amp; Jacobian Matrix" kind="callable" role="sink" loc="15" fanIn="7" fanOut="4" pagerank="0.992" betweenness="0.000" depth="4" path="kg/concepts/f4_taylor_jacobian.md" span="1-15" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: linearizing nonlinear dynamics around an operating point via first derivatives (Jacobian J), curvatures (Hessian H), and local volume scaling |det J| — shared by Control, ML, and mechanics.</summary>
+          </node>
+          <node id="sec:f4_taylor_jacobian:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_taylor_jacobian.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on multivariable Taylor linearization, Hessians, and Jacobian determinants.</summary>
+          </node>
+          <node id="sec:f4_taylor_jacobian:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_taylor_jacobian.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>You use this everywhere in **Control** (small-signal linearization of transistors or nonlinear plants) and **ML** (gradient + Hessian of a loss surface, change-of-variables `|det J|` in normalizing flows):</summary>
+          </node>
+          <node id="sec:f4_taylor_jacobian:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_taylor_jacobian.md" span="17-20" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **2nd-Order Multivariable Taylor:** `Φ(r_0 + Δr) ≈ Φ(r_0) + ∇Φ·Δr + ½ Δr^T H_Φ Δr` (`T = -H_Φ`).</summary>
+          </node>
+          <node id="sec:f4_taylor_jacobian:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_taylor_jacobian.md" span="22-24" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Multivariable Calc / Control / ML). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_impulse_momentum" name="Impulse, Momentum &amp; CoM" kind="file" role="utility" loc="24" fanIn="4" fanOut="0" pagerank="0.647" betweenness="0.000" depth="4" path="kg/concepts/f4_impulse_momentum.md" span="1-24" community="comm:1">
+          <summary>Familiar BSEE leaf: Δp = m Δv = ∫ F(t) dt and Newton's 3rd law (internal forces sum to zero, conserving center of mass). Directly governs withdrawal speed scaling and recoil-free split parking.</summary>
+          <node id="concept:f4_impulse_momentum" name="Impulse, Momentum &amp; CoM" kind="callable" role="sink" loc="15" fanIn="4" fanOut="4" pagerank="0.647" betweenness="0.000" depth="4" path="kg/concepts/f4_impulse_momentum.md" span="1-15" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: Δp = m Δv = ∫ F(t) dt and Newton's 3rd law (internal forces sum to zero, conserving center of mass). Directly governs withdrawal speed scaling and recoil-free split parking.</summary>
+          </node>
+          <node id="sec:f4_impulse_momentum:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_impulse_momentum.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on impulse-momentum integration and center-of-mass conservation.</summary>
+          </node>
+          <node id="sec:f4_impulse_momentum:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_impulse_momentum.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Physics I bedrock:</summary>
+          </node>
+          <node id="sec:f4_impulse_momentum:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_impulse_momentum.md" span="17-20" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Impulse–Momentum:** `Δv = ∫ a(t) dt = (1/v_w) ∫ a(s) ds` (substituting `dt = ds / v_w`).</summary>
+          </node>
+          <node id="sec:f4_impulse_momentum:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_impulse_momentum.md" span="22-24" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Physics I). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+        <node id="file:f4_feedback_control" name="Feedback Loops, Gain &amp; Sensor Noise" kind="file" role="utility" loc="24" fanIn="1" fanOut="0" pagerank="0.391" betweenness="0.000" depth="4" path="kg/concepts/f4_feedback_control.md" span="1-24" community="comm:1">
+          <summary>Familiar BSEE leaf: undergraduate Control &amp; DSP — measuring output with noise/latency and feeding back proportional + derivative corrections stabilizes unstable plants and rejects unknown disturbances.</summary>
+          <node id="concept:f4_feedback_control" name="Feedback Loops, Gain &amp; Sensor Noise" kind="callable" role="sink" loc="15" fanIn="1" fanOut="4" pagerank="0.391" betweenness="0.000" depth="4" path="kg/concepts/f4_feedback_control.md" span="1-15" community="comm:1">
+            <signature>[familiar-leaf] L4 · Sophomore BSEE Leaves</signature>
+            <summary>Familiar BSEE leaf: undergraduate Control &amp; DSP — measuring output with noise/latency and feeding back proportional + derivative corrections stabilizes unstable plants and rejects unknown disturbances.</summary>
+          </node>
+          <node id="sec:f4_feedback_control:twin_question" name="Twin Question" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_feedback_control.md" span="7-9" community="comm:1">
+            <signature>## Twin Question</signature>
+            <summary>[STOP — Familiar Sophomore Leaf] Quick refresher on closed-loop PD feedback, disturbance rejection, and sensor noise/latency trade-offs.</summary>
+          </node>
+          <node id="sec:f4_feedback_control:bsee_intuition_analogy" name="BSEE Intuition &amp; Analogy" kind="state" role="data" loc="5" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_feedback_control.md" span="11-15" community="comm:1">
+            <signature>## BSEE Intuition &amp; Analogy</signature>
+            <summary>Classic BSEE Control Systems:</summary>
+          </node>
+          <node id="sec:f4_feedback_control:key_math_proxima_viii_evidence" name="Key Math &amp; Proxima VIII Evidence" kind="state" role="data" loc="4" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_feedback_control.md" span="17-20" community="comm:1">
+            <signature>## Key Math &amp; Proxima VIII Evidence</signature>
+            <summary>- **Closed-Loop Characteristic Poly:** `s² + k_d s + k_p = 0` (damping ratio `ζ = k_d / (2√k_p)`).</summary>
+          </node>
+          <node id="sec:f4_feedback_control:scope_where_the_analogy_breaks" name="Scope &amp; Where the Analogy Breaks" kind="state" role="data" loc="3" fanIn="1" fanOut="0" pagerank="0.201" betweenness="0.000" path="kg/concepts/f4_feedback_control.md" span="22-24" community="comm:1">
+            <signature>## Scope &amp; Where the Analogy Breaks</signature>
+            <summary>Twin familiarity: HIGH (Control Systems &amp; DSP core). Recursive prerequisite dive stops here.</summary>
+          </node>
+        </node>
+      </node>
+    </node>
+  </sitemap>
+  <joints>
+    <joint id="e:1" src="concept:h0_can_we_let_go" dst="sec:h0_can_we_let_go:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:2" src="concept:h0_can_we_let_go" dst="sec:h0_can_we_let_go:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:3" src="concept:h0_can_we_let_go" dst="sec:h0_can_we_let_go:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="20" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:4" src="concept:h0_can_we_let_go" dst="sec:h0_can_we_let_go:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:5" src="concept:h0_open_vs_closed_verdict" dst="sec:h0_open_vs_closed_verdict:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:6" src="concept:h0_open_vs_closed_verdict" dst="sec:h0_open_vs_closed_verdict:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:7" src="concept:h0_open_vs_closed_verdict" dst="sec:h0_open_vs_closed_verdict:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:8" src="concept:h0_open_vs_closed_verdict" dst="sec:h0_open_vs_closed_verdict:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="23" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:9" src="concept:h0_receiver_and_agency" dst="sec:h0_receiver_and_agency:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:10" src="concept:h0_receiver_and_agency" dst="sec:h0_receiver_and_agency:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:11" src="concept:h0_receiver_and_agency" dst="sec:h0_receiver_and_agency:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:12" src="concept:h0_receiver_and_agency" dst="sec:h0_receiver_and_agency:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:13" src="concept:m1_paul_trap" dst="sec:m1_paul_trap:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:14" src="concept:m1_paul_trap" dst="sec:m1_paul_trap:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:15" src="concept:m1_paul_trap" dst="sec:m1_paul_trap:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:16" src="concept:m1_paul_trap" dst="sec:m1_paul_trap:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:17" src="concept:m1_paul_trap" dst="sec:m1_paul_trap:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:18" src="concept:m1_quiet_start_ramp" dst="sec:m1_quiet_start_ramp:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:19" src="concept:m1_quiet_start_ramp" dst="sec:m1_quiet_start_ramp:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:20" src="concept:m1_quiet_start_ramp" dst="sec:m1_quiet_start_ramp:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:21" src="concept:m1_quiet_start_ramp" dst="sec:m1_quiet_start_ramp:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:22" src="concept:m1_two_pulse_brake" dst="sec:m1_two_pulse_brake:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:23" src="concept:m1_two_pulse_brake" dst="sec:m1_two_pulse_brake:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:24" src="concept:m1_two_pulse_brake" dst="sec:m1_two_pulse_brake:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="20" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:25" src="concept:m1_two_pulse_brake" dst="sec:m1_two_pulse_brake:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="26" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:26" src="concept:m1_finite_withdrawal" dst="sec:m1_finite_withdrawal:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:27" src="concept:m1_finite_withdrawal" dst="sec:m1_finite_withdrawal:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:28" src="concept:m1_finite_withdrawal" dst="sec:m1_finite_withdrawal:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:29" src="concept:m1_finite_withdrawal" dst="sec:m1_finite_withdrawal:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="26" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:30" src="concept:m1_finite_withdrawal" dst="sec:m1_finite_withdrawal:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="30" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:31" src="concept:m1_closed_loop_cubic" dst="sec:m1_closed_loop_cubic:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:32" src="concept:m1_closed_loop_cubic" dst="sec:m1_closed_loop_cubic:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:33" src="concept:m1_closed_loop_cubic" dst="sec:m1_closed_loop_cubic:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:34" src="concept:m1_closed_loop_cubic" dst="sec:m1_closed_loop_cubic:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:35" src="concept:m1_closed_loop_cubic" dst="sec:m1_closed_loop_cubic:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:36" src="concept:m1_moving_vs_railway" dst="sec:m1_moving_vs_railway:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:37" src="concept:m1_moving_vs_railway" dst="sec:m1_moving_vs_railway:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:38" src="concept:m1_moving_vs_railway" dst="sec:m1_moving_vs_railway:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:39" src="concept:m1_moving_vs_railway" dst="sec:m1_moving_vs_railway:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:40" src="concept:m1_catcher_threshold" dst="sec:m1_catcher_threshold:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:41" src="concept:m1_catcher_threshold" dst="sec:m1_catcher_threshold:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:42" src="concept:m1_catcher_threshold" dst="sec:m1_catcher_threshold:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:43" src="concept:m1_catcher_threshold" dst="sec:m1_catcher_threshold:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:44" src="concept:t2_tidal_tensor" dst="sec:t2_tidal_tensor:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:45" src="concept:t2_tidal_tensor" dst="sec:t2_tidal_tensor:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:46" src="concept:t2_tidal_tensor" dst="sec:t2_tidal_tensor:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="21" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:47" src="concept:t2_tidal_tensor" dst="sec:t2_tidal_tensor:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:48" src="concept:t2_tidal_tensor" dst="sec:t2_tidal_tensor:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="31" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:49" src="concept:t2_pseudopotential" dst="sec:t2_pseudopotential:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:50" src="concept:t2_pseudopotential" dst="sec:t2_pseudopotential:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:51" src="concept:t2_pseudopotential" dst="sec:t2_pseudopotential:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:52" src="concept:t2_pseudopotential" dst="sec:t2_pseudopotential:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="26" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:53" src="concept:t2_pseudopotential" dst="sec:t2_pseudopotential:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="30" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:54" src="concept:t2_mathieu_stability" dst="sec:t2_mathieu_stability:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:55" src="concept:t2_mathieu_stability" dst="sec:t2_mathieu_stability:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:56" src="concept:t2_mathieu_stability" dst="sec:t2_mathieu_stability:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:57" src="concept:t2_mathieu_stability" dst="sec:t2_mathieu_stability:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:58" src="concept:t2_mathieu_stability" dst="sec:t2_mathieu_stability:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:59" src="concept:t2_liouville_theorem" dst="sec:t2_liouville_theorem:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:60" src="concept:t2_liouville_theorem" dst="sec:t2_liouville_theorem:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:61" src="concept:t2_liouville_theorem" dst="sec:t2_liouville_theorem:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:62" src="concept:t2_liouville_theorem" dst="sec:t2_liouville_theorem:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:63" src="concept:t2_liouville_theorem" dst="sec:t2_liouville_theorem:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="31" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:64" src="concept:t2_parseval_quietness" dst="sec:t2_parseval_quietness:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:65" src="concept:t2_parseval_quietness" dst="sec:t2_parseval_quietness:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:66" src="concept:t2_parseval_quietness" dst="sec:t2_parseval_quietness:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="20" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:67" src="concept:t2_parseval_quietness" dst="sec:t2_parseval_quietness:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="29" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:68" src="concept:t2_separatrix_braking" dst="sec:t2_separatrix_braking:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:69" src="concept:t2_separatrix_braking" dst="sec:t2_separatrix_braking:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:70" src="concept:t2_separatrix_braking" dst="sec:t2_separatrix_braking:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="20" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:71" src="concept:t2_separatrix_braking" dst="sec:t2_separatrix_braking:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="26" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:72" src="concept:t2_multipole_cancellation" dst="sec:t2_multipole_cancellation:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:73" src="concept:t2_multipole_cancellation" dst="sec:t2_multipole_cancellation:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:74" src="concept:t2_multipole_cancellation" dst="sec:t2_multipole_cancellation:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="23" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:75" src="concept:t2_multipole_cancellation" dst="sec:t2_multipole_cancellation:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="29" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:76" src="concept:t2_multipole_cancellation" dst="sec:t2_multipole_cancellation:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="33" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:77" src="concept:t2_adiabatic_ramp" dst="sec:t2_adiabatic_ramp:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:78" src="concept:t2_adiabatic_ramp" dst="sec:t2_adiabatic_ramp:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:79" src="concept:t2_adiabatic_ramp" dst="sec:t2_adiabatic_ramp:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:80" src="concept:t2_adiabatic_ramp" dst="sec:t2_adiabatic_ramp:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:81" src="concept:b3_earnshaw_theorem" dst="sec:b3_earnshaw_theorem:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:82" src="concept:b3_earnshaw_theorem" dst="sec:b3_earnshaw_theorem:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:83" src="concept:b3_earnshaw_theorem" dst="sec:b3_earnshaw_theorem:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:84" src="concept:b3_earnshaw_theorem" dst="sec:b3_earnshaw_theorem:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:85" src="concept:b3_earnshaw_theorem" dst="sec:b3_earnshaw_theorem:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:86" src="concept:b3_time_scale_averaging" dst="sec:b3_time_scale_averaging:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:87" src="concept:b3_time_scale_averaging" dst="sec:b3_time_scale_averaging:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:88" src="concept:b3_time_scale_averaging" dst="sec:b3_time_scale_averaging:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="21" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:89" src="concept:b3_time_scale_averaging" dst="sec:b3_time_scale_averaging:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:90" src="concept:b3_time_scale_averaging" dst="sec:b3_time_scale_averaging:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="31" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:91" src="concept:b3_parametric_floquet" dst="sec:b3_parametric_floquet:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:92" src="concept:b3_parametric_floquet" dst="sec:b3_parametric_floquet:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:93" src="concept:b3_parametric_floquet" dst="sec:b3_parametric_floquet:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="21" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:94" src="concept:b3_parametric_floquet" dst="sec:b3_parametric_floquet:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="27" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:95" src="concept:b3_hamiltonian_phase_space" dst="sec:b3_hamiltonian_phase_space:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:96" src="concept:b3_hamiltonian_phase_space" dst="sec:b3_hamiltonian_phase_space:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:97" src="concept:b3_hamiltonian_phase_space" dst="sec:b3_hamiltonian_phase_space:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:98" src="concept:b3_hamiltonian_phase_space" dst="sec:b3_hamiltonian_phase_space:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:99" src="concept:b3_hamiltonian_phase_space" dst="sec:b3_hamiltonian_phase_space:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:100" src="concept:b3_state_space_feedback" dst="sec:b3_state_space_feedback:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:101" src="concept:b3_state_space_feedback" dst="sec:b3_state_space_feedback:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:102" src="concept:b3_state_space_feedback" dst="sec:b3_state_space_feedback:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:103" src="concept:b3_state_space_feedback" dst="sec:b3_state_space_feedback:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="25" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:104" src="concept:b3_state_space_feedback" dst="sec:b3_state_space_feedback:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="29" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:105" src="concept:b3_recoil_and_com" dst="sec:b3_recoil_and_com:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:106" src="concept:b3_recoil_and_com" dst="sec:b3_recoil_and_com:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:107" src="concept:b3_recoil_and_com" dst="sec:b3_recoil_and_com:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="19" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:108" src="concept:b3_recoil_and_com" dst="sec:b3_recoil_and_com:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="26" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:109" src="concept:b3_recoil_and_com" dst="sec:b3_recoil_and_com:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="30" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:110" src="concept:b3_ring_potential" dst="sec:b3_ring_potential:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:111" src="concept:b3_ring_potential" dst="sec:b3_ring_potential:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:112" src="concept:b3_ring_potential" dst="sec:b3_ring_potential:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="23" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:113" src="concept:b3_ring_potential" dst="sec:b3_ring_potential:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="30" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:114" src="concept:b3_ring_potential" dst="sec:b3_ring_potential:merged_from_multiple_branches" kind="USES_TYPE" weight="1" line="34" label="Section · Merged From Multiple Branches"/>
+    <joint id="e:115" src="concept:f4_newton_gravity" dst="sec:f4_newton_gravity:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:116" src="concept:f4_newton_gravity" dst="sec:f4_newton_gravity:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:117" src="concept:f4_newton_gravity" dst="sec:f4_newton_gravity:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="18" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:118" src="concept:f4_newton_gravity" dst="sec:f4_newton_gravity:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="23" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:119" src="concept:f4_laplace_gauss" dst="sec:f4_laplace_gauss:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:120" src="concept:f4_laplace_gauss" dst="sec:f4_laplace_gauss:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:121" src="concept:f4_laplace_gauss" dst="sec:f4_laplace_gauss:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:122" src="concept:f4_laplace_gauss" dst="sec:f4_laplace_gauss:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="22" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:123" src="concept:f4_harmonic_oscillator" dst="sec:f4_harmonic_oscillator:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:124" src="concept:f4_harmonic_oscillator" dst="sec:f4_harmonic_oscillator:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:125" src="concept:f4_harmonic_oscillator" dst="sec:f4_harmonic_oscillator:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="18" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:126" src="concept:f4_harmonic_oscillator" dst="sec:f4_harmonic_oscillator:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="23" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:127" src="concept:f4_fourier_parseval" dst="sec:f4_fourier_parseval:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:128" src="concept:f4_fourier_parseval" dst="sec:f4_fourier_parseval:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:129" src="concept:f4_fourier_parseval" dst="sec:f4_fourier_parseval:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:130" src="concept:f4_fourier_parseval" dst="sec:f4_fourier_parseval:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="22" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:131" src="concept:f4_taylor_jacobian" dst="sec:f4_taylor_jacobian:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:132" src="concept:f4_taylor_jacobian" dst="sec:f4_taylor_jacobian:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:133" src="concept:f4_taylor_jacobian" dst="sec:f4_taylor_jacobian:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:134" src="concept:f4_taylor_jacobian" dst="sec:f4_taylor_jacobian:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="22" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:135" src="concept:f4_impulse_momentum" dst="sec:f4_impulse_momentum:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:136" src="concept:f4_impulse_momentum" dst="sec:f4_impulse_momentum:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:137" src="concept:f4_impulse_momentum" dst="sec:f4_impulse_momentum:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:138" src="concept:f4_impulse_momentum" dst="sec:f4_impulse_momentum:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="22" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:139" src="concept:f4_feedback_control" dst="sec:f4_feedback_control:twin_question" kind="USES_TYPE" weight="1" line="7" label="Section · Twin Question"/>
+    <joint id="e:140" src="concept:f4_feedback_control" dst="sec:f4_feedback_control:bsee_intuition_analogy" kind="USES_TYPE" weight="1" line="11" label="Section · BSEE Intuition &amp; Analogy"/>
+    <joint id="e:141" src="concept:f4_feedback_control" dst="sec:f4_feedback_control:key_math_proxima_viii_evidence" kind="USES_TYPE" weight="1" line="17" label="Section · Key Math &amp; Proxima VIII Evidence"/>
+    <joint id="e:142" src="concept:f4_feedback_control" dst="sec:f4_feedback_control:scope_where_the_analogy_breaks" kind="USES_TYPE" weight="1" line="22" label="Section · Scope &amp; Where the Analogy Breaks"/>
+    <joint id="e:143" src="concept:h0_can_we_let_go" dst="concept:m1_paul_trap" kind="CALLS" weight="5" line="1" label="Requires · passive 3D dynamic capture"/>
+    <joint id="e:144" src="concept:h0_can_we_let_go" dst="concept:m1_quiet_start_ramp" kind="READS" weight="4" line="1" label="Verifies · silent 0.02 E capture start"/>
+    <joint id="e:145" src="concept:h0_can_we_let_go" dst="concept:m1_two_pulse_brake" kind="CALLS" weight="4" line="1" label="Requires · nominal open-loop handoff"/>
+    <joint id="e:146" src="concept:h0_can_we_let_go" dst="concept:m1_finite_withdrawal" kind="CALLS" weight="6" line="1" label="Requires · physical disengagement law"/>
+    <joint id="e:147" src="concept:h0_can_we_let_go" dst="concept:m1_closed_loop_cubic" kind="CALLS" weight="6" line="1" label="Requires · robust 50/50 quiet solution"/>
+    <joint id="e:148" src="concept:h0_can_we_let_go" dst="concept:m1_moving_vs_railway" kind="READS" weight="3" line="1" label="Contrasts · why fixed track fails"/>
+    <joint id="e:149" src="concept:h0_can_we_let_go" dst="concept:h0_open_vs_closed_verdict" kind="READS" weight="5" line="1" label="Synthesizes · open-loop vs feedback split"/>
+    <joint id="e:150" src="concept:h0_can_we_let_go" dst="concept:h0_receiver_and_agency" kind="READS" weight="4" line="1" label="Synthesizes · withdrawal &amp; receiver honesty"/>
+    <joint id="e:151" src="concept:h0_open_vs_closed_verdict" dst="concept:m1_two_pulse_brake" kind="CALLS" weight="5" line="1" label="Audits · 0/50 open-loop fragility"/>
+    <joint id="e:152" src="concept:h0_open_vs_closed_verdict" dst="concept:m1_closed_loop_cubic" kind="CALLS" weight="6" line="1" label="Verifies · 50/50 closed-loop robustness"/>
+    <joint id="e:153" src="concept:h0_open_vs_closed_verdict" dst="concept:t2_liouville_theorem" kind="CALLS" weight="6" line="1" label="Explained by · 0.9999x vs 51,437x emittance"/>
+    <joint id="e:154" src="concept:h0_open_vs_closed_verdict" dst="concept:t2_parseval_quietness" kind="CALLS" weight="5" line="1" label="Explained by · 156 E vs &lt;0.01 E quietness"/>
+    <joint id="e:155" src="concept:h0_receiver_and_agency" dst="concept:m1_finite_withdrawal" kind="CALLS" weight="6" line="1" label="Requires · -120 m intact vs ±8 m split"/>
+    <joint id="e:156" src="concept:h0_receiver_and_agency" dst="concept:m1_moving_vs_railway" kind="CALLS" weight="5" line="1" label="Requires · parked railway static tide"/>
+    <joint id="e:157" src="concept:h0_receiver_and_agency" dst="concept:m1_catcher_threshold" kind="CALLS" weight="5" line="1" label="Requires · 0.74 µg catcher &amp; 8.5 m pull"/>
+    <joint id="e:158" src="concept:m1_paul_trap" dst="concept:t2_pseudopotential" kind="CALLS" weight="6" line="1" label="Requires · time-averaged 3D bowl"/>
+    <joint id="e:159" src="concept:m1_paul_trap" dst="concept:t2_mathieu_stability" kind="CALLS" weight="5" line="1" label="Requires · stable drive frequency window"/>
+    <joint id="e:160" src="concept:m1_paul_trap" dst="concept:t2_tidal_tensor" kind="CALLS" weight="5" line="1" label="Requires · alternating T_xx / T_rr tides"/>
+    <joint id="e:161" src="concept:m1_paul_trap" dst="concept:b3_ring_potential" kind="READS" weight="4" line="1" label="Geometry · 3-ring radial breathing kernel"/>
+    <joint id="e:162" src="concept:m1_quiet_start_ramp" dst="concept:t2_tidal_tensor" kind="CALLS" weight="5" line="1" label="Requires · exact static T_ij(0) = 0 park"/>
+    <joint id="e:163" src="concept:m1_quiet_start_ramp" dst="concept:t2_adiabatic_ramp" kind="CALLS" weight="6" line="1" label="Requires · zero-DC variable-stroke ramp"/>
+    <joint id="e:164" src="concept:m1_quiet_start_ramp" dst="concept:t2_pseudopotential" kind="READS" weight="3" line="1" label="Builds into · full dynamic capture well"/>
+    <joint id="e:165" src="concept:m1_quiet_start_ramp" dst="concept:b3_ring_potential" kind="CALLS" weight="5" line="1" label="Requires · R = √2 d_flank sign flip"/>
+    <joint id="e:166" src="concept:m1_two_pulse_brake" dst="concept:t2_separatrix_braking" kind="CALLS" weight="6" line="1" label="Requires · 2-stage hilltop braking"/>
+    <joint id="e:167" src="concept:m1_two_pulse_brake" dst="concept:t2_liouville_theorem" kind="CALLS" weight="5" line="1" label="Constrained by · 25x velocity stretch"/>
+    <joint id="e:168" src="concept:m1_two_pulse_brake" dst="concept:t2_tidal_tensor" kind="CALLS" weight="4" line="1" label="Requires · +348 E axial &amp; +116 E radial hills"/>
+    <joint id="e:169" src="concept:m1_finite_withdrawal" dst="concept:b3_recoil_and_com" kind="CALLS" weight="5" line="1" label="Requires · reaction force &amp; split recoil"/>
+    <joint id="e:170" src="concept:m1_finite_withdrawal" dst="concept:b3_ring_potential" kind="CALLS" weight="5" line="1" label="Requires · exact ∫ s/(s²+R²)^(3/2) tail"/>
+    <joint id="e:171" src="concept:m1_finite_withdrawal" dst="concept:f4_impulse_momentum" kind="CALLS" weight="6" line="1" label="Requires · |Δv|_w ∝ 1/v_w impulse law"/>
+    <joint id="e:172" src="concept:m1_finite_withdrawal" dst="concept:f4_newton_gravity" kind="READS" weight="4" line="1" label="Requires · GM/D_w² static parking floor"/>
+    <joint id="e:173" src="concept:m1_closed_loop_cubic" dst="concept:t2_multipole_cancellation" kind="CALLS" weight="6" line="1" label="Requires · cubic l=1,2,3 cancellation"/>
+    <joint id="e:174" src="concept:m1_closed_loop_cubic" dst="concept:t2_liouville_theorem" kind="CALLS" weight="5" line="1" label="Bypasses · dissipative phase compression"/>
+    <joint id="e:175" src="concept:m1_closed_loop_cubic" dst="concept:b3_state_space_feedback" kind="CALLS" weight="6" line="1" label="Requires · optical PD sensing &amp; trims"/>
+    <joint id="e:176" src="concept:m1_closed_loop_cubic" dst="concept:t2_parseval_quietness" kind="READS" weight="4" line="1" label="Escapes · open-loop 156 E RMS wall"/>
+    <joint id="e:177" src="concept:m1_moving_vs_railway" dst="concept:t2_tidal_tensor" kind="CALLS" weight="5" line="1" label="Fails via · 1.35–39.5 E static parked tide"/>
+    <joint id="e:178" src="concept:m1_moving_vs_railway" dst="concept:b3_recoil_and_com" kind="READS" weight="3" line="1" label="Contrasts · anchored track vs moving mass"/>
+    <joint id="e:179" src="concept:m1_moving_vs_railway" dst="concept:b3_ring_potential" kind="CALLS" weight="4" line="1" label="Geometry · retracted R_max = 0.45 m rings"/>
+    <joint id="e:180" src="concept:m1_catcher_threshold" dst="concept:b3_recoil_and_com" kind="CALLS" weight="4" line="1" label="Requires · mutual 2-body receiver motion"/>
+    <joint id="e:181" src="concept:m1_catcher_threshold" dst="concept:f4_newton_gravity" kind="CALLS" weight="6" line="1" label="Requires · escape mass r v² / (2G)"/>
+    <joint id="e:182" src="concept:m1_catcher_threshold" dst="concept:f4_impulse_momentum" kind="READS" weight="3" line="1" label="Estimates · 8.50 m target slingshot"/>
+    <joint id="e:183" src="concept:t2_tidal_tensor" dst="concept:b3_earnshaw_theorem" kind="CALLS" weight="6" line="1" label="Locked by · Tr(T) = -∇²Φ = 0 saddle rule"/>
+    <joint id="e:184" src="concept:t2_tidal_tensor" dst="concept:f4_taylor_jacobian" kind="CALLS" weight="5" line="1" label="Defined as · negative Hessian -∂²Φ/∂x_i∂x_j"/>
+    <joint id="e:185" src="concept:t2_tidal_tensor" dst="concept:f4_newton_gravity" kind="CALLS" weight="4" line="1" label="Differentiates · g = -∇Φ field"/>
+    <joint id="e:186" src="concept:t2_pseudopotential" dst="concept:b3_time_scale_averaging" kind="CALLS" weight="6" line="1" label="Derived by · fast/slow carrier averaging"/>
+    <joint id="e:187" src="concept:t2_pseudopotential" dst="concept:t2_tidal_tensor" kind="CALLS" weight="5" line="1" label="Averages · oscillating T(t) quadrupole"/>
+    <joint id="e:188" src="concept:t2_pseudopotential" dst="concept:b3_earnshaw_theorem" kind="READS" weight="4" line="1" label="Circumvents · static saddle prohibition"/>
+    <joint id="e:189" src="concept:t2_pseudopotential" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="4" line="1" label="Yields · effective ω_sec spring bowl"/>
+    <joint id="e:190" src="concept:t2_mathieu_stability" dst="concept:b3_parametric_floquet" kind="CALLS" weight="6" line="1" label="Solved via · Floquet monodromy |Tr M| &lt; 2"/>
+    <joint id="e:191" src="concept:t2_mathieu_stability" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="5" line="1" label="Generalizes · time-varying stiffness ODE"/>
+    <joint id="e:192" src="concept:t2_mathieu_stability" dst="concept:f4_taylor_jacobian" kind="READS" weight="3" line="1" label="Linearizes · small oscillations near origin"/>
+    <joint id="e:193" src="concept:t2_liouville_theorem" dst="concept:b3_hamiltonian_phase_space" kind="CALLS" weight="6" line="1" label="Proved by · zero phase-space divergence"/>
+    <joint id="e:194" src="concept:t2_liouville_theorem" dst="concept:b3_state_space_feedback" kind="READS" weight="5" line="1" label="Contrasts · non-Hamiltonian cooling Tr&lt;0"/>
+    <joint id="e:195" src="concept:t2_liouville_theorem" dst="concept:f4_taylor_jacobian" kind="CALLS" weight="5" line="1" label="Formulated as · flow Jacobian det(J) = 1"/>
+    <joint id="e:196" src="concept:t2_parseval_quietness" dst="concept:t2_pseudopotential" kind="CALLS" weight="5" line="1" label="Bounds · ω_sec² &lt;= T_rms² / Ω²"/>
+    <joint id="e:197" src="concept:t2_parseval_quietness" dst="concept:t2_mathieu_stability" kind="CALLS" weight="5" line="1" label="Capped by · q &lt; 0.908 minimum Ω"/>
+    <joint id="e:198" src="concept:t2_parseval_quietness" dst="concept:f4_fourier_parseval" kind="CALLS" weight="6" line="1" label="EE Anchor · Parseval RMS harmonic sum"/>
+    <joint id="e:199" src="concept:t2_separatrix_braking" dst="concept:b3_hamiltonian_phase_space" kind="CALLS" weight="6" line="1" label="Visualized as · hyperbolic X-saddle"/>
+    <joint id="e:200" src="concept:t2_separatrix_braking" dst="concept:t2_tidal_tensor" kind="CALLS" weight="5" line="1" label="Driven by · positive hill eigenvalue +λ²"/>
+    <joint id="e:201" src="concept:t2_separatrix_braking" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="5" line="1" label="Solved by · real poles ±λ (e^-λt vs e^+λt)"/>
+    <joint id="e:202" src="concept:t2_multipole_cancellation" dst="concept:b3_earnshaw_theorem" kind="CALLS" weight="5" line="1" label="Constrained by · harmonic spherical modes"/>
+    <joint id="e:203" src="concept:t2_multipole_cancellation" dst="concept:b3_ring_potential" kind="CALLS" weight="4" line="1" label="Applied to · Helmholtz-cone l=4 Gerlich"/>
+    <joint id="e:204" src="concept:t2_multipole_cancellation" dst="concept:f4_laplace_gauss" kind="CALLS" weight="5" line="1" label="Expands · ∇²Φ = 0 in spherical harmonics"/>
+    <joint id="e:205" src="concept:t2_multipole_cancellation" dst="concept:f4_taylor_jacobian" kind="READS" weight="3" line="1" label="Zeroes · 1st/2nd/3rd spatial derivatives"/>
+    <joint id="e:206" src="concept:t2_adiabatic_ramp" dst="concept:t2_mathieu_stability" kind="CALLS" weight="5" line="1" label="Requires · zero DC bias a = 0 during ramp"/>
+    <joint id="e:207" src="concept:t2_adiabatic_ramp" dst="concept:b3_time_scale_averaging" kind="CALLS" weight="5" line="1" label="Assumes · slow envelope |ω̇| &lt;&lt; ω²"/>
+    <joint id="e:208" src="concept:t2_adiabatic_ramp" dst="concept:b3_hamiltonian_phase_space" kind="CALLS" weight="5" line="1" label="Conserves · loop area J = ∮ p dq"/>
+    <joint id="e:209" src="concept:b3_earnshaw_theorem" dst="concept:f4_laplace_gauss" kind="CALLS" weight="6" line="1" label="EE Anchor · ∇²Φ = 0 forbids 3D minimum"/>
+    <joint id="e:210" src="concept:b3_earnshaw_theorem" dst="concept:f4_newton_gravity" kind="CALLS" weight="4" line="1" label="Applies to · inverse-square 1/r field"/>
+    <joint id="e:211" src="concept:b3_time_scale_averaging" dst="concept:f4_fourier_parseval" kind="CALLS" weight="6" line="1" label="EE Anchor · cos²(Ωt) DC demodulation"/>
+    <joint id="e:212" src="concept:b3_time_scale_averaging" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="5" line="1" label="EE Anchor · -1/Ω² double-integration phase"/>
+    <joint id="e:213" src="concept:b3_parametric_floquet" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="5" line="1" label="EE Anchor · 2nd-order linear resonator"/>
+    <joint id="e:214" src="concept:b3_parametric_floquet" dst="concept:f4_fourier_parseval" kind="READS" weight="4" line="1" label="EE Anchor · periodic modulation harmonics"/>
+    <joint id="e:215" src="concept:b3_hamiltonian_phase_space" dst="concept:f4_taylor_jacobian" kind="CALLS" weight="5" line="1" label="EE Anchor · divergence &amp; det(J) = 1"/>
+    <joint id="e:216" src="concept:b3_hamiltonian_phase_space" dst="concept:f4_harmonic_oscillator" kind="CALLS" weight="5" line="1" label="EE Anchor · lossless LC phase portrait"/>
+    <joint id="e:217" src="concept:b3_hamiltonian_phase_space" dst="concept:f4_impulse_momentum" kind="READS" weight="4" line="1" label="EE Anchor · canonical momentum p = mv"/>
+    <joint id="e:218" src="concept:b3_state_space_feedback" dst="concept:f4_feedback_control" kind="CALLS" weight="6" line="1" label="EE Anchor · PD poles, damping &amp; noise"/>
+    <joint id="e:219" src="concept:b3_state_space_feedback" dst="concept:f4_taylor_jacobian" kind="CALLS" weight="4" line="1" label="EE Anchor · closed-loop Tr(A - BK) &lt; 0"/>
+    <joint id="e:220" src="concept:b3_recoil_and_com" dst="concept:f4_impulse_momentum" kind="CALLS" weight="6" line="1" label="EE Anchor · Newton 3rd law &amp; CoM"/>
+    <joint id="e:221" src="concept:b3_recoil_and_com" dst="concept:f4_newton_gravity" kind="READS" weight="4" line="1" label="EE Anchor · mutual gravitational force"/>
+    <joint id="e:222" src="concept:b3_ring_potential" dst="concept:f4_newton_gravity" kind="CALLS" weight="6" line="1" label="EE Anchor · charged-ring 1/r² superposition"/>
+    <joint id="e:223" src="concept:b3_ring_potential" dst="concept:f4_laplace_gauss" kind="READS" weight="3" line="1" label="Checks · axial/radial curvature balance"/>
+    <joint id="e:224" src="concept:b3_ring_potential" dst="concept:f4_taylor_jacobian" kind="CALLS" weight="4" line="1" label="Differentiates · g_x(x) to find R/√2 peak"/>
+  </joints>
+  <circuits>
+    <circuit id="circuit:critical" name="Critical Path · BSEE → Horizon" kind="critical_path" entry="concept:h0_can_we_let_go" score="338.6">
+      <actuation-sequence>
+        <step order="1" node="concept:h0_can_we_let_go" dominator="true" sink="false"/>
+        <step order="2" node="concept:m1_closed_loop_cubic" dominator="true" sink="false"/>
+        <step order="3" node="concept:m1_finite_withdrawal" dominator="true" sink="false"/>
+        <step order="4" node="concept:m1_paul_trap" dominator="true" sink="false"/>
+        <step order="5" node="concept:b3_state_space_feedback" dominator="true" sink="false"/>
+        <step order="6" node="concept:t2_liouville_theorem" dominator="true" sink="false"/>
+        <step order="7" node="concept:f4_impulse_momentum" dominator="false" sink="true"/>
+        <step order="8" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="9" node="concept:t2_pseudopotential" dominator="true" sink="false"/>
+        <step order="10" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="11" node="concept:f4_feedback_control" dominator="false" sink="true"/>
+        <step order="12" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="13" node="concept:b3_hamiltonian_phase_space" dominator="true" sink="false"/>
+        <step order="14" node="concept:b3_time_scale_averaging" dominator="true" sink="false"/>
+        <step order="15" node="concept:f4_harmonic_oscillator" dominator="false" sink="true"/>
+        <step order="16" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="17" node="concept:f4_fourier_parseval" dominator="false" sink="true"/>
+        <step order="18" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_harmonic_oscillator"/>
+        <milestone order="4" node="concept:f4_impulse_momentum"/>
+        <milestone order="5" node="concept:f4_laplace_gauss"/>
+        <milestone order="6" node="concept:f4_fourier_parseval"/>
+        <milestone order="7" node="concept:f4_feedback_control"/>
+        <milestone order="8" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="9" node="concept:b3_hamiltonian_phase_space"/>
+        <milestone order="10" node="concept:b3_time_scale_averaging"/>
+        <milestone order="11" node="concept:b3_state_space_feedback"/>
+        <milestone order="12" node="concept:t2_tidal_tensor"/>
+        <milestone order="13" node="concept:t2_liouville_theorem"/>
+        <milestone order="14" node="concept:t2_pseudopotential"/>
+        <milestone order="15" node="concept:m1_finite_withdrawal"/>
+        <milestone order="16" node="concept:m1_closed_loop_cubic"/>
+        <milestone order="17" node="concept:m1_paul_trap"/>
+        <milestone order="18" node="concept:h0_can_we_let_go"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:1" name="Paul Trap Confinement" kind="flow" entry="concept:m1_paul_trap" score="150.6">
+      <actuation-sequence>
+        <step order="1" node="concept:m1_paul_trap" dominator="true" sink="false"/>
+        <step order="2" node="concept:t2_pseudopotential" dominator="true" sink="false"/>
+        <step order="3" node="concept:t2_mathieu_stability" dominator="true" sink="false"/>
+        <step order="4" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="5" node="concept:b3_ring_potential" dominator="true" sink="false"/>
+        <step order="6" node="concept:b3_time_scale_averaging" dominator="true" sink="false"/>
+        <step order="7" node="concept:f4_harmonic_oscillator" dominator="false" sink="true"/>
+        <step order="8" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="9" node="concept:b3_parametric_floquet" dominator="false" sink="false"/>
+        <step order="10" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="11" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="12" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+        <step order="13" node="concept:f4_fourier_parseval" dominator="false" sink="true"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_harmonic_oscillator"/>
+        <milestone order="4" node="concept:f4_laplace_gauss"/>
+        <milestone order="5" node="concept:f4_fourier_parseval"/>
+        <milestone order="6" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="7" node="concept:b3_ring_potential"/>
+        <milestone order="8" node="concept:b3_time_scale_averaging"/>
+        <milestone order="9" node="concept:b3_parametric_floquet"/>
+        <milestone order="10" node="concept:t2_tidal_tensor"/>
+        <milestone order="11" node="concept:t2_mathieu_stability"/>
+        <milestone order="12" node="concept:t2_pseudopotential"/>
+        <milestone order="13" node="concept:m1_paul_trap"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:2" name="Open-Loop vs. Feedback" kind="flow" entry="concept:h0_open_vs_closed_verdict" score="201.8">
+      <actuation-sequence>
+        <step order="1" node="concept:h0_open_vs_closed_verdict" dominator="true" sink="false"/>
+        <step order="2" node="concept:m1_closed_loop_cubic" dominator="true" sink="false"/>
+        <step order="3" node="concept:t2_liouville_theorem" dominator="true" sink="false"/>
+        <step order="4" node="concept:m1_two_pulse_brake" dominator="true" sink="false"/>
+        <step order="5" node="concept:t2_parseval_quietness" dominator="true" sink="false"/>
+        <step order="6" node="concept:b3_state_space_feedback" dominator="true" sink="false"/>
+        <step order="7" node="concept:t2_multipole_cancellation" dominator="true" sink="false"/>
+        <step order="8" node="concept:b3_hamiltonian_phase_space" dominator="true" sink="false"/>
+        <step order="9" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="10" node="concept:t2_separatrix_braking" dominator="false" sink="false"/>
+        <step order="11" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="12" node="concept:f4_fourier_parseval" dominator="false" sink="true"/>
+        <step order="13" node="concept:t2_mathieu_stability" dominator="true" sink="false"/>
+        <step order="14" node="concept:t2_pseudopotential" dominator="true" sink="false"/>
+        <step order="15" node="concept:f4_feedback_control" dominator="false" sink="true"/>
+        <step order="16" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="17" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+        <step order="18" node="concept:b3_ring_potential" dominator="true" sink="false"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_taylor_jacobian"/>
+        <milestone order="2" node="concept:f4_laplace_gauss"/>
+        <milestone order="3" node="concept:f4_fourier_parseval"/>
+        <milestone order="4" node="concept:f4_feedback_control"/>
+        <milestone order="5" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="6" node="concept:b3_hamiltonian_phase_space"/>
+        <milestone order="7" node="concept:b3_ring_potential"/>
+        <milestone order="8" node="concept:b3_state_space_feedback"/>
+        <milestone order="9" node="concept:t2_tidal_tensor"/>
+        <milestone order="10" node="concept:t2_mathieu_stability"/>
+        <milestone order="11" node="concept:t2_liouville_theorem"/>
+        <milestone order="12" node="concept:t2_pseudopotential"/>
+        <milestone order="13" node="concept:t2_parseval_quietness"/>
+        <milestone order="14" node="concept:t2_multipole_cancellation"/>
+        <milestone order="15" node="concept:t2_separatrix_braking"/>
+        <milestone order="16" node="concept:m1_closed_loop_cubic"/>
+        <milestone order="17" node="concept:m1_two_pulse_brake"/>
+        <milestone order="18" node="concept:h0_open_vs_closed_verdict"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:3" name="Quiet-Start Capture" kind="flow" entry="concept:m1_quiet_start_ramp" score="175.8">
+      <actuation-sequence>
+        <step order="1" node="concept:m1_quiet_start_ramp" dominator="true" sink="false"/>
+        <step order="2" node="concept:t2_adiabatic_ramp" dominator="true" sink="false"/>
+        <step order="3" node="concept:b3_ring_potential" dominator="true" sink="false"/>
+        <step order="4" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="5" node="concept:t2_pseudopotential" dominator="true" sink="false"/>
+        <step order="6" node="concept:b3_hamiltonian_phase_space" dominator="true" sink="false"/>
+        <step order="7" node="concept:b3_time_scale_averaging" dominator="true" sink="false"/>
+        <step order="8" node="concept:t2_mathieu_stability" dominator="true" sink="false"/>
+        <step order="9" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="10" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="11" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+        <step order="12" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="13" node="concept:f4_harmonic_oscillator" dominator="false" sink="true"/>
+        <step order="14" node="concept:f4_impulse_momentum" dominator="false" sink="true"/>
+        <step order="15" node="concept:f4_fourier_parseval" dominator="false" sink="true"/>
+        <step order="16" node="concept:b3_parametric_floquet" dominator="false" sink="false"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_harmonic_oscillator"/>
+        <milestone order="4" node="concept:f4_impulse_momentum"/>
+        <milestone order="5" node="concept:f4_laplace_gauss"/>
+        <milestone order="6" node="concept:f4_fourier_parseval"/>
+        <milestone order="7" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="8" node="concept:b3_hamiltonian_phase_space"/>
+        <milestone order="9" node="concept:b3_ring_potential"/>
+        <milestone order="10" node="concept:b3_time_scale_averaging"/>
+        <milestone order="11" node="concept:b3_parametric_floquet"/>
+        <milestone order="12" node="concept:t2_tidal_tensor"/>
+        <milestone order="13" node="concept:t2_mathieu_stability"/>
+        <milestone order="14" node="concept:t2_pseudopotential"/>
+        <milestone order="15" node="concept:t2_adiabatic_ramp"/>
+        <milestone order="16" node="concept:m1_quiet_start_ramp"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:4" name="Two-Pulse Braking" kind="flow" entry="concept:m1_two_pulse_brake" score="142.8">
+      <actuation-sequence>
+        <step order="1" node="concept:m1_two_pulse_brake" dominator="true" sink="false"/>
+        <step order="2" node="concept:t2_separatrix_braking" dominator="false" sink="false"/>
+        <step order="3" node="concept:t2_liouville_theorem" dominator="true" sink="false"/>
+        <step order="4" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="5" node="concept:b3_hamiltonian_phase_space" dominator="true" sink="false"/>
+        <step order="6" node="concept:f4_harmonic_oscillator" dominator="false" sink="true"/>
+        <step order="7" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="8" node="concept:b3_state_space_feedback" dominator="true" sink="false"/>
+        <step order="9" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="10" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="11" node="concept:f4_impulse_momentum" dominator="false" sink="true"/>
+        <step order="12" node="concept:f4_feedback_control" dominator="false" sink="true"/>
+        <step order="13" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_harmonic_oscillator"/>
+        <milestone order="4" node="concept:f4_impulse_momentum"/>
+        <milestone order="5" node="concept:f4_laplace_gauss"/>
+        <milestone order="6" node="concept:f4_feedback_control"/>
+        <milestone order="7" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="8" node="concept:b3_hamiltonian_phase_space"/>
+        <milestone order="9" node="concept:b3_state_space_feedback"/>
+        <milestone order="10" node="concept:t2_tidal_tensor"/>
+        <milestone order="11" node="concept:t2_liouville_theorem"/>
+        <milestone order="12" node="concept:t2_separatrix_braking"/>
+        <milestone order="13" node="concept:m1_two_pulse_brake"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:5" name="Withdrawal &amp; Recoil" kind="flow" entry="concept:h0_receiver_and_agency" score="143.6">
+      <actuation-sequence>
+        <step order="1" node="concept:h0_receiver_and_agency" dominator="true" sink="false"/>
+        <step order="2" node="concept:m1_finite_withdrawal" dominator="true" sink="false"/>
+        <step order="3" node="concept:m1_catcher_threshold" dominator="false" sink="false"/>
+        <step order="4" node="concept:m1_moving_vs_railway" dominator="true" sink="false"/>
+        <step order="5" node="concept:f4_impulse_momentum" dominator="false" sink="true"/>
+        <step order="6" node="concept:b3_recoil_and_com" dominator="false" sink="false"/>
+        <step order="7" node="concept:b3_ring_potential" dominator="true" sink="false"/>
+        <step order="8" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="9" node="concept:t2_tidal_tensor" dominator="true" sink="false"/>
+        <step order="10" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="11" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+        <step order="12" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_impulse_momentum"/>
+        <milestone order="4" node="concept:f4_laplace_gauss"/>
+        <milestone order="5" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="6" node="concept:b3_ring_potential"/>
+        <milestone order="7" node="concept:b3_recoil_and_com"/>
+        <milestone order="8" node="concept:t2_tidal_tensor"/>
+        <milestone order="9" node="concept:m1_finite_withdrawal"/>
+        <milestone order="10" node="concept:m1_moving_vs_railway"/>
+        <milestone order="11" node="concept:m1_catcher_threshold"/>
+        <milestone order="12" node="concept:h0_receiver_and_agency"/>
+      </walk-back-reading-order>
+    </circuit>
+    <circuit id="circuit:6" name="Quiet Cubic 3-Design" kind="flow" entry="concept:m1_closed_loop_cubic" score="189.2">
+      <actuation-sequence>
+        <step order="1" node="concept:m1_closed_loop_cubic" dominator="true" sink="false"/>
+        <step order="2" node="concept:b3_state_space_feedback" dominator="true" sink="false"/>
+        <step order="3" node="concept:t2_multipole_cancellation" dominator="true" sink="false"/>
+        <step order="4" node="concept:t2_liouville_theorem" dominator="true" sink="false"/>
+        <step order="5" node="concept:t2_parseval_quietness" dominator="true" sink="false"/>
+        <step order="6" node="concept:f4_feedback_control" dominator="false" sink="true"/>
+        <step order="7" node="concept:f4_taylor_jacobian" dominator="false" sink="true"/>
+        <step order="8" node="concept:b3_earnshaw_theorem" dominator="true" sink="false"/>
+        <step order="9" node="concept:f4_laplace_gauss" dominator="false" sink="true"/>
+        <step order="10" node="concept:b3_ring_potential" dominator="true" sink="false"/>
+        <step order="11" node="concept:b3_hamiltonian_phase_space" dominator="true" sink="false"/>
+        <step order="12" node="concept:f4_fourier_parseval" dominator="false" sink="true"/>
+        <step order="13" node="concept:t2_mathieu_stability" dominator="true" sink="false"/>
+        <step order="14" node="concept:t2_pseudopotential" dominator="true" sink="false"/>
+        <step order="15" node="concept:f4_newton_gravity" dominator="false" sink="true"/>
+        <step order="16" node="concept:f4_harmonic_oscillator" dominator="false" sink="true"/>
+        <step order="17" node="concept:f4_impulse_momentum" dominator="false" sink="true"/>
+        <step order="18" node="concept:b3_parametric_floquet" dominator="false" sink="false"/>
+      </actuation-sequence>
+      <walk-back-reading-order>
+        <milestone order="1" node="concept:f4_newton_gravity"/>
+        <milestone order="2" node="concept:f4_taylor_jacobian"/>
+        <milestone order="3" node="concept:f4_harmonic_oscillator"/>
+        <milestone order="4" node="concept:f4_impulse_momentum"/>
+        <milestone order="5" node="concept:f4_laplace_gauss"/>
+        <milestone order="6" node="concept:f4_fourier_parseval"/>
+        <milestone order="7" node="concept:f4_feedback_control"/>
+        <milestone order="8" node="concept:b3_earnshaw_theorem"/>
+        <milestone order="9" node="concept:b3_hamiltonian_phase_space"/>
+        <milestone order="10" node="concept:b3_ring_potential"/>
+        <milestone order="11" node="concept:b3_state_space_feedback"/>
+        <milestone order="12" node="concept:b3_parametric_floquet"/>
+        <milestone order="13" node="concept:t2_mathieu_stability"/>
+        <milestone order="14" node="concept:t2_liouville_theorem"/>
+        <milestone order="15" node="concept:t2_pseudopotential"/>
+        <milestone order="16" node="concept:t2_parseval_quietness"/>
+        <milestone order="17" node="concept:t2_multipole_cancellation"/>
+        <milestone order="18" node="concept:m1_closed_loop_cubic"/>
+      </walk-back-reading-order>
+    </circuit>
+  </circuits>
+</xray-map>

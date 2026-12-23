@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://corellialab.github.io/xray/schema/xray-ir.schema.json",
+  "title": "X-Ray Intermediate Representation (X-Ray IR v1)",
+  "description": "Domain-agnostic, 100% deterministic hierarchical compound graph format representing the structural skeleton (containment tree), actuation joints (typed directed edges), structural metrics, and automatically extracted information-flow circuits.",
+  "type": "object",
+  "required": ["version", "meta", "rootId", "nodes", "edges", "circuits", "communities", "sccs"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["id", "name", "domain", "language", "extractor", "stats"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "domain": {
+          "type": "string",
+          "description": "Primary domain of the analyzed artifact (e.g. software, research, hardware, text)."
+        },
+        "language": { "type": "string" },
+        "extractor": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "files": { "type": "integer", "minimum": 0 },
+            "nodes": { "type": "integer", "minimum": 0 },
+            "edges": { "type": "integer", "minimum": 0 },
+            "circuits": { "type": "integer", "minimum": 0 },
+            "loc": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "rootId": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "parentId", "childrenIds", "metrics"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "qualifiedName": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["workspace", "package", "file", "type", "callable", "state"]
+          },
+          "role": {
+            "type": "string",
+            "enum": ["root", "entrypoint", "orchestrator", "hub", "transform", "sink", "data", "utility", "container"]
+          },
+          "parentId": { "type": ["string", "null"] },
+          "childrenIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "filePath": { "type": ["string", "null"] },
+          "span": {
+            "type": ["object", "null"],
+            "properties": {
+              "startLine": { "type": "integer", "minimum": 1 },
+              "endLine": { "type": "integer", "minimum": 1 },
+              "startCol": { "type": "integer", "minimum": 0 },
+              "endCol": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "signature": { "type": ["string", "null"] },
+          "docstring": { "type": ["string", "null"] },
+          "decorators": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "communityId": { "type": ["string", "null"] },
+          "sccId": { "type": ["string", "null"] },
+          "isDominator": { "type": "boolean" },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "loc": { "type": "integer", "minimum": 0 },
+              "complexity": { "type": "integer", "minimum": 1 },
+              "fanIn": { "type": "integer", "minimum": 0 },
+              "fanOut": { "type": "integer", "minimum": 0 },
+              "pagerank": { "type": "number", "minimum": 0 },
+              "betweenness": { "type": "number", "minimum": 0 },
+              "depth": { "type": "integer", "minimum": -1 },
+              "circuitCount": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "kind", "weight"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["CALLS", "IMPORTS", "INSTANTIATES", "INHERITS", "READS", "WRITES", "USES_TYPE", "DISPATCHES"]
+          },
+          "weight": { "type": "integer", "minimum": 1 },
+          "line": { "type": ["integer", "null"] },
+          "label": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "circuits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "entryId", "sinkIds", "nodeIds", "edgeIds", "dominatorIds", "readingOrderIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "entryId": { "type": "string" },
+          "sinkIds": { "type": "array", "items": { "type": "string" } },
+          "nodeIds": { "type": "array", "items": { "type": "string" } },
+          "edgeIds": { "type": "array", "items": { "type": "string" } },
+          "dominatorIds": { "type": "array", "items": { "type": "string" } },
+          "readingOrderIds": {
+            "type": "array",
+            "description": "Deterministic walk-back topological study order: foundational primitives -> hinge joints -> orchestrator.",
+            "items": { "type": "string" }
+          },
+          "fileIds": { "type": "array", "items": { "type": "string" } },
+          "score": { "type": "number" },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "communities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "nodeIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "nodeIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sccs": {
+      "type": "array",
+      "description": "Non-trivial Strongly Connected Components (feedback loops / mutual recursion).",
+      "items": {
+        "type": "object",
+        "required": ["id", "nodeIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "nodeIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "Optional embedded source file contents keyed by relative filePath for standalone inspection.",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

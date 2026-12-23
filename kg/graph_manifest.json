@@ -1,0 +1,1049 @@
+{
+  "id": "proxima_viii_kg",
+  "name": "Proxima VIII · BSEE Knowledge Map",
+  "description": "Layer 2 prerequisite knowledge graph expanding Proxima Volume VIII ('Can We Let Go?') down 4 layers to sophomore BSEE foundations via a faux BSEE digital twin, with the Layer 3 Critical Path highlighted.",
+  "twinFile": "twin/bsee_twin.md",
+  "horizonSource": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md",
+  "layers": [
+    {
+      "id": "L0_horizon",
+      "name": "L0 · Horizon (Proxima VIII)",
+      "short": "Horizon",
+      "depth": 0,
+      "description": "Target conclusions of Project Proxima Volume VIII ('Can We Let Go?'): open-loop proof-of-existence, closed-loop robustness, and finite withdrawal."
+    },
+    {
+      "id": "L1_mechanisms",
+      "name": "L1 · Trap & Delivery Mechanics",
+      "short": "Mechanisms",
+      "depth": 1,
+      "description": "Concrete Proxima VIII architectures and physical protocols: 3-ring gravitational Paul trap, quiet-start ramp, 2-pulse separatrix brake, withdrawal, and cubic 3-design feedback."
+    },
+    {
+      "id": "L2_theory",
+      "name": "L2 · Dynamical & Field Theory",
+      "short": "Field & Dynamics",
+      "depth": 2,
+      "description": "Core classical-physics and dynamical-systems machinery required to derive and bound the Proxima VIII mechanisms: tidal tensors, pseudopotentials, Mathieu tongues, Liouville conservation, and Parseval quietness."
+    },
+    {
+      "id": "L3_bridges",
+      "name": "L3 · EE–Physics Bridges",
+      "short": "EE Bridges",
+      "depth": 3,
+      "description": "Intermediate principles translating undergraduate EE intuition (electrostatics, RF demodulation, state-space control) into gravitational dynamics. Marked rusty-review for the BSEE twin."
+    },
+    {
+      "id": "L4_foundations",
+      "name": "L4 · Sophomore BSEE Leaves",
+      "short": "BSEE Leaves",
+      "depth": 4,
+      "description": "Familiar sophomore EE and Physics I/II anchor concepts where recursive questioning stops (with crisp refresher notes)."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "h0_can_we_let_go",
+      "layer": "L0_horizon",
+      "name": "Can We Let Go? (Horizon)",
+      "status": "horizon",
+      "isEntry": true,
+      "summary": "Proxima VIII verdict: a 50 kg gravitational machine can deliver a free particle 60 cm in 60 h and withdraw cleanly — open-loop works for one exact initial state (PPPP), while robust 50/50 quiet delivery requires closed-loop sensing and physical withdrawal.",
+      "file": "kg/concepts/h0_can_we_let_go.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "h0_open_vs_closed_verdict",
+      "layer": "L0_horizon",
+      "name": "Open-Loop Fragility vs. Feedback",
+      "status": "horizon",
+      "isEntry": true,
+      "summary": "Explains the central P8C–P8D contrast: open-loop Hamiltonian trapping preserves phase-space area (0.9999x) and fails 0/50 held-out trials at 156 E tide, whereas optical closed-loop feedback exports entropy for 51,437x compression, <0.01 E tide, and 50/50 delivery.",
+      "file": "kg/concepts/h0_open_vs_closed_verdict.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "h0_receiver_and_agency",
+      "layer": "L0_horizon",
+      "name": "Withdrawal, Recoil & Catcher Limit",
+      "status": "horizon",
+      "isEntry": true,
+      "summary": "Returning 50 kg to X=0 pulls the delivered particle 1,109 mm back; only physical withdrawal (-120 m intact or ±8 m recoil-free split) releases cleanly, fixed railways fail, and any passive witness >= 0.74 µg captures the particle gravitationally.",
+      "file": "kg/concepts/h0_receiver_and_agency.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "m1_paul_trap",
+      "layer": "L1_mechanisms",
+      "name": "Gravitational Paul Trap (3-Ring)",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Oscillating the radii of 3 coaxial rings (50 kg total) alternates axial and radial gravitational quadrupole tides to passively trap a particle in 3D, outperforming a far-field tractor tow under transverse perturbations.",
+      "file": "kg/concepts/m1_paul_trap.md",
+      "mergedFrom": [
+        "P8A alternating-gradient trap",
+        "P8C continuous 3-ring baseline"
+      ]
+    },
+    {
+      "id": "m1_quiet_start_ramp",
+      "layer": "L1_mechanisms",
+      "name": "Zero-DC Quiet-Start Ramp",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Captures a particle from a static zero-tide park (0.02 E) by ramping ring oscillation along an exact cycle-averaged zero-DC curve <T_xx(η)> = 0, avoiding the -48.15 E defocusing bias that causes naive midpoint ramps to spill.",
+      "file": "kg/concepts/m1_quiet_start_ramp.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "m1_two_pulse_brake",
+      "layer": "L1_mechanisms",
+      "name": "Two-Pulse Separatrix Brake",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Uses front-back mirror symmetry at X=0.60 m to decouple axial and radial braking into two timed defocusing pulses, dropping one nominal trajectory to 1.02 mm and 0.013 µm/s — at the price of razor-thin ±120 s timing fragility.",
+      "file": "kg/concepts/m1_two_pulse_brake.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "m1_finite_withdrawal",
+      "layer": "L1_mechanisms",
+      "name": "Finite Withdrawal & Split Park",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Moving the retracted 50 kg carriage away imparts an axial impulse |Δv|_w ≈ GM/(R_max v_w). Intact withdrawal needs -120 m at >=0.5 m/s (0.856 mm pull); symmetric split parking (±8 m) cuts footprint 15x with zero net recoil.",
+      "file": "kg/concepts/m1_finite_withdrawal.md",
+      "mergedFrom": [
+        "P8B.1 withdrawal impulse scaling",
+        "P8D.4 intact vs split park"
+      ]
+    },
+    {
+      "id": "m1_closed_loop_cubic",
+      "layer": "L1_mechanisms",
+      "name": "Closed-Loop Cubic 3-Design",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Eight 6.25 kg corner masses on cube diagonals (36.7 cm clear bore) cancel static dipole, quadrupole, and octupole fields (<0.01 E RMS) while optical-sensing corner trims steer the particle to 50/50 held-out delivery.",
+      "file": "kg/concepts/m1_closed_loop_cubic.md",
+      "mergedFrom": [
+        "P8C quiet closed-loop carriage",
+        "P8D.2 held-out winner"
+      ]
+    },
+    {
+      "id": "m1_moving_vs_railway",
+      "layer": "L1_mechanisms",
+      "name": "Moving Carriage vs. Fixed Railway",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "A stationary array of modulated mass stations along the track fails both transit (21-station radial-iris spills at 2.11 h) and release (even symmetric retracted stations exert 5.7–105 mm/day static tidal pull).",
+      "file": "kg/concepts/m1_moving_vs_railway.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "m1_catcher_threshold",
+      "layer": "L1_mechanisms",
+      "name": "Gravitational Catcher Threshold",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "At B4-W1's ultra-slow release (0.01 µm/s at 1 mm), any passive receiver heavier than 0.74 µg gravitationally captures the particle; meanwhile an unclamped target present during transit gets pulled 8.50 m off station.",
+      "file": "kg/concepts/m1_catcher_threshold.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "t2_tidal_tensor",
+      "layer": "L2_theory",
+      "name": "Gravitational Tidal Tensor (T_ij)",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "The 3×3 spatial gradient of gravity T_ij = ∂_i g_j = -∂_i ∂_j Φ (measured in Eötvös, 1 E = 10⁻⁹ s⁻²). Laplace's equation forces Tr(T) = 0 in empty space, locking axial focusing to radial defocusing.",
+      "file": "kg/concepts/t2_tidal_tensor.md",
+      "mergedFrom": [
+        "Paul trap alternating tides (P8A)",
+        "Quiet-start zero-tide condition (P8A.3)",
+        "Separatrix hill curvature (P8B.2)",
+        "P8C quietness metric |λ|_max (E)",
+        "Fixed railway static residual tide (P8D.4)"
+      ]
+    },
+    {
+      "id": "t2_pseudopotential",
+      "layer": "L2_theory",
+      "name": "Ponderomotive Pseudopotential",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Oscillating an inhomogeneous saddle gradient T(t) = T_0 cos(Ωt) creates tiny out-of-phase micromotion that time-averages into a strictly positive 3D trapping bowl U_eff ∝ (T_0² / 4Ω²) r².",
+      "file": "kg/concepts/t2_pseudopotential.md",
+      "mergedFrom": [
+        "Paul trap 3D confinement (P8A)",
+        "P8C Parseval stiffness bound",
+        "Quiet-start capture well"
+      ]
+    },
+    {
+      "id": "t2_mathieu_stability",
+      "layer": "L2_theory",
+      "name": "Mathieu Equation & Stability",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Periodic quadrupole motion obeys x'' + (a - 2q cos 2τ) x = 0. Stability holds only for q < 0.908 (at a = 0): driving too slowly or pulsing at 25% duty crosses the boundary into exponential parametric spill.",
+      "file": "kg/concepts/t2_mathieu_stability.md",
+      "mergedFrom": [
+        "Paul trap drive period limit",
+        "P8C 25%-duty pulsed spill",
+        "Quiet-start DC bias stability"
+      ]
+    },
+    {
+      "id": "t2_liouville_theorem",
+      "layer": "L2_theory",
+      "name": "Liouville Phase-Space Conservation",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Any open-loop Hamiltonian gravity schedule preserves 6D phase-space volume identically (det J = 1; verified 0.9999x in P8D.3). It can shear errors but never cool a cloud — only sensing + dissipative feedback can compress emittance (51,437x).",
+      "file": "kg/concepts/t2_liouville_theorem.md",
+      "mergedFrom": [
+        "Open-loop 0/50 Monte Carlo ceiling (P8D.2)",
+        "Two-pulse brake velocity stretch (P8B/P8D.3)",
+        "Closed-loop dissipative entropy export (P8D.3)"
+      ]
+    },
+    {
+      "id": "t2_parseval_quietness",
+      "layer": "L2_theory",
+      "name": "Parseval RMS-Tide Obstruction",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Combines the ponderomotive stiffness bound ω_sec² <= T_rms²/Ω² with Parseval's theorem to prove that open-loop linear Paul capture cannot simultaneously stay below 1 E and hold a particle during 60 cm / 60 h transit.",
+      "file": "kg/concepts/t2_parseval_quietness.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "t2_separatrix_braking",
+      "layer": "L2_theory",
+      "name": "Phase-Space Saddle & Separatrix",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "A static defocusing gravitational hill (x'' = +λ² x) creates a hyperbolic saddle in (x, v) phase space whose stable manifold (separatrix) decelerates an inbound particle to rest at the crest — with exponential e^{+λt} sensitivity.",
+      "file": "kg/concepts/t2_separatrix_braking.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "t2_multipole_cancellation",
+      "layer": "L2_theory",
+      "name": "Multipole Cancellation & 3-Design",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Arranging equal masses on a spherical 3-design (cube corners) zeroes l=1, 2, 3 multipoles simultaneously; an l=4 Gerlich box cancels l=2 everywhere (0.1 E stationary) but its soft r⁵ wall cannot sustain 60 cm transit.",
+      "file": "kg/concepts/t2_multipole_cancellation.md",
+      "mergedFrom": [
+        "P8C l=4 Gerlich box",
+        "P8C 8-mass Cubic 3-Design cavity"
+      ]
+    },
+    {
+      "id": "t2_adiabatic_ramp",
+      "layer": "L2_theory",
+      "name": "Adiabatic Invariance & DC Drift",
+      "status": "unfamiliar",
+      "isEntry": false,
+      "summary": "Slowly varying trap strength preserves phase-space action J = ∮ p dq — which helps capture during a zero-DC ramp-up, hurts during ramp-down (widening the orbit), and fails immediately if any static DC tide tilts the well.",
+      "file": "kg/concepts/t2_adiabatic_ramp.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "b3_earnshaw_theorem",
+      "layer": "L3_bridges",
+      "name": "Earnshaw's Theorem (No Static Trap)",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "Because ∇²Φ = 0 in empty space, a static gravitational (or electrostatic) potential cannot have a 3D local minimum — only saddle points. Every static trap leaks along at least one axis, forcing dynamic oscillation or active feedback.",
+      "file": "kg/concepts/b3_earnshaw_theorem.md",
+      "mergedFrom": [
+        "Why static gravity cannot trap (P8A)",
+        "Trace-free tidal tensor constraint (P8C)",
+        "Why multipole cavities need active feedback (P8C)"
+      ]
+    },
+    {
+      "id": "b3_time_scale_averaging",
+      "layer": "L3_bridges",
+      "name": "Fast/Slow Time-Scale Averaging",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "Splits particle motion into slow baseband drift X(t) plus fast carrier jitter ξ(t) (ω_sec << Ω). Substituting ξ back into the oscillating force rectifies cos²(Ωt) into a steady DC restoring force — the exact twin of synchronous DSP demodulation.",
+      "file": "kg/concepts/b3_time_scale_averaging.md",
+      "mergedFrom": [
+        "Ponderomotive derivation",
+        "Adiabatic slow-envelope capture"
+      ]
+    },
+    {
+      "id": "b3_parametric_floquet",
+      "layer": "L3_bridges",
+      "name": "Parametric Excitation & Floquet",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "When an oscillator's stiffness varies periodically (ω²(t + T) = ω²(t)), one-period evolution is a 2×2 matrix M (monodromy matrix). Stability holds iff both eigenvalues satisfy |μ| <= 1; |μ| > 1 causes exponential pumping.",
+      "file": "kg/concepts/b3_parametric_floquet.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "b3_hamiltonian_phase_space",
+      "layer": "L3_bridges",
+      "name": "Hamiltonian Flow & Phase Space",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "Viewing mechanics in (position, velocity) state space turns Newton's 2nd law into a 2D/6D vector flow (ẋ, v̇). Conservative forces have strictly zero phase-space divergence (∂ẋ/∂x + ∂v̇/∂v = 0), preserving area identically.",
+      "file": "kg/concepts/b3_hamiltonian_phase_space.md",
+      "mergedFrom": [
+        "Liouville proof substrate",
+        "Separatrix phase portrait",
+        "Adiabatic action area ∮ p dq"
+      ]
+    },
+    {
+      "id": "b3_state_space_feedback",
+      "layer": "L3_bridges",
+      "name": "State-Space Feedback & Entropy",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "Optical position sensing + PD actuation adds synthetic damping u = -k_p x̂ - k_d v̂, making phase-space divergence strictly negative (Tr(A - BK) < 0) and shrinking uncertainty 51,437x down to the sensor-noise floor.",
+      "file": "kg/concepts/b3_state_space_feedback.md",
+      "mergedFrom": [
+        "Closed-loop cooling (P8D.3)",
+        "Cubic 3-Design servo control (P8C)"
+      ]
+    },
+    {
+      "id": "b3_recoil_and_com",
+      "layer": "L3_bridges",
+      "name": "Action–Reaction & Non-Inertial Frames",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "Accelerating the 50 kg carriage creates a fictitious force -m A(t) in the carriage frame and shifts system center-of-mass by M ΔX = 30 kg·m (6,030 kg·m on -120 m withdrawal), requiring external thrust unless symmetrically split.",
+      "file": "kg/concepts/b3_recoil_and_com.md",
+      "mergedFrom": [
+        "Carriage frame equivalence (P8A.1)",
+        "Withdrawal reaction audit (P8D.4)",
+        "Mutual receiver pull (P8B.3)"
+      ]
+    },
+    {
+      "id": "b3_ring_potential",
+      "layer": "L3_bridges",
+      "name": "Axisymmetric Ring Gravity & Bore",
+      "status": "rusty-review",
+      "isEntry": false,
+      "summary": "A mass ring of radius R produces exact axial field g_x = -G M x / (x² + R²)^(3/2) — identical to a charged ring in E&M. Its axial gradient T_xx changes sign precisely at |x| = R/√2, dictating every ring geometry in Proxima VIII.",
+      "file": "kg/concepts/b3_ring_potential.md",
+      "mergedFrom": [
+        "3-ring Paul trap kernel",
+        "Quiet-start R = √2 d_flank sign flip",
+        "Withdrawal impulse exact integral",
+        "Helmholtz-cone Gerlich condition",
+        "Fixed railway retracted ring tide"
+      ]
+    },
+    {
+      "id": "f4_newton_gravity",
+      "layer": "L4_foundations",
+      "name": "Newtonian Gravity & Potential (1/r)",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: inverse-square gravity g = -∇Φ with Φ = -GM/r obeys linear superposition just like Coulomb electrostatics (q/4πε₀ ↔ -GM), except mass is strictly positive (no negative shielding).",
+      "file": "kg/concepts/f4_newton_gravity.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_laplace_gauss",
+      "layer": "L4_foundations",
+      "name": "Gauss's Law & Laplace (∇²Φ = 0)",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: ∇·g = -4πGρ reduces to Laplace's equation ∇²Φ = 0 in empty space — the exact twin of Gauss's law in source-free electrostatics/conductors, powering Earnshaw's theorem and zero-trace tides.",
+      "file": "kg/concepts/f4_laplace_gauss.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_harmonic_oscillator",
+      "layer": "L4_foundations",
+      "name": "2nd-Order ODEs & RLC Oscillators",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: x'' + ω² x = 0 (imaginary poles ±jω, stable oscillation) vs. x'' - λ² x = 0 (real poles ±λ, unstable saddle) — identical to lossless LC tanks vs. unstable positive-feedback circuits.",
+      "file": "kg/concepts/f4_harmonic_oscillator.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_fourier_parseval",
+      "layer": "L4_foundations",
+      "name": "Fourier, Parseval & Demodulation",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: DSP core — Parseval equates time-domain RMS power to spectral energy Σ|X_k|², and multiplying two signals at frequency Ω rectifies cos²(Ωt) into a 1/2 DC component.",
+      "file": "kg/concepts/f4_fourier_parseval.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_taylor_jacobian",
+      "layer": "L4_foundations",
+      "name": "Taylor Expansion & Jacobian Matrix",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: linearizing nonlinear dynamics around an operating point via first derivatives (Jacobian J), curvatures (Hessian H), and local volume scaling |det J| — shared by Control, ML, and mechanics.",
+      "file": "kg/concepts/f4_taylor_jacobian.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_impulse_momentum",
+      "layer": "L4_foundations",
+      "name": "Impulse, Momentum & CoM",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: Δp = m Δv = ∫ F(t) dt and Newton's 3rd law (internal forces sum to zero, conserving center of mass). Directly governs withdrawal speed scaling and recoil-free split parking.",
+      "file": "kg/concepts/f4_impulse_momentum.md",
+      "mergedFrom": []
+    },
+    {
+      "id": "f4_feedback_control",
+      "layer": "L4_foundations",
+      "name": "Feedback Loops, Gain & Sensor Noise",
+      "status": "familiar-leaf",
+      "isEntry": false,
+      "summary": "Familiar BSEE leaf: undergraduate Control & DSP — measuring output with noise/latency and feeding back proportional + derivative corrections stabilizes unstable plants and rejects unknown disturbances.",
+      "file": "kg/concepts/f4_feedback_control.md",
+      "mergedFrom": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_paul_trap",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · passive 3D dynamic capture"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_quiet_start_ramp",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Verifies · silent 0.02 E capture start"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_two_pulse_brake",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Requires · nominal open-loop handoff"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_finite_withdrawal",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · physical disengagement law"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_closed_loop_cubic",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · robust 50/50 quiet solution"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "m1_moving_vs_railway",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Contrasts · why fixed track fails"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "h0_open_vs_closed_verdict",
+      "kind": "READS",
+      "weight": 5,
+      "label": "Synthesizes · open-loop vs feedback split"
+    },
+    {
+      "source": "h0_can_we_let_go",
+      "target": "h0_receiver_and_agency",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Synthesizes · withdrawal & receiver honesty"
+    },
+    {
+      "source": "h0_open_vs_closed_verdict",
+      "target": "m1_two_pulse_brake",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Audits · 0/50 open-loop fragility"
+    },
+    {
+      "source": "h0_open_vs_closed_verdict",
+      "target": "m1_closed_loop_cubic",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Verifies · 50/50 closed-loop robustness"
+    },
+    {
+      "source": "h0_open_vs_closed_verdict",
+      "target": "t2_liouville_theorem",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Explained by · 0.9999x vs 51,437x emittance"
+    },
+    {
+      "source": "h0_open_vs_closed_verdict",
+      "target": "t2_parseval_quietness",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Explained by · 156 E vs <0.01 E quietness"
+    },
+    {
+      "source": "h0_receiver_and_agency",
+      "target": "m1_finite_withdrawal",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · -120 m intact vs ±8 m split"
+    },
+    {
+      "source": "h0_receiver_and_agency",
+      "target": "m1_moving_vs_railway",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · parked railway static tide"
+    },
+    {
+      "source": "h0_receiver_and_agency",
+      "target": "m1_catcher_threshold",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · 0.74 µg catcher & 8.5 m pull"
+    },
+    {
+      "source": "m1_paul_trap",
+      "target": "t2_pseudopotential",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · time-averaged 3D bowl"
+    },
+    {
+      "source": "m1_paul_trap",
+      "target": "t2_mathieu_stability",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · stable drive frequency window"
+    },
+    {
+      "source": "m1_paul_trap",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · alternating T_xx / T_rr tides"
+    },
+    {
+      "source": "m1_paul_trap",
+      "target": "b3_ring_potential",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Geometry · 3-ring radial breathing kernel"
+    },
+    {
+      "source": "m1_quiet_start_ramp",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · exact static T_ij(0) = 0 park"
+    },
+    {
+      "source": "m1_quiet_start_ramp",
+      "target": "t2_adiabatic_ramp",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · zero-DC variable-stroke ramp"
+    },
+    {
+      "source": "m1_quiet_start_ramp",
+      "target": "t2_pseudopotential",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Builds into · full dynamic capture well"
+    },
+    {
+      "source": "m1_quiet_start_ramp",
+      "target": "b3_ring_potential",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · R = √2 d_flank sign flip"
+    },
+    {
+      "source": "m1_two_pulse_brake",
+      "target": "t2_separatrix_braking",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · 2-stage hilltop braking"
+    },
+    {
+      "source": "m1_two_pulse_brake",
+      "target": "t2_liouville_theorem",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Constrained by · 25x velocity stretch"
+    },
+    {
+      "source": "m1_two_pulse_brake",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Requires · +348 E axial & +116 E radial hills"
+    },
+    {
+      "source": "m1_finite_withdrawal",
+      "target": "b3_recoil_and_com",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · reaction force & split recoil"
+    },
+    {
+      "source": "m1_finite_withdrawal",
+      "target": "b3_ring_potential",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · exact ∫ s/(s²+R²)^(3/2) tail"
+    },
+    {
+      "source": "m1_finite_withdrawal",
+      "target": "f4_impulse_momentum",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · |Δv|_w ∝ 1/v_w impulse law"
+    },
+    {
+      "source": "m1_finite_withdrawal",
+      "target": "f4_newton_gravity",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Requires · GM/D_w² static parking floor"
+    },
+    {
+      "source": "m1_closed_loop_cubic",
+      "target": "t2_multipole_cancellation",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · cubic l=1,2,3 cancellation"
+    },
+    {
+      "source": "m1_closed_loop_cubic",
+      "target": "t2_liouville_theorem",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Bypasses · dissipative phase compression"
+    },
+    {
+      "source": "m1_closed_loop_cubic",
+      "target": "b3_state_space_feedback",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · optical PD sensing & trims"
+    },
+    {
+      "source": "m1_closed_loop_cubic",
+      "target": "t2_parseval_quietness",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Escapes · open-loop 156 E RMS wall"
+    },
+    {
+      "source": "m1_moving_vs_railway",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Fails via · 1.35–39.5 E static parked tide"
+    },
+    {
+      "source": "m1_moving_vs_railway",
+      "target": "b3_recoil_and_com",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Contrasts · anchored track vs moving mass"
+    },
+    {
+      "source": "m1_moving_vs_railway",
+      "target": "b3_ring_potential",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Geometry · retracted R_max = 0.45 m rings"
+    },
+    {
+      "source": "m1_catcher_threshold",
+      "target": "b3_recoil_and_com",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Requires · mutual 2-body receiver motion"
+    },
+    {
+      "source": "m1_catcher_threshold",
+      "target": "f4_newton_gravity",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Requires · escape mass r v² / (2G)"
+    },
+    {
+      "source": "m1_catcher_threshold",
+      "target": "f4_impulse_momentum",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Estimates · 8.50 m target slingshot"
+    },
+    {
+      "source": "t2_tidal_tensor",
+      "target": "b3_earnshaw_theorem",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Locked by · Tr(T) = -∇²Φ = 0 saddle rule"
+    },
+    {
+      "source": "t2_tidal_tensor",
+      "target": "f4_taylor_jacobian",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Defined as · negative Hessian -∂²Φ/∂x_i∂x_j"
+    },
+    {
+      "source": "t2_tidal_tensor",
+      "target": "f4_newton_gravity",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Differentiates · g = -∇Φ field"
+    },
+    {
+      "source": "t2_pseudopotential",
+      "target": "b3_time_scale_averaging",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Derived by · fast/slow carrier averaging"
+    },
+    {
+      "source": "t2_pseudopotential",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Averages · oscillating T(t) quadrupole"
+    },
+    {
+      "source": "t2_pseudopotential",
+      "target": "b3_earnshaw_theorem",
+      "kind": "READS",
+      "weight": 4,
+      "label": "Circumvents · static saddle prohibition"
+    },
+    {
+      "source": "t2_pseudopotential",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Yields · effective ω_sec spring bowl"
+    },
+    {
+      "source": "t2_mathieu_stability",
+      "target": "b3_parametric_floquet",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Solved via · Floquet monodromy |Tr M| < 2"
+    },
+    {
+      "source": "t2_mathieu_stability",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Generalizes · time-varying stiffness ODE"
+    },
+    {
+      "source": "t2_mathieu_stability",
+      "target": "f4_taylor_jacobian",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Linearizes · small oscillations near origin"
+    },
+    {
+      "source": "t2_liouville_theorem",
+      "target": "b3_hamiltonian_phase_space",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Proved by · zero phase-space divergence"
+    },
+    {
+      "source": "t2_liouville_theorem",
+      "target": "b3_state_space_feedback",
+      "kind": "READS",
+      "weight": 5,
+      "label": "Contrasts · non-Hamiltonian cooling Tr<0"
+    },
+    {
+      "source": "t2_liouville_theorem",
+      "target": "f4_taylor_jacobian",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Formulated as · flow Jacobian det(J) = 1"
+    },
+    {
+      "source": "t2_parseval_quietness",
+      "target": "t2_pseudopotential",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Bounds · ω_sec² <= T_rms² / Ω²"
+    },
+    {
+      "source": "t2_parseval_quietness",
+      "target": "t2_mathieu_stability",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Capped by · q < 0.908 minimum Ω"
+    },
+    {
+      "source": "t2_parseval_quietness",
+      "target": "f4_fourier_parseval",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · Parseval RMS harmonic sum"
+    },
+    {
+      "source": "t2_separatrix_braking",
+      "target": "b3_hamiltonian_phase_space",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "Visualized as · hyperbolic X-saddle"
+    },
+    {
+      "source": "t2_separatrix_braking",
+      "target": "t2_tidal_tensor",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Driven by · positive hill eigenvalue +λ²"
+    },
+    {
+      "source": "t2_separatrix_braking",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Solved by · real poles ±λ (e^-λt vs e^+λt)"
+    },
+    {
+      "source": "t2_multipole_cancellation",
+      "target": "b3_earnshaw_theorem",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Constrained by · harmonic spherical modes"
+    },
+    {
+      "source": "t2_multipole_cancellation",
+      "target": "b3_ring_potential",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Applied to · Helmholtz-cone l=4 Gerlich"
+    },
+    {
+      "source": "t2_multipole_cancellation",
+      "target": "f4_laplace_gauss",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Expands · ∇²Φ = 0 in spherical harmonics"
+    },
+    {
+      "source": "t2_multipole_cancellation",
+      "target": "f4_taylor_jacobian",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Zeroes · 1st/2nd/3rd spatial derivatives"
+    },
+    {
+      "source": "t2_adiabatic_ramp",
+      "target": "t2_mathieu_stability",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Requires · zero DC bias a = 0 during ramp"
+    },
+    {
+      "source": "t2_adiabatic_ramp",
+      "target": "b3_time_scale_averaging",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Assumes · slow envelope |ω̇| << ω²"
+    },
+    {
+      "source": "t2_adiabatic_ramp",
+      "target": "b3_hamiltonian_phase_space",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "Conserves · loop area J = ∮ p dq"
+    },
+    {
+      "source": "b3_earnshaw_theorem",
+      "target": "f4_laplace_gauss",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · ∇²Φ = 0 forbids 3D minimum"
+    },
+    {
+      "source": "b3_earnshaw_theorem",
+      "target": "f4_newton_gravity",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Applies to · inverse-square 1/r field"
+    },
+    {
+      "source": "b3_time_scale_averaging",
+      "target": "f4_fourier_parseval",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · cos²(Ωt) DC demodulation"
+    },
+    {
+      "source": "b3_time_scale_averaging",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "EE Anchor · -1/Ω² double-integration phase"
+    },
+    {
+      "source": "b3_parametric_floquet",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "EE Anchor · 2nd-order linear resonator"
+    },
+    {
+      "source": "b3_parametric_floquet",
+      "target": "f4_fourier_parseval",
+      "kind": "READS",
+      "weight": 4,
+      "label": "EE Anchor · periodic modulation harmonics"
+    },
+    {
+      "source": "b3_hamiltonian_phase_space",
+      "target": "f4_taylor_jacobian",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "EE Anchor · divergence & det(J) = 1"
+    },
+    {
+      "source": "b3_hamiltonian_phase_space",
+      "target": "f4_harmonic_oscillator",
+      "kind": "CALLS",
+      "weight": 5,
+      "label": "EE Anchor · lossless LC phase portrait"
+    },
+    {
+      "source": "b3_hamiltonian_phase_space",
+      "target": "f4_impulse_momentum",
+      "kind": "READS",
+      "weight": 4,
+      "label": "EE Anchor · canonical momentum p = mv"
+    },
+    {
+      "source": "b3_state_space_feedback",
+      "target": "f4_feedback_control",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · PD poles, damping & noise"
+    },
+    {
+      "source": "b3_state_space_feedback",
+      "target": "f4_taylor_jacobian",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "EE Anchor · closed-loop Tr(A - BK) < 0"
+    },
+    {
+      "source": "b3_recoil_and_com",
+      "target": "f4_impulse_momentum",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · Newton 3rd law & CoM"
+    },
+    {
+      "source": "b3_recoil_and_com",
+      "target": "f4_newton_gravity",
+      "kind": "READS",
+      "weight": 4,
+      "label": "EE Anchor · mutual gravitational force"
+    },
+    {
+      "source": "b3_ring_potential",
+      "target": "f4_newton_gravity",
+      "kind": "CALLS",
+      "weight": 6,
+      "label": "EE Anchor · charged-ring 1/r² superposition"
+    },
+    {
+      "source": "b3_ring_potential",
+      "target": "f4_laplace_gauss",
+      "kind": "READS",
+      "weight": 3,
+      "label": "Checks · axial/radial curvature balance"
+    },
+    {
+      "source": "b3_ring_potential",
+      "target": "f4_taylor_jacobian",
+      "kind": "CALLS",
+      "weight": 4,
+      "label": "Differentiates · g_x(x) to find R/√2 peak"
+    }
+  ],
+  "criticalPath": {
+    "id": "circuit:critical",
+    "name": "Critical Path · BSEE → Horizon",
+    "kind": "critical_path",
+    "entry": "h0_can_we_let_go",
+    "description": "Layer 3 minimal curriculum tailored to the BSEE Twin: climbs from 7 familiar sophomore anchors (Laplace, RLC ODEs, DSP demodulation, Jacobians, Feedback, Momentum, Gravity) through the 4 load-bearing Dominator Spine concepts (Earnshaw, Tidal Tensor, Pseudopotential, Liouville) to Proxima VIII's central verdict — skipping optional detours.",
+    "conceptIds": [
+      "h0_can_we_let_go",
+      "m1_paul_trap",
+      "m1_closed_loop_cubic",
+      "m1_finite_withdrawal",
+      "t2_tidal_tensor",
+      "t2_pseudopotential",
+      "t2_liouville_theorem",
+      "b3_earnshaw_theorem",
+      "b3_time_scale_averaging",
+      "b3_hamiltonian_phase_space",
+      "b3_state_space_feedback",
+      "f4_laplace_gauss",
+      "f4_newton_gravity",
+      "f4_harmonic_oscillator",
+      "f4_fourier_parseval",
+      "f4_taylor_jacobian",
+      "f4_feedback_control",
+      "f4_impulse_momentum"
+    ]
+  },
+  "subCircuits": [
+    {
+      "entry": "m1_paul_trap",
+      "name": "Paul Trap Confinement"
+    },
+    {
+      "entry": "h0_open_vs_closed_verdict",
+      "name": "Open-Loop vs. Feedback"
+    },
+    {
+      "entry": "m1_quiet_start_ramp",
+      "name": "Quiet-Start Capture"
+    },
+    {
+      "entry": "m1_two_pulse_brake",
+      "name": "Two-Pulse Braking"
+    },
+    {
+      "entry": "h0_receiver_and_agency",
+      "name": "Withdrawal & Recoil"
+    },
+    {
+      "entry": "m1_closed_loop_cubic",
+      "name": "Quiet Cubic 3-Design"
+    }
+  ]
+}
