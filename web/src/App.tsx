@@ -1,6 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, Home, Route, Sparkles, X } from 'lucide-react';
-import type { DemoEntry, GhostPortNode, ViewEdge, ViewMode, XRayDocument } from './types/xray';
+import type {
+  GhostPortNode,
+  HologramId,
+  KGExtras,
+  ViewEdge,
+  ViewMode,
+  XRayDocument,
+} from './types/xray';
 import {
   buildNodeMap,
   canDrillInto,
@@ -8,11 +15,7 @@ import {
   liftNodeToVisible,
   projectScopeGraph,
 } from './engine/graphView';
-import {
-  computeConstellationLayout,
-  computeSchematicLayout,
-  type GraphLayoutResult,
-} from './engine/layout';
+import { computeSchematicLayout, type GraphLayoutResult } from './engine/layout';
 import {
   buildCircuitContextPack,
   buildEdgeContextPack,
@@ -25,31 +28,19 @@ import { ListView } from './components/ListView';
 import { InspectorPane } from './components/InspectorPane';
 import { TetherOverlay, type TetherSpec } from './components/TetherOverlay';
 import { SitemapModal } from './components/SitemapModal';
-import { DropModal } from './components/DropModal';
+import { HologramModal } from './components/HologramModal';
 import proximaKg from './demos/proxima_viii_kg.xray.json';
+import proximaExtras from './demos/proxima_viii_extras.json';
 
-const BUNDLED_DEMOS: Record<string, XRayDocument> = {
-  proxima_viii_kg: proximaKg as unknown as XRayDocument,
-};
-const DEMOS: DemoEntry[] = [
-  {
-    slug: 'proxima_viii_kg',
-    label: 'Proxima VIII · BSEE Map',
-    tagline: '4-layer prerequisite DAG + Layer 3 Critical Path (BSEE Twin)',
-    url: './demos/proxima_viii_kg.xray.json',
-    xmlUrl: './demos/proxima_viii_kg.xray.xml',
-  },
-];
+const BUNDLED_DOC = proximaKg as unknown as XRayDocument;
+const BUNDLED_EXTRAS = proximaExtras as unknown as KGExtras;
 
 export default function App() {
   const [pane, setPane] = useState('map');
-  const [activeDemoSlug, setActiveDemoSlug] = useState<string>(DEMOS[0].slug);
-  const [customName, setCustomName] = useState<string | null>(null);
   const [doc, setDoc] = useState<XRayDocument | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Navigation & View State
-  const [viewMode, setViewMode] = useState<ViewMode>('constellation');
+  // Navigation & View State (Schematic-first!)
+  const [viewMode, setViewMode] = useState<ViewMode>('schematic');
   const [rootStratum, setRootStratum] = useState<'files' | 'packages'>('files');
   const [scopeId, setScopeId] = useState<string>('');
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -58,17 +49,24 @@ export default function App() {
   const [activeCircuitId, setActiveCircuitId] = useState<string | null>(null);
   const [isolateCircuit, setIsolateCircuit] = useState<boolean>(false);
 
-  // Interactive Instrument Toggles (Tethers ON by default so visitors immediately feel Altium magic!)
+  // Interactive Instrument Toggles
   const [tethersEnabled, setTethersEnabled] = useState<boolean>(true);
   const [highlightDominators, setHighlightDominators] = useState<boolean>(true);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Modals & Toast
+  // Modals & Hologram Studio State
   const [xmlModalOpen, setXmlModalOpen] = useState(false);
-  const [dropModalOpen, setDropModalOpen] = useState(false);
+  const [hologramState, setHologramState] = useState<{
+    open: boolean;
+    id: HologramId;
+    conceptId?: string;
+    preset?: string;
+  }>({
+    open: false,
+    id: 'breathing_saddle',
+  });
   const [toast, setToast] = useState<string | null>(null);
-  const preIsolateModeRef = useRef<ViewMode>('constellation');
 
   // Layout & Tether Synchronization
   const [layout, setLayout] = useState<GraphLayoutResult | null>(null);
@@ -98,18 +96,15 @@ export default function App() {
     setIsolateCircuit(false);
     setSearchQuery('');
 
-    // Auto-highlight the Layer 3 Critical Path when present so Layer 2 + Critical Path shine immediately!
     const critical = nextDoc.circuits.find((c) => c.kind === 'critical_path') ?? null;
     setActiveCircuitId(critical ? critical.id : null);
 
-    // Expand all packages by default so all concepts are immediately visible in Explorer & tetherable!
     const initialExpanded = new Set<string>([nextDoc.rootId]);
     for (const n of nextDoc.nodes) {
       if (n.kind === 'package') initialExpanded.add(n.id);
     }
     setExpandedIds(initialExpanded);
 
-    // Pre-select the Horizon target (or highest-centrality file for loaded snapshots)
     const horizonFile = nextDoc.nodes.find(
       (n) => n.kind === 'file' && n.tags.includes('horizon'),
     );
@@ -119,19 +114,11 @@ export default function App() {
     setSelectedNodeId(horizonFile?.id ?? files[0]?.id ?? nextDoc.rootId);
   }, []);
 
-  // Load built-in demo snapshots instantaneously from bundled deterministic IR
   useEffect(() => {
-    if (customName) return;
-    setLoadError(null);
-    const bundled = BUNDLED_DEMOS[activeDemoSlug] ?? BUNDLED_DEMOS[DEMOS[0].slug];
-    if (bundled) {
-      initializeDocument(bundled);
-    } else {
-      setLoadError(`Unknown demo snapshot: ${activeDemoSlug}`);
-    }
-  }, [activeDemoSlug, customName, initializeDocument]);
+    initializeDocument(BUNDLED_DOC);
+  }, [initializeDocument]);
 
-  // Keyboard shortcuts: T (Tethers), D (Dominator Spine), Escape (Clear circuit / close modals)
+  // Keyboard shortcuts: T (Tethers), D (Dominator Spine), Escape (Close modals / Clear path)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -141,15 +128,15 @@ export default function App() {
       } else if (e.key === 'd' || e.key === 'D') {
         setHighlightDominators((prev) => !prev);
       } else if (e.key === 'Escape') {
-        if (xmlModalOpen) setXmlModalOpen(false);
-        else if (dropModalOpen) setDropModalOpen(false);
+        if (hologramState.open) setHologramState((prev) => ({ ...prev, open: false }));
+        else if (xmlModalOpen) setXmlModalOpen(false);
         else if (isolateCircuit) setIsolateCircuit(false);
         else if (activeCircuitId) setActiveCircuitId(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [xmlModalOpen, dropModalOpen, isolateCircuit, activeCircuitId]);
+  }, [hologramState.open, xmlModalOpen, isolateCircuit, activeCircuitId]);
 
   const nodeMap = useMemo(() => (doc ? buildNodeMap(doc) : new Map()), [doc]);
 
@@ -173,64 +160,53 @@ export default function App() {
     });
   }, [doc, nodeMap, scopeId, rootStratum, activeCircuit, isolateCircuit]);
 
-  // Compute graph layout whenever projection or layout mode changes
+  // Compute deterministic ELK Schematic layout whenever projection changes
   useEffect(() => {
     if (!projection || viewMode === 'list') return;
     let cancelled = false;
-    if (viewMode === 'constellation') {
-      const next = computeConstellationLayout(
-        projection.visibleNodes,
-        projection.edges,
-        projection.ghostIn,
-        projection.ghostOut,
-      );
-      setLayout(next);
-      bumpTethers();
-    } else {
-      computeSchematicLayout(
-        projection.visibleNodes,
-        projection.edges,
-        projection.ghostIn,
-        projection.ghostOut,
-      ).then((next) => {
-        if (!cancelled) {
-          setLayout(next);
-          bumpTethers();
-        }
-      });
-    }
+    computeSchematicLayout(
+      projection.visibleNodes,
+      projection.edges,
+      projection.ghostIn,
+      projection.ghostOut,
+    ).then((next) => {
+      if (!cancelled) {
+        setLayout(next);
+        bumpTethers();
+      }
+    });
     return () => {
       cancelled = true;
     };
   }, [projection, viewMode, bumpTethers]);
 
-  // Auto-expand tree ancestors whenever a node is selected
-  const ensureTreeExpandedFor = useCallback(
-    (nodeId: string) => {
-      const ancestors = getAncestors(nodeId, nodeMap);
-      setExpandedIds((prev) => {
-        let changed = false;
-        const next = new Set(prev);
-        for (const anc of ancestors) {
-          if (anc.id !== nodeId && !next.has(anc.id)) {
-            next.add(anc.id);
-            changed = true;
-          }
-        }
-        return changed ? next : prev;
-      });
+  const copyText = useCallback(
+    async (text: string, label: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        notify(`Copied ${label} to clipboard`);
+      } catch {
+        notify(`Could not copy ${label}`);
+      }
     },
-    [nodeMap],
+    [notify],
   );
 
   const handleSelectNode = useCallback(
     (id: string) => {
       setSelectedNodeId(id);
       setSelectedEdge(null);
-      ensureTreeExpandedFor(id);
+      const ancestors = getAncestors(id, nodeMap);
+      setExpandedIds((prev) => {
+        const next = new Set(prev);
+        for (const a of ancestors) {
+          if (a.id !== id) next.add(a.id);
+        }
+        return next;
+      });
       bumpTethers();
     },
-    [ensureTreeExpandedFor, bumpTethers],
+    [nodeMap, bumpTethers],
   );
 
   const handleDrillNode = useCallback(
@@ -238,7 +214,8 @@ export default function App() {
       const target = nodeMap.get(id);
       if (!target || !canDrillInto(target, nodeMap)) return;
       setIsolateCircuit(false);
-      setPane("map"); setScopeId(id);
+      setPane('map');
+      setScopeId(id);
       setSelectedNodeId(id);
       setSelectedEdge(null);
       setExpandedIds((prev) => {
@@ -255,43 +232,20 @@ export default function App() {
   const handleJumpToGhost = useCallback(
     (ghost: GhostPortNode) => {
       const target = ghost.node;
-      // Navigate to the parent container of the external node so it's front-and-center
-      const parentId = target.parentId ?? doc?.rootId ?? '';
-      setIsolateCircuit(false);
-      setScopeId(parentId);
-      setSelectedNodeId(target.id);
       setSelectedEdge(null);
-      ensureTreeExpandedFor(target.id);
-      bumpTethers();
-    },
-    [doc?.rootId, ensureTreeExpandedFor, bumpTethers],
-  );
-
-  const handleSelectCircuit = useCallback(
-    (circuitId: string | null) => {
-      if (!circuitId || circuitId === activeCircuitId) {
-        setActiveCircuitId(null);
-        setIsolateCircuit(false);
-        bumpTethers();
-        return;
+      if (target.kind === 'file' || target.kind === 'package') {
+        handleDrillNode(target.id);
+      } else if (target.parentId && nodeMap.has(target.parentId)) {
+        const parent = nodeMap.get(target.parentId)!;
+        if (canDrillInto(parent, nodeMap)) {
+          setScopeId(parent.id);
+        }
+        handleSelectNode(target.id);
+      } else {
+        handleSelectNode(target.id);
       }
-      setActiveCircuitId(circuitId);
-      setSelectedEdge(null);
-      const circ = doc?.circuits.find((c) => c.id === circuitId);
-      if (circ) {
-        setSelectedNodeId(circ.entryId);
-        // Expand files/packages touched by the circuit so Altium tethers have crisp direct anchors!
-        setExpandedIds((prev) => {
-          const next = new Set(prev);
-          for (const fid of circ.fileIds) {
-            getAncestors(fid, nodeMap).forEach((a) => next.add(a.id));
-          }
-          return next;
-        });
-      }
-      bumpTethers();
     },
-    [activeCircuitId, doc?.circuits, nodeMap, bumpTethers],
+    [handleDrillNode, handleSelectNode, nodeMap],
   );
 
   const handleToggleExpand = useCallback(
@@ -307,15 +261,65 @@ export default function App() {
     [bumpTethers],
   );
 
-  // Build Altium OutJob Tether Specs connecting Explorer rows -> Visible Canvas Nodes!
-  const tetherSpecs: TetherSpec[] = useMemo(() => {
+  const handleSelectCircuit = useCallback(
+    (circuitId: string | null) => {
+      if (circuitId === activeCircuitId || circuitId === null) {
+        setActiveCircuitId(null);
+        setIsolateCircuit(false);
+        bumpTethers();
+        return;
+      }
+      setActiveCircuitId(circuitId);
+      setSelectedEdge(null);
+      if (doc) {
+        const circ = doc.circuits.find((c) => c.id === circuitId);
+        if (circ) {
+          setExpandedIds((prev) => {
+            const next = new Set(prev);
+            for (const fid of circ.fileIds) {
+              getAncestors(fid, nodeMap).forEach((a) => next.add(a.id));
+            }
+            return next;
+          });
+          setSelectedNodeId(circ.entryId);
+        }
+      }
+      bumpTethers();
+    },
+    [activeCircuitId, doc, nodeMap, bumpTethers],
+  );
+
+  const handleOpenHologram = useCallback(
+    (hologramId: HologramId, conceptId?: string, preset?: string) => {
+      setHologramState({ open: true, id: hologramId, conceptId, preset });
+    },
+    [],
+  );
+
+  const handleJumpFromHologram = useCallback(
+    (conceptId: string) => {
+      setHologramState((prev) => ({ ...prev, open: false }));
+      const fileId = `file:${conceptId}`;
+      if (nodeMap.has(fileId)) {
+        setIsolateCircuit(false);
+        if (doc) setScopeId(doc.rootId);
+        setRootStratum('files');
+        setViewMode('schematic');
+        handleSelectNode(fileId);
+      }
+    },
+    [doc, handleSelectNode, nodeMap],
+  );
+
+  // Compute Altium OutJob Cross-Pane Tether Specifications
+  const tetherSpecs = useMemo<TetherSpec[]>(() => {
     if (!tethersEnabled || !projection || viewMode === 'list') return [];
+
     const visibleSet = new Set(projection.visibleNodes.map((n) => n.id));
     const specs: TetherSpec[] = [];
 
-    // Case 1: Active Circuit -> Altium numbered green traces (1, 2, 3...) matching exact circuit steps!
-    if (activeCircuit && projection.circuitStepMap.size > 0) {
-      const limit = isolateCircuit ? 14 : 8;
+    if (activeCircuit) {
+      const limit = isolateCircuit ? 12 : 8;
       const orderedSteps = Array.from(projection.circuitStepMap.entries())
         .sort((a, b) => a[1] - b[1])
         .slice(0, limit);
@@ -331,7 +335,6 @@ export default function App() {
       return specs;
     }
 
-    // Case 2: Selected node (+ live hover preview + up to 2 primary outgoing targets!)
     const focusPrimary = selectedNodeId ? liftNodeToVisible(selectedNodeId, visibleSet, nodeMap) : null;
     const seenCanvas = new Set<string>();
     let idx = 1;
@@ -346,7 +349,6 @@ export default function App() {
         primary: true,
       });
 
-      // Also trace top 2 strongest outgoing joints from the selected node for instant spatial grounding!
       const outNeighbors = projection.edges
         .filter((e) => !e.isGhostEdge && e.source === focusPrimary && !seenCanvas.has(e.target))
         .sort((a, b) => b.weight - a.weight)
@@ -380,165 +382,116 @@ export default function App() {
     return specs;
   }, [tethersEnabled, projection, viewMode, activeCircuit, isolateCircuit, selectedNodeId, hoveredNodeId, nodeMap]);
 
-  // Keep the first circuit step in the explorer viewport without scrolling other panes.
   const anchor = activeCircuit ? tetherSpecs[0]?.treeNodeId : selectedNodeId;
-  useEffect(()=>{
-    const el=explorerScrollRef.current;
-    if(!el || !anchor)return;
-    const row=el.querySelector<HTMLElement>('[data-xray-tree-id="'+CSS.escape(anchor)+'"]');
-    if(!row)return;
-    const box=el.getBoundingClientRect(),r=row.getBoundingClientRect();
-    if(r.top<box.top||r.bottom>Math.min(box.bottom,canvasContainerRef.current?.getBoundingClientRect().bottom||box.bottom)){
-      el.scrollTop+=r.top-box.top-box.height*.42;
+  useEffect(() => {
+    const el = explorerScrollRef.current;
+    if (!el || !anchor) return;
+    const row = el.querySelector<HTMLElement>('[data-xray-tree-id="' + CSS.escape(anchor) + '"]');
+    if (!row) return;
+    const box = el.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (
+      r.top < box.top ||
+      r.bottom > Math.min(box.bottom, canvasContainerRef.current?.getBoundingClientRect().bottom || box.bottom)
+    ) {
+      el.scrollTop += r.top - box.top - box.height * 0.42;
       bumpTethers();
     }
-  },[anchor,activeCircuitId,isolateCircuit,viewMode,pane,bumpTethers]);
+  }, [anchor, activeCircuitId, isolateCircuit, viewMode, pane, bumpTethers]);
+
   const tetheredTreeIds = useMemo(
     () => new Set(tetherSpecs.map((s) => s.treeNodeId)),
     [tetherSpecs],
   );
 
-  // Sync tether measurements when layout or specs settle
-  useEffect(() => {
-    bumpTethers();
-  }, [tetherSpecs, expandedIds, bumpTethers]);
-
-  const copyText = async (text: string, label: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      notify(`Copied ${label} to clipboard`);
-    } catch {
-      notify('Could not access clipboard');
-    }
-  };
-
-  if (loadError) {
+  if (!doc || !projection) {
     return (
       <div className="xray-shell">
-        <TopBar
-          demos={DEMOS}
-          activeDemoSlug={activeDemoSlug}
-          customName={customName}
-          doc={doc}
-          viewMode={viewMode}
-          tethersEnabled={tethersEnabled}
-          highlightDominators={highlightDominators}
-          onSelectDemo={(slug) => {
-            setCustomName(null);
-            setLoadError(null);
-            setActiveDemoSlug(slug);
-          }}
-          onChangeViewMode={setViewMode}
-          onToggleTethers={() => setTethersEnabled((prev) => !prev)}
-          onToggleDominators={() => setHighlightDominators((prev) => !prev)}
-          onOpenXmlModal={() => setXmlModalOpen(true)}
-          onOpenDropModal={() => setDropModalOpen(true)}
-        />
-        <div style={{ padding: 40, fontFamily: 'var(--font-sans)', maxWidth: 560 }}>
-          <h2 style={{ marginTop: 0 }}>Could not load snapshot</h2>
-          <p style={{ color: 'var(--crimson)' }}>{loadError}</p>
-          <button
-            type="button"
-            className="tool-btn primary"
-            onClick={() => {
-              setLoadError(null);
-              setActiveDemoSlug(DEMOS[0].slug);
-            }}
-          >
-            Return to Proxima Demo
-          </button>
+        <div style={{ margin: 'auto', color: 'var(--ink-muted)', fontFamily: 'var(--font-mono)' }}>
+          Loading knowledge map…
         </div>
       </div>
     );
   }
 
-  if (!doc || !projection) {
-    return (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'var(--ink-muted)',
-          fontFamily: 'var(--font-mono)',
-        }}
-      >
-        Loading deterministic X-Ray skeleton...
-      </div>
-    );
-  }
-
   const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) ?? null : null;
-  const isRootScope = (scopeId || doc.rootId) === doc.rootId;
+  const isRootScope = projection.scopeNode.id === doc.rootId && !projection.isCircuitIsolated;
 
   return (
     <div className="xray-shell">
       <TopBar
-        demos={DEMOS}
-        activeDemoSlug={activeDemoSlug}
-        customName={customName}
         doc={doc}
         viewMode={viewMode}
         tethersEnabled={tethersEnabled}
         highlightDominators={highlightDominators}
-        onSelectDemo={(slug) => {
-          setCustomName(null);
-          setActiveDemoSlug(slug);
-        }}
+        hologramCount={BUNDLED_EXTRAS.holograms.length}
         onChangeViewMode={setViewMode}
         onToggleTethers={() => setTethersEnabled((prev) => !prev)}
         onToggleDominators={() => setHighlightDominators((prev) => !prev)}
         onOpenXmlModal={() => setXmlModalOpen(true)}
-        onOpenDropModal={() => setDropModalOpen(true)}
+        onOpenHolograms={() => {
+          // Open the Hologram tied to the currently selected concept if available!
+          const cid = selectedNode?.id.startsWith('file:')
+            ? selectedNode.id.slice(5)
+            : selectedNode?.id.startsWith('concept:')
+              ? selectedNode.id.slice(8)
+              : undefined;
+          const extra = cid ? BUNDLED_EXTRAS.concepts[cid] : undefined;
+          setHologramState({
+            open: true,
+            id: extra?.hologramId ?? 'breathing_saddle',
+            conceptId: cid,
+            preset: extra?.hologramPreset ?? undefined,
+          });
+        }}
       />
 
-      {/* Sub-bar: Semantic Zoom Breadcrumbs + Automatic Information-Flow Circuits */}
-      <div className="subbar">
-        <nav className="breadcrumbs" aria-label="Semantic zoom breadcrumbs">
-          {projection.breadcrumbs.map((crumb, idx) => {
-            const isLast = idx === projection.breadcrumbs.length - 1 && !isolateCircuit;
-            return (
-              <React.Fragment key={crumb.id}>
-                {idx > 0 && <ChevronRight size={13} className="crumb-sep" />}
-                <button
-                  type="button"
-                  className={`crumb-btn ${isLast ? 'current' : ''}`}
-                  onClick={() => {
-                    if (isolateCircuit) {
-                      setIsolateCircuit(false);
-                      setViewMode(preIsolateModeRef.current);
-                    }
-                    setScopeId(crumb.id);
-                    setSelectedNodeId(crumb.id);
-                    setSelectedEdge(null);
-                    bumpTethers();
+      {/* Two-Row Subbar: Row 1 = Full-Width Breadcrumbs, Row 2 = Wrapping Paths & Circuits */}
+      <div className="subbar-stack">
+        <div className="subbar-row breadcrumbs-row">
+          <nav className="breadcrumbs" aria-label="Semantic zoom breadcrumbs">
+            {projection.breadcrumbs.map((crumb, idx) => {
+              const isLast = idx === projection.breadcrumbs.length - 1 && !isolateCircuit;
+              return (
+                <React.Fragment key={crumb.id}>
+                  {idx > 0 && <ChevronRight size={13} className="crumb-sep" />}
+                  <button
+                    type="button"
+                    className={`crumb-btn ${isLast ? 'current' : ''}`}
+                    onClick={() => {
+                      if (isolateCircuit) {
+                        setIsolateCircuit(false);
+                      }
+                      setScopeId(crumb.id);
+                      setSelectedNodeId(crumb.id);
+                      setSelectedEdge(null);
+                      bumpTethers();
+                    }}
+                  >
+                    {idx === 0 && <Home size={12.5} />}
+                    {crumb.name}
+                  </button>
+                </React.Fragment>
+              );
+            })}
+            {isolateCircuit && activeCircuit && (
+              <>
+                <ChevronRight size={13} className="crumb-sep" />
+                <span
+                  className="crumb-btn current"
+                  style={{
+                    color: activeCircuit.kind === 'critical_path' ? 'var(--critical-deep)' : 'var(--signal-deep)',
                   }}
                 >
-                  {idx === 0 && <Home size={12.5} />}
-                  {crumb.name}
-                </button>
-              </React.Fragment>
-            );
-          })}
-          {isolateCircuit && activeCircuit && (
-            <>
-              <ChevronRight size={13} className="crumb-sep" />
-              <span
-                className="crumb-btn current"
-                style={{
-                  color: activeCircuit.kind === 'critical_path' ? 'var(--critical-deep)' : 'var(--signal-deep)',
-                }}
-              >
-                {activeCircuit.kind === 'critical_path' ? 'Critical Path: ' : 'Circuit: '}
-                {activeCircuit.name}
-              </span>
-            </>
-          )}
-        </nav>
+                  {activeCircuit.kind === 'critical_path' ? 'Critical Path: ' : 'Circuit: '}
+                  {activeCircuit.name}
+                </span>
+              </>
+            )}
+          </nav>
+        </div>
 
-        <div className="circuit-strip" role="region" aria-label="Critical Path and concept circuits">
+        <div className="subbar-row paths-row" role="region" aria-label="Critical Path and concept circuits">
           <span className="circuit-strip-label">
             <Route size={12.5} />
             Paths ({doc.circuits.length})
@@ -586,6 +539,7 @@ export default function App() {
           </button>
         ))}
       </div>
+
       <main className={`workspace-grid pane-${pane} ${viewMode === 'list' ? 'list-mode' : ''}`}>
         <ExplorerPane
           doc={doc}
@@ -607,7 +561,7 @@ export default function App() {
           scrollContainerRef={explorerScrollRef}
         />
 
-        <div className="study-map">
+        <div className="study-map study-map-full">
           {viewMode === 'list' ? (
             <ListView
               doc={doc}
@@ -615,7 +569,7 @@ export default function App() {
               selectedNodeId={selectedNodeId}
               onSelectNode={handleSelectNode}
               onDrillAndShowGraph={(id) => {
-                setViewMode('constellation');
+                setViewMode('schematic');
                 handleDrillNode(id);
               }}
             />
@@ -623,7 +577,6 @@ export default function App() {
             <GraphCanvas
               projection={projection}
               layout={layout}
-              layoutMode={viewMode}
               nodeMap={nodeMap}
               selectedNodeId={selectedNodeId}
               selectedEdgeId={selectedEdge?.id ?? null}
@@ -648,8 +601,6 @@ export default function App() {
                 setIsolateCircuit((prev) => {
                   const next = !prev;
                   if (next && activeCircuit) {
-                    preIsolateModeRef.current = viewMode;
-                    setViewMode('schematic');
                     setExpandedIds((old) => {
                       const updated = new Set(old);
                       for (const nid of activeCircuit.nodeIds) {
@@ -657,8 +608,6 @@ export default function App() {
                       }
                       return updated;
                     });
-                  } else if (!next) {
-                    setViewMode(preIsolateModeRef.current);
                   }
                   return next;
                 });
@@ -668,50 +617,11 @@ export default function App() {
               canvasContainerRef={canvasContainerRef}
             />
           )}
-
-          <div key={selectedEdge?.id ?? selectedNode?.id} className="study-note" aria-live="polite">
-            {selectedEdge ? (
-              <>
-                <strong>
-                  Prerequisite Link · closeness weight {selectedEdge.weight}× ({selectedEdge.underlyingEdges.length}{' '}
-                  edge{selectedEdge.underlyingEdges.length === 1 ? '' : 's'})
-                </strong>
-                <p>
-                  {[...new Set(selectedEdge.underlyingEdges.map((e) => e.label || e.kind))].join(' · ')}. Higher
-                  closeness weight pulls nodes closer with a stiffer elastic spring in Constellation view.
-                </p>
-              </>
-            ) : (
-              selectedNode && (
-                <>
-                  <div className="note-heading">
-                    <span className={`twin-pill status-${selectedNode.tags[0] || selectedNode.kind}`}>
-                      {selectedNode.tags[0] || selectedNode.kind}
-                    </span>
-                    {selectedNode.tags.includes('merged-hub') && (
-                      <span className="twin-pill status-merged">merged hub</span>
-                    )}
-                    <strong>{selectedNode.name}</strong>
-                    {canDrillInto(selectedNode, nodeMap) && selectedNode.id !== scopeId && (
-                      <button className="tool-btn" onClick={() => handleDrillNode(selectedNode.id)}>
-                        Drill inside →
-                      </button>
-                    )}
-                  </div>
-                  <p>{selectedNode.docstring || selectedNode.signature || selectedNode.qualifiedName}</p>
-                  {selectedNode.filePath?.endsWith('.md') && (
-                    <small>
-                      BSEE Twin note grounded in {selectedNode.filePath} · Open the right inspector for full intuition,
-                      equations &amp; limits.
-                    </small>
-                  )}
-                </>
-              )
-            )}
-          </div>
         </div>
+
         <InspectorPane
           doc={doc}
+          extras={BUNDLED_EXTRAS}
           nodeMap={nodeMap}
           selectedNode={selectedNode}
           selectedEdge={selectedEdge}
@@ -719,6 +629,7 @@ export default function App() {
           onSelectNode={handleSelectNode}
           onDrillNode={handleDrillNode}
           onSelectCircuit={handleSelectCircuit}
+          onOpenHologram={handleOpenHologram}
           onCopyNodePack={(node) => void copyText(buildNodeContextPack(doc, node), `Agent Pack for ${node.name}`)}
           onCopyEdgePack={(edge) => void copyText(buildEdgeContextPack(doc, edge), 'Joint Context Pack')}
           onCopyCircuitPack={(circ) =>
@@ -729,7 +640,7 @@ export default function App() {
 
       {/* Altium OutJob Full-Viewport Vector Tethers */}
       <TetherOverlay
-        enabled={tethersEnabled && viewMode !== 'list'}
+        enabled={tethersEnabled && viewMode !== 'list' && !hologramState.open}
         accent={activeCircuit?.kind === 'critical_path' ? 'critical' : 'signal'}
         specs={tetherSpecs}
         nodeMap={nodeMap}
@@ -742,14 +653,17 @@ export default function App() {
         <SitemapModal doc={doc} onClose={() => setXmlModalOpen(false)} onNotify={notify} />
       )}
 
-      {dropModalOpen && (
-        <DropModal
-          onLoadDocument={(nextDoc, label) => {
-            setCustomName(label);
-            initializeDocument(nextDoc);
-          }}
-          onClose={() => setDropModalOpen(false)}
-          onNotify={notify}
+      {hologramState.open && (
+        <HologramModal
+          extras={BUNDLED_EXTRAS}
+          activeHologramId={hologramState.id}
+          activePreset={hologramState.preset}
+          focusedConceptId={hologramState.conceptId}
+          onSelectHologram={(id) =>
+            setHologramState({ open: true, id, conceptId: undefined, preset: undefined })
+          }
+          onJumpToConcept={handleJumpFromHologram}
+          onClose={() => setHologramState((prev) => ({ ...prev, open: false }))}
         />
       )}
 

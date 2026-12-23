@@ -148,6 +148,8 @@ class KGMarkdownExtractor(BaseExtractor):
                 tags.append("merged-hub")
             if concept.get("isEntry"):
                 tags.append("main_entry")
+            if concept.get("hologramId"):
+                tags.append(f"hologram:{concept['hologramId']}")
 
             file_id = f"file:{cid}"
             file_node = Node(

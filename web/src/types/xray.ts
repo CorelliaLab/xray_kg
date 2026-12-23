@@ -145,13 +145,40 @@ export interface GhostPortNode {
   underlyingEdges: XRayEdge[];
 }
 
-export type ViewMode = 'constellation' | 'schematic' | 'list';
+export type ViewMode = 'schematic' | 'list';
 export type ScopeLevel = 'files' | 'packages' | 'drill';
 
-export interface DemoEntry {
-  slug: string;
-  label: string;
-  tagline: string;
+export type HologramId = 'breathing_saddle' | 'phase_space_cloud' | 'withdrawal_carriage';
+
+export interface PrimarySource {
+  title: string;
   url: string;
-  xmlUrl: string;
+  kind: string;
+}
+
+export interface HologramDef {
+  id: HologramId;
+  title: string;
+  subtitle: string;
+  invariant: string;
+  diamond: string;
+  summary: string;
+  conceptIds: string[];
+}
+
+export interface ConceptExtra {
+  id: string;
+  name: string;
+  layer: string;
+  status: string;
+  hologramId: HologramId | null;
+  hologramPreset: string | null;
+  primarySources: PrimarySource[];
+  mergedFrom: string[];
+  filePath: string;
+}
+
+export interface KGExtras {
+  holograms: HologramDef[];
+  concepts: Record<string, ConceptExtra>;
 }

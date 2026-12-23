@@ -26,13 +26,13 @@ If the user explicitly asks you to build a standalone X-Ray app, HTML artifact, 
 
 Every faithful X-Ray MUST satisfy all seven requirements:
 
-1. **Precision Scientific Atlas Visual Aesthetic (Light Archival Paper):** Warm alabaster/ivory surfaces (`#f5f4ef` → `#ffffff`), `IBM Plex Sans` + `IBM Plex Mono`, Connected Papers teal-slate architectural depth ramp (`#0e5862` → `#9ec8c7`), Altium signal emerald (`#1a9b4b`) for tethers/circuits, and drafting ochre (`#b86114`) for dominator spine choke points. **Never** default to dark-mode neon/purple dashboards or grid-line backgrounds.
-2. **Strict Containment Ontology Separated from Typed Flow Edges:** Every node has exactly one canonical parent forming a tree (`workspace → package → file → type → callable → state`), while directed actuation/data edges live at the finest resolved grain.
-3. **Multi-Level Abstraction with Deterministic Edge Lifting & Semantic Zoom:** Show **one stratum at a time** (Packages ↔ Files ↔ Drilled Container ↔ Isolated Circuit Symbols), automatically rolling up fine-grained edges onto visible ancestors, with a live breadcrumb bar and **Ghost Boundary Ports** (`External Callers` on the left, `External Callees` on the right) whenever drilled inside a container.
-4. **Altium OutJob Cross-Pane Vector Tethers (`T` hotkey, ON by default):** A full-viewport `pointer-events: none` SVG layer physically drawing crisp emerald routed dogleg leader lines with numbered gutter badges (`1`, `2`, `3`...) from Left Explorer rows across the pane divider straight to their matching Center Graph nodes—with nearest-visible-ancestor dashed fallback when folders are collapsed.
-5. **Three Coordinated Lenses:** (a) **Constellation** (Connected Papers force/stress topology: radius = centrality, fill = depth), (b) **Schematic** (ELK Layered left-to-right orthogonal blocks with port pins), and (c) **Metrics List** (sortable structural table).
-6. **Automatic Circuits, Dominator Spine & Bottom-Up Walk-Back Reading Order:** Auto-detected entry-to-sink pathways selectable from a top circuit strip; activating a circuit dims unrelated nodes, animates dashed emerald signal pulses, numbers nodes sequentially (`1 → 2 → 3`), syncs numbered Altium tethers, and displays a bottom-up **Walk-Back Reading Order** (foundational leaves → dominator hinges → top orchestrator).
-7. **Grounded Inspector & Deterministic Export:** Right pane starts scrolled cleanly at the top (never hijacked by code scroll), shows role/dominator badges, 4 structural metrics (`Centrality`, `Hinge`, `Fan-In`, `Fan-Out`), clickable joints, Walk-Back Order, grounded source lines, **XML Sitemap**, and **Copy Agent Pack**.
+1. **Precision Scientific Atlas Visual Aesthetic (Light Archival Paper):** Warm alabaster/ivory surfaces (`#f5f4ef` → `#ffffff`), `IBM Plex Sans` + `IBM Plex Mono`, teal-slate architectural depth accents (`#0e5862` → `#9ec8c7`), Royal Violet (`#5b3df5`) for the Layer 3 Critical Path, Altium signal emerald (`#1a9b4b`) for sub-circuits/tethers, and drafting ochre (`#b86114`) for dominator spine choke points. **Never** default to dark-mode neon dashboards or grid-line backgrounds.
+2. **Strict Containment Ontology Separated from Typed Flow Edges:** Every node has exactly one canonical parent forming a tree (`workspace → package → file → type → callable → state`), while directed dependency/prerequisite edges live at the finest resolved grain.
+3. **Multi-Level Abstraction with Deterministic Edge Lifting & Semantic Zoom:** Show **one stratum at a time** (Layers ↔ Concepts ↔ Drilled Container ↔ Isolated Path Concepts), automatically rolling up fine-grained edges onto visible ancestors, with a full-width breadcrumb bar and **Ghost Boundary Ports** (`Upstream Concepts` on the left, `Prerequisites` on the right) whenever drilled inside a container.
+4. **Altium OutJob Cross-Pane Vector Tethers (`T` hotkey, ON by default):** A full-viewport `pointer-events: none` SVG layer physically drawing crisp routed dogleg leader lines with numbered gutter badges (`1`, `2`, `3`...) from Left Explorer rows across the pane divider straight to their matching Schematic nodes—colored Royal Violet when the Layer 3 Critical Path is active and Surgical Emerald for sub-circuits.
+5. **Two Focused Views + Interactive Intuition Holograms:** (a) **Schematic** (default — ELK Layered left-to-right orthogonal blocks with port pins and a compact single-row bottom-left legend) and (b) **Metrics List** (sortable structural table), paired with **Intuition Holograms** (real-time interactive sculptures collapsing reconverging diamonds; see [`HOW_TO_BUILD_HOLOGRAMS.md`](HOW_TO_BUILD_HOLOGRAMS.md)). *Do not add a Constellation view.*
+6. **Layer 3 Critical Path, Sub-Circuits, Dominator Spine & Bottom-Up Study Order:** Dedicated wrapping **Paths** row below the breadcrumbs so every path pill stays visible; activating a path dims unrelated nodes, animates flow pulses, numbers nodes sequentially, syncs numbered Altium tethers, and displays a bottom-up **Study Order** (foundational leaves → dominator hinges → horizon target).
+7. **Grounded Inspector with Primary Sources & New-Tab Reader:** Right pane starts scrolled cleanly at the top (never hijacked by source scroll), shows twin-frontier/spine badges, context-aware **Hologram** launcher, 4 structural metrics (`Centrality`, `Hinge`, `Fan-In`, `Fan-Out`), Study Order, clickable **Primary Sources**, clickable joints, **Grounded Source** preview with **`Open in new tab`**, **XML Sitemap**, and **Copy Agent Pack**.
 
 ---
 
@@ -46,9 +46,9 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
   /* Paper & Architectural Surfaces (Warm Alabaster Light Theme) */
   --bg-ground: #f5f4ef;
   --bg-canvas: #f8f7f3;     /* Use radial-gradient(circle at 50% 42%, #fdfcfa 0%, #f8f7f3 68%, #f1efe8 100%) */
-  --bg-pane: #fbfaf7;       /* Left Sitemap Explorer & Sub-bar */
-  --bg-surface: #ffffff;    /* TopBar, Right Bone Inspector, Modals, Schematic Cards */
-  --bg-recessed: #efede6;   /* Segmented control tracks & code viewer header */
+  --bg-pane: #fbfaf7;       /* Left Concept Sitemap & Sub-bar */
+  --bg-surface: #ffffff;    /* TopBar, Right Concept Inspector, Modals, Schematic Cards */
+  --bg-recessed: #efede6;   /* Segmented control tracks & source viewer header */
   --bg-hover: #eceae1;
   --bg-selected: #e4f0ef;
 
@@ -62,19 +62,25 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
   --border-subtle: #e5e2d9;
   --border-strong: #d1cdc1;
 
-  /* Connected Papers Teal-Slate Architectural Depth Scale */
-  --depth-0: #0e5862;        /* Entrypoints / Depth 0 (deepest ocean teal) */
-  --depth-1: #1f7680;        /* Orchestrators / Depth 1 */
-  --depth-2: #3d9298;        /* Core Transforms / Depth 2 */
-  --depth-3: #6fb0b2;        /* Foundations / Depth 3 */
-  --depth-4: #9ec8c7;        /* Leaves / Sinks / Depth 4+ */
+  /* Teal-Slate Depth Accent Scale (used on Schematic left bars) */
+  --depth-0: #0e5862;
+  --depth-1: #1f7680;
+  --depth-2: #3d9298;
+  --depth-3: #6fb0b2;
+  --depth-4: #9ec8c7;
   --depth-unreached: #b9c1ca;
 
-  /* Altium OutJob Signal Trace Emerald */
+  /* Altium OutJob Signal Trace Emerald (Sub-Circuits) */
   --signal: #1a9b4b;
   --signal-bright: #22b259;
   --signal-deep: #127135;
   --signal-soft: #e6f6ec;
+
+  /* Layer 3 Critical Path Royal Violet */
+  --critical: #5b3df5;
+  --critical-bright: #7055ff;
+  --critical-deep: #4328c9;
+  --critical-soft: #eeebff;
 
   /* Dominator Spine Ochre & Feedback Loop Crimson */
   --dominator: #b86114;
@@ -89,38 +95,37 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
 ```
 
 ### Forbidden Visual Anti-Patterns (DO NOT DO THESE)
-- **NO dark-mode purple/cyan/neon UI** — X-Ray is a calm, high-contrast archival paper instrument, not a sci-fi terminal.
-- **NO grid-line, dot-matrix, or blueprint pattern backgrounds** — use the calm radial paper ground `#f8f7f3` so traces and labels pop effortlessly.
-- **NO glowing neon box shadows or thick colored card borders** — use 1px `#e5e2d9` hairlines and subtle neutral shadows (`0 2px 5px rgba(21, 25, 31, 0.06)`).
-- **NO static Mermaid / Graphviz SVG dumps** — the center canvas must support interactive pan, wheel zoom, fit-to-view, hover ego-network isolation, click selection, and double-click semantic drill-down.
-- **NO flat all-nodes-at-once hairball** — never render packages, files, classes, and functions simultaneously in one flat view.
-- **NO skipping the Left Sitemap Explorer or Altium Cross-Pane Tethers** — the physical visual link between the file/ontology tree and the graph nodes is what makes it *feel* like an X-Ray.
+- **NO Constellation / force-directed hairball view** — Schematic orthogonal layout is clearer for prerequisite DAGs and diamonds.
+- **NO cluttered header** — omit `"DETERMINISTIC"`, dataset selector dropdowns, and `"Try Your Code"` upload modals.
+- **NO redundant bottom summary panel under the canvas** — keep the full vertical viewport for the Schematic; place Primary Sources and notes in the Right Inspector.
+- **NO dark-mode neon UI or grid-line backgrounds** — use the calm radial paper ground `#f8f7f3`.
+- **NO clipped single-line circuit strips** — place breadcrumbs on Row 1 and wrap Paths/Circuits cleanly across Row 2 (`flex-wrap: wrap`).
 
 ---
 
-## 3. Spatial Layout Architecture (3-Pane + 2-Bar + Fixed Overlay)
+## 3. Spatial Layout Architecture (3-Pane + 2-Row Subbar + Fixed Overlay)
 
 ```text
 +---------------------------------------------------------------------------------------------------+
 | TOPBAR (52px, #ffffff, 1px bottom border #e5e2d9)                                                 |
-| [Icon] X-Ray DETERMINISTIC | [Dataset Select] | stats | [Constellation|Schematic|Metrics List]    |
-|                                               | [Tethers T] [Spine D] [XML Sitemap] [Try Code]    |
+| [Icon] X-Ray | 32 concepts · 212 bones · 224 joints | [Schematic | Metrics List]                  |
+|                                  | [Holograms (3)] [Tethers T] [Spine D] [XML Sitemap]            |
 +---------------------------------------------------------------------------------------------------+
-| SUBBAR (40px, #fbfaf7, 1px bottom border #e5e2d9)                                                 |
-| [Home Root] > [package] > [file.py]           | CIRCUITS (N): [Circuit 1] [Circuit 2] ... [Clear] |
+| SUBBAR ROW 1 (Breadcrumbs — full width): [Home Root] > [Layer] > [Concept]                        |
+| SUBBAR ROW 2 (Paths — flex-wrap): PATHS (7): [Clear] [★ Critical Path] [Circuit 1] [Circuit 2]... |
 +--------------------+-----------------------------------------------------+------------------------+
-| EXPLORER (276px)   | CENTER X-RAY CANVAS (1fr, radial #f8f7f3)           | INSPECTOR (370px)      |
-| #fbfaf7            | Top-left floating pill:                             | #ffffff                |
-| [Filter input]     |   Showing N files [Packages|Files] [Isolate Sym]    | - Role & Spine badges  |
-|                    |                                                     | - Title & path:span    |
-| v package/         |        (1)=============> ( Node A )                 | - Signature + summary  |
-|   > fileA.py   (1)-+-------/                     |  \                    | - [Drill] [Copy Pack]  |
-|   > fileB.py   (2)-+----------------\            v   v                   | - 4 Metrics Grid       |
-|                    |                 \======> ( Node B ) ---> ( Node C ) | - Walk-Back Order      |
-|   [Altium green    |                                                     | - Incoming/Out Joints  |
-|    tether arrows   | Bottom-left HUD: Architectural Depth Legend         | - Grounded Source      |
-|    cross this      | Bottom-right HUD: [-] [Fit] [+]                     |   (internal scroll!)   |
-|    divider!]       |                                                     |                        |
+| CONCEPT SITEMAP    | CENTER SCHEMATIC CANVAS (1fr, full height #f8f7f3)  | CONCEPT INSPECTOR      |
+| (276px, #fbfaf7)   | Top-left floating pill:                             | (370px, #ffffff)       |
+| [Filter input]     |   Showing N concepts [Layers|Concepts] [Isolate]    | - Twin & Spine badges  |
+|                    |                                                     | - Title & summary      |
+| v Layer/           |        (1)=============> [ Node A ]                 | - [Hologram] [Drill]   |
+|   > Concept A  (1)-+-------/                     |   \                   | - [Copy Agent Pack]    |
+|   > Concept B  (2)-+----------------\            v    v                  | - 4 Metrics Grid       |
+|                    |                 \======> [ Node B ] ---> [ Node C ] | - Study Order (1..N)   |
+|                    |                                                     | - Primary Sources      |
+|                    | Bottom-left HUD (compact single-row legend only):   | - Incoming/Out Joints  |
+|                    |   ● Critical Path  ● Sub-Circuit  ● Spine  🔍 Drill | - Grounded Source      |
+|                    | Bottom-right HUD: [-] [Fit] [+]                     |   [Open in new tab ↗]  |
 +--------------------+-----------------------------------------------------+------------------------+
   ^ Full-viewport <svg class="tether-overlay"> (position: fixed; inset: 0; pointer-events: none; z-index: 45)
 ```
@@ -128,8 +133,8 @@ Copy these tokens verbatim from [`web/src/index.css`](../web/src/index.css):
 Key layout rules:
 - Use `height: 100vh; overflow: hidden;` on the outer shell so each of the 3 panes scrolls independently.
 - **Explorer row padding:** Reserve `padding-right: 26px` on every `.tree-row` so Altium circular gutter badges sit inside a clean right-hand pin channel without overlapping text or fan-in numbers.
-- **No duplicate badges:** When a row is actively tethered by `TetherOverlay`, hide the row's inline step/metric badge so the Altium emerald circle pin is the single numbered badge on that row.
-- **Inspector scroll safety:** When selecting a node, edge, or circuit, reset the outer `.inspector-scroll` `scrollTop = 0`. Scroll the grounded source box internally via `codeScrollRef.current.scrollTop = ...`—**never** call `element.scrollIntoView()` (which hijacks the outer pane and hides the title/metrics/Walk-Back Order!).
+- **No duplicate badges:** When a row is actively tethered by `TetherOverlay`, hide the row's inline step/metric badge so the Altium circular pin is the single numbered badge on that row.
+- **Inspector scroll safety:** When selecting a node, edge, or circuit, reset the outer `.inspector-scroll` `scrollTop = 0`. Scroll the grounded source box internally via `codeScrollRef.current.scrollTop = ...`—**never** call `element.scrollIntoView()`.
 
 ---
 
@@ -263,29 +268,22 @@ Re-measure on `requestAnimationFrame` whenever pan/zoom, layout, Explorer scroll
 
 ---
 
-## 7. Dual Graph Layouts & Visual Encoding
+## 7. Graph Layout & Visual Encoding (Schematic + Metrics List + Holograms)
 
 Reference implementation: [`web/src/engine/layout.ts`](../web/src/engine/layout.ts) and [`web/src/components/GraphCanvas.tsx`](../web/src/components/GraphCanvas.tsx).
 
-### Mode 1: Constellation (Connected Papers Style)
-- **Deterministic seeding:** Hash each `node.id` with FNV-1a and bias initial `x` by architectural depth (`depth / maxDepth`) so layouts are 100% reproducible across reloads.
-- **Force simulation (180 iterations):** Pairwise repulsion + anti-overlap separation (`minSep = rA + rB + 74`) + edge springs weighted by `log2(1 + edge.weight)` + gentle left-to-right directional bias (`source` left of `target`).
-- **Node visual encoding:**
-  - `radius = Math.round(18 + Math.max(pagerank, Math.min(1, fanIn / 8)) * 22)` (range `18px–40px`).
-  - `fill = getDepthColor(node.metrics.depth)` (`#0e5862` → `#1f7680` → `#3d9298` → `#6fb0b2` → `#9ec8c7`, unreached `#b9c1ca`).
-  - White `2px` border + subtle inner dashed ring (`rgba(255,255,255,0.34)`) showing child count if drillable.
-  - Outer halo (`r + 5.5`): solid emerald (`#1a9b4b`) when in active circuit; dashed ochre (`#b86114`) when Dominator Spine (`D` toggle); solid deep teal (`#0e5862`) when selected/hovered.
-  - Label below circle with paper halo (`paint-order: stroke; stroke: rgba(248, 247, 243, 0.92); stroke-width: 3.5px`).
-- **Edges:** Quadratic Bezier curves trimmed to circle perimeters, thickness `1.3 + log2(1 + weight) * 1.05`. Active circuit edges turn `#1a9b4b` with an animated white dashed `.edge-pulse` overlay (`@keyframes signalFlow`).
-
-### Mode 2: Schematic (ELK Layered Orthogonal Flow)
+### Mode 1: Schematic (Default — ELK Layered Orthogonal Flow)
 - Use `elkjs` with `elk.algorithm: 'layered'`, `elk.direction: 'RIGHT'`, `elk.edgeRouting: 'ORTHOGONAL'`, `elk.layered.nodePlacement.strategy: 'NETWORK_SIMPLEX'`, `elk.layered.crossingMinimization.strategy: 'LAYER_SWEEP'`.
 - Pin Ghost In-Ports with `'elk.layered.layering.layerConstraint': 'FIRST'` and Ghost Out-Ports with `'LAST'`.
-- Render crisp white rounded module cards (`192×58px`, `rx=8`) with a `5.5px` left depth color bar, left/right schematic port pin circles (`r=3.5`), monospace title, `role · in:X out:Y · N↓` subtitle, emerald step badge or ochre `SPINE` tag, and rounded-corner orthogonal routed edges (`radius = 7px`).
+- Render crisp white rounded module cards (`196×58px`, `rx=8`) with a `5.5px` left depth color bar, left/right schematic port pin circles (`r=3.5`), monospace title, twin-frontier/role subtitle, violet (Critical Path) or emerald (sub-circuit) step badge or ochre `SPINE` tag, and rounded-corner orthogonal routed edges (`radius = 7px`).
+- Bottom-left legend displays ONLY the single compact row (`Critical Path · Sub-Circuit · Spine · Dbl-click to drill`).
 
-### Mode 3: Metrics List (Connected Papers Table Style)
+### Mode 2: Metrics List
 - Sortable sticky-header table with stratum filter pills (`Files`, `Callables`, `Types`, `Packages`, `All Bones`).
 - Columns: `Component`, `Role (+ spine badge)`, `Centrality`, `Hinge`, `Fan-In`, `Fan-Out`, `Depth`, `Circuits`, `LOC`, plus `Drill` action button.
+
+### Interactive Intuition Holograms
+- Collapse reconverging diamonds into 2–4 manipulable 60fps sculptures launched from the TopBar (`Holograms (N)`) or from any Concept Inspector (`Hologram: <Title>`). See [`HOW_TO_BUILD_HOLOGRAMS.md`](HOW_TO_BUILD_HOLOGRAMS.md).
 
 ---
 
@@ -297,49 +295,41 @@ Every metric and circuit is computed deterministically (tie-broken by sorted `no
 1. **PageRank (Centrality):** Power iteration (`damping = 0.85`, 50 iterations), normalized to `[0, 1]`, run separately at package, file, and symbol strata.
 2. **Brandes Betweenness Centrality (Hinge Score):** Exact unweighted shortest-path betweenness, normalized to `[0, 1]`, surfacing architectural bottlenecks connecting subsystems.
 3. **Tarjan's Strongly Connected Components (SCCs):** Identifies feedback loops (`len >= 2`).
-4. **Architectural Depth:** Multi-source BFS from detected entrypoints (`main`, route decorators, CLI commands, or zero-in-degree public callables).
+4. **Architectural Depth:** Multi-source BFS from detected entrypoints (`main`, horizon seeds, or zero-in-degree callables).
 5. **Community Detection:** Weighted undirected label propagation with deterministic ID tie-breaking.
-6. **Automatic Circuit Slicing:**
-   - Rank candidate entrypoints (route handlers → `main` → zero-in-degree public callables → high-fanout orchestrators).
-   - Run bounded forward BFS over actuation edges (`CALLS`, `DISPATCHES`, `WRITES`, `READS` — excluding `__init__` constructor boilerplate), prioritizing active calls before passive reads.
+6. **Automatic Circuit Slicing & Critical Path:**
    - Run **Cooper–Harvey–Kennedy Iterative Dominators** rooted at `entryId` to identify mandatory spine bones (`dominatorIds`) and mark `isDominator = true`.
-   - Compute **Walk-Back Reading Order (`readingOrderIds`)**: deterministic post-order DFS traversal over the circuit subgraph so leaf primitives come first, dominator hinges follow, and the top orchestrator comes last.
-   - Deduplicate >80% overlapping non-explicit subset circuits.
+   - Compute deterministic bottom-up **Study Order (`readingOrderIds`)** so foundational leaves come first, dominator hinges follow, and the horizon target comes last.
 
 ---
 
 ## 9. Copy-Paste Prompt for Other Agents (Astra, Cursor, Claude Code, etc.)
 
-If you want another agent to build an X-Ray for a new project or domain, give it this prompt:
-
 ```text
-Read docs/HOW_TO_BUILD_AN_XRAY.md and AGENTS.md in https://github.com/CorelliaLab/xray before writing any code.
+Read docs/HOW_TO_BUILD_AN_XRAY.md, docs/HOW_TO_BUILD_HOLOGRAMS.md, and AGENTS.md before writing any code.
 
-Build an X-Ray for <YOUR PROJECT / DOMAIN>.
-- If this can be emitted as X-Ray IR v1 JSON (schema/xray-ir.schema.json) and loaded in the existing web/ viewer, do that instead of rebuilding the UI.
-- If building a standalone viewer, strictly follow every requirement in docs/HOW_TO_BUILD_AN_XRAY.md:
-  1. Light warm-paper Precision Scientific Atlas palette (#f5f4ef / #f8f7f3 / #0e5862 depth ramp / #1a9b4b emerald tethers / #b86114 dominators, IBM Plex Sans & Mono — NO dark neon/purple theme, NO grid backgrounds).
-  2. Multi-level abstraction with deterministic edge lifting (Packages <-> Files <-> Container Drill-Down with Left/Right Ghost Boundary Ports <-> Isolated Circuit Symbols) + Breadcrumbs.
-  3. Toggleable Altium OutJob cross-pane SVG tether arrows (numbered emerald badges physically crossing from the Left Sitemap Explorer rows onto the Center Graph nodes, with collapsed-folder ancestor fallback).
-  4. All 3 lenses: Constellation (size=centrality, color=depth), ELK Layered Schematic, and Sortable Metrics List.
-  5. Auto-detected Circuits with animated flow, Dominator Spine, bottom-up Walk-Back Reading Order, Grounded Source (internal scroll only), XML Sitemap, and Copy Agent Pack.
+Build an X-Ray Knowledge Map for <YOUR TWIN / HORIZON>.
+- Emit deterministic X-Ray IR v1 JSON (schema/xray-ir.schema.json) + companion extras (primary sources & Hologram bindings).
+- Keep the streamlined Schematic-first UI:
+  1. Clean header: X-Ray + stats | [Schematic | Metrics List] | [Holograms] [Tethers T] [Spine D] [XML Sitemap] (NO Constellation view, NO dataset dropdown, NO "DETERMINISTIC" label, NO "Try Your Code" button).
+  2. Two-row subbar: full-width breadcrumbs on row 1; wrapping Paths/Circuits on row 2 (Royal Violet Layer 3 Critical Path + Emerald sub-circuits).
+  3. Full-height ELK Schematic canvas (NO redundant bottom study-note panel) with compact single-row legend.
+  4. Right Inspector with context-aware Hologram launcher, bottom-up Study Order, clickable Primary Sources, and Grounded Source with "Open in new tab".
+  5. 2–4 live interactive Intuition Holograms collapsing reconverging diamonds around real pushback invariants.
 
-Verify every item in the Verification Checklist in docs/HOW_TO_BUILD_AN_XRAY.md in a real browser before finishing.
+Verify every item in the Verification Checklist in a real browser before finishing.
 ```
 
 ---
 
 ## 10. Mandatory Verification Checklist (Must Pass Before Done)
 
-An agent implementing or modifying an X-Ray MUST verify all 10 items visually and functionally:
+An agent implementing or modifying X-Ray KG MUST verify all items visually and functionally:
 
-- [ ] **Style Fidelity:** Light warm archival-paper theme (`#f5f4ef`/`#f8f7f3`), teal-slate depth scale (`#0e5862` → `#9ec8c7`), emerald `#1a9b4b` signal traces, ochre `#b86114` dominator spine, `IBM Plex Sans`/`Mono`. Zero dark-mode neon or grid backgrounds.
-- [ ] **Altium Cross-Pane Tethers:** Tethers are ON by default (`T` toggles them). Numbered emerald circular badges (`1`, `2`, `3`...) physically draw routed dogleg arrows across the pane gutter from Left Explorer rows onto matching Center Canvas nodes—updating smoothly on pan, zoom, and Explorer scroll, with dashed fallback if a folder is collapsed and zero duplicate badges on tethered rows.
-- [ ] **Multi-Level Abstraction & Edge Lifting:** Top-left pill switches `Packages` ↔ `Files` with rolled-up weighted edges. Double-clicking a container drills inside cleanly and updates the breadcrumb trail.
-- [ ] **Ghost Boundary Ports:** When drilled inside a package, file, or class, external callers appear pinned on the left (`EXTERNAL CALLERS (IN-PORTS)`) and external callees on the right (`EXTERNAL CALLEES (OUT-PORTS)`), with headers cleanly above the topmost card; clicking a ghost port jumps to that external module.
-- [ ] **Three Working Lenses:** Switching between **Constellation**, **Schematic** (left-to-right orthogonal ELK layout), and **Metrics List** (sortable table) works cleanly with 0 console errors.
-- [ ] **Circuits & Symbol Isolation:** Clicking a circuit pill dims unrelated nodes, animates emerald flow pulses, numbers visible nodes sequentially, syncs numbered Altium tethers, and offers **Isolate N Symbols** (entering ELK Schematic mode and restoring the prior mode on **Back to Full Map**).
-- [ ] **Walk-Back Reading Order & Scroll Safety:** Selecting a bone or circuit opens the Right Inspector scrolled cleanly at the **top** (title, metrics, and Walk-Back Reading Order immediately visible); grounded source lines scroll internally without scrolling the outer inspector.
-- [ ] **Joint (Edge) Inspector:** Clicking any lifted edge opens the Joint Inspector listing every underlying symbol tendon (`CALLS`, `READS`, `WRITES`, etc.) and line number.
-- [ ] **Open Substrate Exports:** **XML Sitemap** modal displays valid `<xray-map>` XML + JSON IR v1 with Copy & Download; **Copy Agent Pack** copies grounded deterministic XML context for the active bone, joint, or circuit.
-- [ ] **100% Deterministic Output:** Re-running extraction/analysis produces byte-for-byte identical JSON IR, XML sitemap, metrics, and layouts.
+- [ ] **Streamlined Header & Two-Row Subbar:** Header contains ONLY X-Ray brand + stats, `Schematic | Metrics List`, `Holograms (N)`, `Tethers [T]`, `Spine [D]`, and `XML Sitemap`. Row 1 shows full-width breadcrumbs; Row 2 wraps ALL path pills cleanly with zero clipping.
+- [ ] **Full-Height Schematic & Compact Legend:** No redundant bottom study-note panel; bottom-left legend displays only the compact single-row legend strip; Schematic ELK orthogonal layout loads by default with 0 overlaps.
+- [ ] **Altium Cross-Pane Tethers:** Numbered circular badges (`1`, `2`, `3`...) draw routed arrows across the pane gutter in Royal Violet (Critical Path) or Surgical Emerald (sub-circuits).
+- [ ] **Ghost Boundary Ports & Drill-Down:** Double-clicking any concept drills inside cleanly with left `Upstream Concepts` and right `Prerequisites` Ghost Boundary Ports.
+- [ ] **Right Inspector Sources & New-Tab Reader:** Displays Primary Sources with external links, context-aware Hologram button, Study Order scrolled cleanly at top, and Grounded Source with working `Open in new tab` formatted Markdown view.
+- [ ] **Interactive Intuition Holograms:** All Hologram tabs render cleanly at 60fps, pushback invariants respond accurately to sliders/presets, and attached concept chips jump back to the matching Schematic node.
+- [ ] **100% Deterministic Output & 0 Console Errors:** Re-running `python3 scripts/build_kg.py` emits byte-for-byte identical JSON/XML, all unit tests pass, and the browser console has 0 errors.

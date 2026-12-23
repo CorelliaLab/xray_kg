@@ -1,19 +1,24 @@
 # X-Ray KG — Agent Instructions & Recipe Invariants
 
-This repository pairs an **agentic / twin-filtered prerequisite knowledge graph recipe** (`twin/` + `kg/`) with a **100% deterministic X-Ray IR v1 compiler and interactive viewer** (`python/` + `web/`).
+This repository pairs a **twin-filtered prerequisite knowledge graph + Intuition Hologram recipe** (`twin/` + `kg/` + `docs/HOW_TO_BUILD_HOLOGRAMS.md`) with a **100% deterministic X-Ray IR v1 compiler and Schematic-first interactive viewer** (`python/` + `web/`).
 
 ## Hard Invariants
 
-1. **Preserve X-Ray IR v1 compatibility (`schema/xray-ir.schema.json`).** All emitted snapshots must remain valid X-Ray IR v1 JSON/XML so they load cleanly in both `xray_kg` and upstream [CorelliaLab/xray](https://github.com/CorelliaLab/xray).
+1. **Preserve X-Ray IR v1 compatibility (`schema/xray-ir.schema.json`).** All emitted snapshots must remain valid X-Ray IR v1 JSON/XML so they load cleanly in both `xray_kg` and upstream [CorelliaLab/xray](https://github.com/CorelliaLab/xray). Keep Hologram and Primary Source metadata in the deterministic companion `proxima_viii_extras.json` generated alongside the IR.
 2. **Deterministic compilation:** Running `python3 scripts/build_kg.py` twice must emit byte-for-byte identical JSON and XML (`python/tests/test_kg_extractor.py`).
-3. **True DAG with merged prerequisites:** When expanding a new horizon downward, merge duplicate concepts across branches into single canonical nodes before finalizing `kg/graph_manifest.json` so PageRank, betweenness, and Dominator Spine choke-points reflect real shared foundations.
-4. **Honest closeness weights (`1–6`):** Edge `weight` directly controls spring rest length and stiffness in Constellation view (`web/src/engine/forceSim.ts`). Use `5–6` for strict mathematical/physical prerequisites, `3–4` for load-bearing dependencies, and `1–2` for looser cross-branch analogies.
-5. **Ground every horizon claim:** Preserve exact quantitative results, caveats, and failure modes from the source material in `kg/concepts/*.md`. Never claim a concept note proves more than its underlying evidence.
+3. **True DAG with merged prerequisites:** Merge duplicate concepts across branches into single canonical nodes before finalizing `kg/graph_manifest.json` so PageRank, betweenness, reconverging diamonds, and Dominator Spine choke-points reflect real shared foundations.
+4. **Schematic-first, zero-clutter UI:**
+   - Primary visualization is **ELK Layered Schematic** (`Schematic` + `Metrics List` only — **do not re-introduce Constellation view**, the dataset dropdown, `DETERMINISTIC` badge, `Try Your Code` modal, or a redundant bottom study-note panel).
+   - Keep the subbar split into **two rows** (Row 1: full-width breadcrumbs; Row 2: `flex-wrap: wrap` Paths & Circuits so every chip stays visible).
+   - Keep the bottom-left legend to a **single compact row** (Critical Path violet, Sub-Circuit emerald, Spine amber, double-click drill hint).
+   - Keep **Primary Sources**, **Hologram launch**, and **Grounded Source + Open in new tab** inside the Right Inspector.
+5. **Ground every horizon claim & Hologram simulation:** Preserve exact quantitative results, caveats, and failure modes from the source material in `kg/concepts/*.md`, and drive every Hologram from the real governing equations with a physical pushback invariant (see [docs/HOW_TO_BUILD_HOLOGRAMS.md](docs/HOW_TO_BUILD_HOLOGRAMS.md)).
 
 ## Adapting This Recipe to a New Twin or Horizon
 
-1. Author a new learner profile in `twin/<profile>.md` specifying intuition anchors, rusty bridge topics, and familiar stopping leaves.
-2. Perform recursive `"What is this?"` expansion from the target horizon (`L0`) down 4–6 hops until hitting familiar leaves (`L4`+), merging shared prerequisites and recording merges in `kg/expansion_log.md`.
-3. Write one concise Markdown concept note per node in `kg/concepts/<id>.md` with `## Twin Question`, `## BSEE Intuition & Analogy` (or domain equivalent), `## Key Math & Evidence`, and `## Scope & Where the Analogy Breaks`.
-4. Update `kg/graph_manifest.json` with concepts, closeness-weighted edges, the Layer 3 `criticalPath` (`kind: "critical_path"`), and branch `subCircuits`.
-5. Run `python3 scripts/build_kg.py` and `PYTHONPATH=python/src python3 -m unittest discover -s python/tests -v`, then `cd web && npm run build`.
+1. Author a learner profile in `twin/<profile>.md` specifying intuition anchors, rusty bridges, and familiar stopping leaves.
+2. Expand recursively (`"What is this?"`) from the horizon (`L0`) down 4–6 hops to familiar leaves (`L4`+), merging shared prerequisites and logging merges in `kg/expansion_log.md`.
+3. Write one concise Markdown concept note per node in `kg/concepts/<id>.md` (`## Twin Question`, `## BSEE Intuition & Analogy` or domain equivalent, `## Key Math & Evidence`, `## Scope & Where the Analogy Breaks`).
+4. Group the resulting DAG's reconverging diamonds into **2–4 Intuition Holograms** following [docs/HOW_TO_BUILD_HOLOGRAMS.md](docs/HOW_TO_BUILD_HOLOGRAMS.md), implementing each live interactive lab under `web/src/components/holograms/`.
+5. Update `kg/graph_manifest.json` with concepts, weighted edges, Layer 3 `criticalPath` (`kind: "critical_path"`), branch `subCircuits`, `holograms`, and per-concept `primarySources`.
+6. Run `python3 scripts/build_kg.py`, `PYTHONPATH=python/src python3 -m unittest discover -s python/tests -v`, and `cd web && npm run build`.

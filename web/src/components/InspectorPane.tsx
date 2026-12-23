@@ -4,16 +4,30 @@ import {
   BookOpen,
   Copy,
   CornerDownRight,
+  ExternalLink,
   FolderInput,
   GitMerge,
   Layers,
+  Link2,
   Route,
+  Sparkles,
 } from 'lucide-react';
-import type { ViewEdge, XRayCircuit, XRayDocument, XRayNode } from '../types/xray';
+import type {
+  ConceptExtra,
+  HologramDef,
+  HologramId,
+  KGExtras,
+  ViewEdge,
+  XRayCircuit,
+  XRayDocument,
+  XRayNode,
+} from '../types/xray';
 import { canDrillInto, isDescendantOrSelf } from '../engine/graphView';
+import { openMarkdownInNewTab } from '../engine/markdownTab';
 
 interface InspectorPaneProps {
   doc: XRayDocument;
+  extras: KGExtras;
   nodeMap: Map<string, XRayNode>;
   selectedNode: XRayNode | null;
   selectedEdge: ViewEdge | null;
@@ -21,13 +35,26 @@ interface InspectorPaneProps {
   onSelectNode: (id: string) => void;
   onDrillNode: (id: string) => void;
   onSelectCircuit: (circuitId: string | null) => void;
+  onOpenHologram: (hologramId: HologramId, conceptId?: string, preset?: string) => void;
   onCopyNodePack: (node: XRayNode) => void;
   onCopyEdgePack: (edge: ViewEdge) => void;
   onCopyCircuitPack: (circuit: XRayCircuit) => void;
 }
 
+function resolveConceptId(node: XRayNode | null): string | null {
+  if (!node) return null;
+  if (node.id.startsWith('file:')) return node.id.slice(5);
+  if (node.id.startsWith('concept:')) return node.id.slice(8);
+  if (node.id.startsWith('sec:')) {
+    const parts = node.id.split(':');
+    return parts.length >= 2 ? parts[1] : null;
+  }
+  return null;
+}
+
 export const InspectorPane: React.FC<InspectorPaneProps> = ({
   doc,
+  extras,
   nodeMap,
   selectedNode,
   selectedEdge,
@@ -35,6 +62,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
   onSelectNode,
   onDrillNode,
   onSelectCircuit,
+  onOpenHologram,
   onCopyNodePack,
   onCopyEdgePack,
   onCopyCircuitPack,
@@ -42,14 +70,12 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
   const inspectorScrollRef = useRef<HTMLDivElement>(null);
   const codeScrollRef = useRef<HTMLDivElement>(null);
 
-  // Keep hero dossier, metrics & Walk-Back Reading Order cleanly visible at top when selection changes
   useEffect(() => {
     if (inspectorScrollRef.current) {
       inspectorScrollRef.current.scrollTop = 0;
     }
   }, [selectedNode?.id, selectedEdge?.id, activeCircuit?.id]);
 
-  // Scroll ONLY the internal grounded code viewer (never hijack the outer InspectorPane scroll!)
   useEffect(() => {
     const scroller = codeScrollRef.current;
     if (!selectedNode?.span || !scroller) return;
@@ -65,7 +91,6 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
     }
   }, [selectedNode?.id, selectedNode?.kind, selectedNode?.span?.startLine]);
 
-  // Compute direct incoming/outgoing edges for the selected node (lifted if container)
   const { incomingJoints, outgoingJoints } = useMemo(() => {
     if (!selectedNode) return { incomingJoints: [], outgoingJoints: [] };
     const inc: { other: XRayNode; kind: string; weight: number }[] = [];
@@ -106,14 +131,14 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
         <div className="pane-header">
           <div className="pane-title-row">
             <span className="pane-eyebrow">Joint / Edge Inspector</span>
-            <span className="pane-stat">{selectedEdge.weight}× total</span>
+            <span className="pane-stat">{selectedEdge.weight}× closeness</span>
           </div>
         </div>
         <div className="inspector-scroll">
           <div className="inspector-hero">
             <div className="role-row">
               <span className="pill-tag role-entrypoint">{selectedEdge.dominantKind}</span>
-              {selectedEdge.isCircuitEdge && <span className="pill-tag role-sink">Active Circuit Joint</span>}
+              {selectedEdge.isCircuitEdge && <span className="pill-tag role-sink">Active Path Joint</span>}
             </div>
             <h2 className="inspector-title" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
               <span>{srcNode?.name ?? selectedEdge.source}</span>
@@ -121,7 +146,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
               <span>{dstNode?.name ?? selectedEdge.target}</span>
             </h2>
             <p className="inspector-doc">
-              Aggregated boundary joint lifting {selectedEdge.underlyingEdges.length} underlying symbol tendon
+              Aggregated prerequisite link lifting {selectedEdge.underlyingEdges.length} underlying edge
               {selectedEdge.underlyingEdges.length === 1 ? '' : 's'} across this stratum.
             </p>
             <div className="inspector-actions">
@@ -131,14 +156,14 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                 onClick={() => onCopyEdgePack(selectedEdge)}
               >
                 <Copy size={12.5} />
-                Copy Joint Pack for Agent
+                Copy Joint Pack
               </button>
             </div>
           </div>
 
           <div className="insp-section">
             <div className="insp-section-title">
-              <span>Underlying Tendons ({selectedEdge.underlyingEdges.length})</span>
+              <span>Underlying Links ({selectedEdge.underlyingEdges.length})</span>
             </div>
             <div className="joint-list">
               {selectedEdge.underlyingEdges.map((u) => {
@@ -150,15 +175,13 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                     type="button"
                     className="joint-item"
                     onClick={() => onSelectNode(u.source)}
-                    title="Click to jump to source symbol & code line"
+                    title="Jump to source concept"
                   >
                     <span className="joint-item-name">
-                      {u.label && <small>{u.label}<br/></small>}{s?.name ?? u.source} → {t?.name ?? u.target}
-                      {u.line ? ` :${u.line}` : ''}
+                      {s?.name ?? u.source} → {t?.name ?? u.target}
                     </span>
                     <span className="joint-kind">
-                      {u.kind}
-                      {u.weight > 1 ? ` ×${u.weight}` : ''}
+                      {u.label || u.kind}
                     </span>
                   </button>
                 );
@@ -170,23 +193,44 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
     );
   }
 
-  // Mode 2: Bone (Node) + Active Circuit Inspector
   const activeNode = selectedNode ?? nodeMap.get(doc.rootId) ?? doc.nodes[0];
-  if (!activeNode) return null;
+  if (!activeNode) {
+    return <aside className="inspector-pane" />;
+  }
 
-  const drillable = canDrillInto(activeNode, nodeMap);
-  const sourceCode = activeNode.filePath ? doc.sources[activeNode.filePath] : null;
-  const sourceLines = sourceCode ? sourceCode.split('\n') : [];
+  const conceptId = resolveConceptId(activeNode);
+  const conceptExtra: ConceptExtra | null = conceptId ? extras.concepts[conceptId] ?? null : null;
+  const linkedHologram: HologramDef | null =
+    conceptExtra?.hologramId
+      ? extras.holograms.find((h) => h.id === conceptExtra.hologramId) ?? null
+      : null;
 
-  const containingCircuits = doc.circuits.filter((c) =>
-    c.nodeIds.some((nid) => isDescendantOrSelf(nid, activeNode.id, nodeMap)),
+  const containingCircuits = doc.circuits.filter(
+    (c) =>
+      c.nodeIds.includes(activeNode.id) ||
+      c.fileIds.includes(activeNode.id) ||
+      c.nodeIds.some((nid) => isDescendantOrSelf(nid, activeNode.id, nodeMap)),
   );
 
+  const sourceText = activeNode.filePath ? doc.sources[activeNode.filePath] : undefined;
+  const sourceLines = sourceText ? sourceText.split('\n') : [];
+  const drillable = canDrillInto(activeNode, nodeMap);
+
+  const handleOpenInNewTab = () => {
+    if (!sourceText || !activeNode.filePath) return;
+    openMarkdownInNewTab(
+      activeNode.name,
+      activeNode.filePath,
+      sourceText,
+      conceptExtra?.primarySources ?? [],
+    );
+  };
+
   return (
-    <aside className="inspector-pane" aria-label="Bone and Circuit Inspector">
+    <aside className="inspector-pane" aria-label="Concept and Path Inspector">
       <div className="pane-header">
         <div className="pane-title-row">
-          <span className="pane-eyebrow">Bone Inspector</span>
+          <span className="pane-eyebrow">Concept Inspector</span>
           <span className="pane-stat">{activeNode.kind}</span>
         </div>
       </div>
@@ -195,9 +239,18 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
         {/* Hero Dossier */}
         <div className="inspector-hero">
           <div className="role-row">
-            <span className={`pill-tag role-${activeNode.role}`}>{activeNode.role}</span>
+            {conceptExtra ? (
+              <span className={`twin-pill status-${conceptExtra.status}`}>
+                {conceptExtra.status}
+              </span>
+            ) : (
+              <span className={`pill-tag role-${activeNode.role}`}>{activeNode.role}</span>
+            )}
+            {activeNode.tags.includes('merged-hub') && (
+              <span className="twin-pill status-merged">merged hub</span>
+            )}
             {activeNode.isDominator && (
-              <span className="pill-tag dom-tag" title="Mandatory choke-point on circuit dominator spine">
+              <span className="pill-tag dom-tag" title="Mandatory choke-point on dominator spine">
                 Dominator Spine
               </span>
             )}
@@ -212,26 +265,27 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
               : ''}
           </div>
 
-          {activeNode.signature && (
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                background: 'var(--bg-pane)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 5,
-                padding: '5px 8px',
-                color: 'var(--depth-0)',
-                overflowX: 'auto',
-              }}
-            >
-              {activeNode.signature}
-            </div>
-          )}
-
           {activeNode.docstring && <p className="inspector-doc">{activeNode.docstring}</p>}
 
           <div className="inspector-actions">
+            {linkedHologram && (
+              <button
+                id="inspector-hologram-btn"
+                type="button"
+                className="tool-btn hologram-trigger"
+                onClick={() =>
+                  onOpenHologram(
+                    linkedHologram.id,
+                    conceptId ?? undefined,
+                    conceptExtra?.hologramPreset ?? undefined,
+                  )
+                }
+                title={`Open the interactive intuition hologram covering this concept: ${linkedHologram.title}`}
+              >
+                <Sparkles size={12.5} />
+                Hologram: {linkedHologram.title}
+              </button>
+            )}
             {drillable && activeNode.kind !== 'workspace' && (
               <button
                 id="inspector-drill-btn"
@@ -248,7 +302,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
               type="button"
               className="tool-btn"
               onClick={() => onCopyNodePack(activeNode)}
-              title="Copy deterministic XML + grounded source slice to hand to any coding agent"
+              title="Copy deterministic XML + grounded concept note to hand to an agent"
             >
               <Copy size={12.5} />
               Copy Agent Pack
@@ -266,17 +320,17 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
             <span className="metric-cell-val">{Math.round(activeNode.metrics.betweenness * 100)}</span>
             <span className="metric-cell-lbl">Hinge</span>
           </div>
-          <div className="metric-cell" title="Incoming dependencies / callers">
+          <div className="metric-cell" title="Incoming upstream dependents">
             <span className="metric-cell-val">{activeNode.metrics.fanIn}</span>
             <span className="metric-cell-lbl">Fan-In</span>
           </div>
-          <div className="metric-cell" title="Outgoing dependencies / callees">
+          <div className="metric-cell" title="Outgoing prerequisites">
             <span className="metric-cell-val">{activeNode.metrics.fanOut}</span>
             <span className="metric-cell-lbl">Fan-Out</span>
           </div>
         </div>
 
-        {/* Active Circuit Walk-Back Reading Order ("Walking Back from the Solution") */}
+        {/* Active Path Walk-Back Study Order */}
         {activeCircuit && (
           <div className="insp-section">
             <div className="insp-section-title">
@@ -291,7 +345,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                 <BookOpen size={12.5} />
                 {activeCircuit.kind === 'critical_path'
                   ? 'Critical Path Study Order'
-                  : `Walk-Back Reading Order: ${activeCircuit.name}`}
+                  : `Walk-Back Study Order: ${activeCircuit.name}`}
               </span>
               <button
                 type="button"
@@ -346,13 +400,13 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
           </div>
         )}
 
-        {/* Circuits passing through this bone */}
+        {/* Circuits passing through this concept */}
         {!activeCircuit && containingCircuits.length > 0 && (
           <div className="insp-section">
             <div className="insp-section-title">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <Route size={12} />
-                Circuits Through This Bone ({containingCircuits.length})
+                Paths Through This Concept ({containingCircuits.length})
               </span>
             </div>
             <div className="joint-list">
@@ -366,6 +420,35 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                   <span className="joint-item-name">{c.name}</span>
                   <span className="joint-kind">{c.nodeIds.length} steps</span>
                 </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Primary Sources & Grounded References */}
+        {conceptExtra && conceptExtra.primarySources.length > 0 && (
+          <div className="insp-section">
+            <div className="insp-section-title">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Link2 size={12} />
+                Primary Sources ({conceptExtra.primarySources.length})
+              </span>
+            </div>
+            <div className="source-link-list">
+              {conceptExtra.primarySources.map((src) => (
+                <a
+                  key={src.url + src.title}
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="source-link-item"
+                >
+                  <div className="source-link-main">
+                    <span className="source-link-kind">{src.kind}</span>
+                    <span className="source-link-title">{src.title}</span>
+                  </div>
+                  <ExternalLink size={12} className="source-link-ext" />
+                </a>
               ))}
             </div>
           </div>
@@ -416,7 +499,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
           </div>
         )}
 
-        {/* Grounded Source Code Viewer */}
+        {/* Grounded Source Viewer + Open in New Tab */}
         {sourceLines.length > 0 && (
           <div className="insp-section">
             <div className="insp-section-title">
@@ -424,7 +507,17 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                 <Layers size={12} />
                 Grounded Source
               </span>
-              <span className="pane-stat">{activeNode.filePath}</span>
+              <button
+                id="open-source-new-tab-btn"
+                type="button"
+                className="tool-btn"
+                style={{ height: 22, padding: '0 7px', fontSize: 10.5 }}
+                onClick={handleOpenInNewTab}
+                title="Open a clean formatted reader view of this concept note in a new browser tab"
+              >
+                <ExternalLink size={11} />
+                Open in new tab
+              </button>
             </div>
             <div className="code-viewer">
               <div className="code-viewer-bar">
@@ -435,7 +528,10 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
                   </span>
                 )}
               </div>
-              <div ref={codeScrollRef} className={activeNode.filePath?.endsWith(".md")?"code-scroll paper-scroll":"code-scroll"}>
+              <div
+                ref={codeScrollRef}
+                className={activeNode.filePath?.endsWith('.md') ? 'code-scroll paper-scroll' : 'code-scroll'}
+              >
                 {sourceLines.map((line, i) => {
                   const ln = i + 1;
                   const inSpan =

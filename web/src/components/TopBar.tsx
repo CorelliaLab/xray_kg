@@ -2,46 +2,38 @@ import React from 'react';
 import {
   Code2,
   GitBranch,
-  Layers,
-  Network,
   ScanEye,
   Share2,
+  Sparkles,
   Table2,
-  Upload,
   Workflow,
 } from 'lucide-react';
-import type { DemoEntry, ViewMode, XRayDocument } from '../types/xray';
+import type { ViewMode, XRayDocument } from '../types/xray';
 
 interface TopBarProps {
-  demos: DemoEntry[];
-  activeDemoSlug: string;
-  customName: string | null;
   doc: XRayDocument | null;
   viewMode: ViewMode;
   tethersEnabled: boolean;
   highlightDominators: boolean;
-  onSelectDemo: (slug: string) => void;
+  hologramCount: number;
   onChangeViewMode: (mode: ViewMode) => void;
   onToggleTethers: () => void;
   onToggleDominators: () => void;
   onOpenXmlModal: () => void;
-  onOpenDropModal: () => void;
+  onOpenHolograms: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  demos,
-  activeDemoSlug,
-  customName,
   doc,
   viewMode,
   tethersEnabled,
   highlightDominators,
-  onSelectDemo,
+  hologramCount,
   onChangeViewMode,
   onToggleTethers,
   onToggleDominators,
   onOpenXmlModal,
-  onOpenDropModal,
+  onOpenHolograms,
 }) => {
   return (
     <header className="topbar">
@@ -50,49 +42,18 @@ export const TopBar: React.FC<TopBarProps> = ({
           <div className="brand-mark" aria-hidden="true">
             <ScanEye size={16} strokeWidth={2.2} />
           </div>
-          <h1 className="brand-title">
-            X-Ray <span className="brand-sub">Deterministic</span>
-          </h1>
+          <h1 className="brand-title">X-Ray</h1>
         </div>
 
-        <select
-          id="dataset-selector"
-          className="dataset-select"
-          aria-label="Select codebase snapshot"
-          value={customName ? '__custom__' : activeDemoSlug}
-          onChange={(e) => {
-            if (e.target.value !== '__custom__') onSelectDemo(e.target.value);
-          }}
-        >
-          {demos.map((d) => (
-            <option key={d.slug} value={d.slug}>
-              {d.label}
-            </option>
-          ))}
-          {customName && <option value="__custom__">Loaded: {customName}</option>}
-        </select>
-
         {doc && (
-          <span className="pane-stat" title="Deterministic structural summary">
-            {doc.meta.stats.files} files · {doc.meta.stats.nodes} bones · {doc.meta.stats.edges} joints
+          <span className="pane-stat" title="Knowledge map structural summary">
+            {doc.meta.stats.files} concepts · {doc.meta.stats.nodes} bones · {doc.meta.stats.edges} joints
           </span>
         )}
       </div>
 
       <div className="topbar-center">
         <div className="segmented" role="tablist" aria-label="Visualization mode">
-          <button
-            id="mode-constellation"
-            type="button"
-            role="tab"
-            aria-selected={viewMode === 'constellation'}
-            className={`seg-btn ${viewMode === 'constellation' ? 'active' : ''}`}
-            onClick={() => onChangeViewMode('constellation')}
-            title="Connected Papers–style topology constellation (size = centrality, color = depth)"
-          >
-            <Network size={13.5} />
-            Constellation
-          </button>
           <button
             id="mode-schematic"
             type="button"
@@ -122,11 +83,22 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       <div className="topbar-right">
         <button
+          id="open-holograms-btn"
+          type="button"
+          className="tool-btn hologram-trigger"
+          onClick={onOpenHolograms}
+          title="Open the interactive intuition holograms that collapse this knowledge map into 3 physical sculptures"
+        >
+          <Sparkles size={13.5} />
+          Holograms ({hologramCount})
+        </button>
+
+        <button
           id="toggle-tethers-btn"
           type="button"
           className={`tool-btn ${tethersEnabled ? 'active-signal' : ''}`}
           onClick={onToggleTethers}
-          title="Toggle Altium-style numbered leader arrows linking Explorer files directly to Graph nodes (Hotkey: T)"
+          title="Toggle Altium-style numbered leader arrows linking Explorer concepts directly to Schematic nodes (Hotkey: T)"
         >
           <Share2 size={13.5} />
           Tethers
@@ -154,17 +126,6 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <Code2 size={13.5} />
           XML Sitemap
-        </button>
-
-        <button
-          id="open-drop-btn"
-          type="button"
-          className="tool-btn primary"
-          onClick={onOpenDropModal}
-          title="Load your own .xray.json or drop local Python / JS / TS files to X-Ray in-browser"
-        >
-          <Upload size={13.5} />
-          Try Your Code
         </button>
       </div>
     </header>

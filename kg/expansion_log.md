@@ -23,12 +23,14 @@ During naive branch-by-branch questioning (`"What is this?"`), several identical
 | **`b3_hamiltonian_phase_space`** (`Hamiltonian Flow & Phase Space`) | Liouville's Theorem (`t2_liouville_theorem`), Separatrix Braking (`t2_separatrix_braking`), Adiabatic Ramp (`t2_adiabatic_ramp`) | Unifies phase-space rotation, saddle braking, and volume preservation |
 | **`f4_laplace_gauss`**, **`f4_taylor_jacobian`**, **`f4_harmonic_oscillator`**, **`f4_newton_gravity`** | Converged from 3–5 Layer 3 bridges each | Sophomore BSEE anchor leaves (where recursion terminates) |
 
-## 3. Conceptual Closeness Weights (for Draggable Constellation Physics)
+## 3. Prerequisite Dependency Weights & Hologram Compression
 
-Every prerequisite edge carries an integer closeness weight (`1–6`) so Constellation view's spring simulation encodes conceptual proximity by feel:
-- **`weight = 5–6` (Tight elastic coupling):** Direct mathematical derivation or necessary precondition (e.g., `Earnshaw's Theorem → Laplace's Equation`, `Tidal Tensor → Earnshaw's Theorem`, `Liouville → Hamiltonian Phase Space`, `Closed-Loop Cubic → State-Space Feedback`).
-- **`weight = 3–4` (Strong structural dependency):** Load-bearing physical link or quantitative constraint (e.g., `Paul Trap → Pseudopotential`, `Parseval Quietness → Fourier & Parseval`, `Finite Withdrawal → Impulse & Momentum`).
-- **`weight = 1–2` (Contextual / cross-branch bridge):** Secondary geometric or comparative connection (e.g., `Moving vs. Railway → Ring Potential`).
+Every prerequisite edge carries an integer strength weight (`1–6`) displayed on Schematic edges and used for ranking:
+- **`weight = 5–6` (Strict mathematical/physical prerequisite):** Direct derivation or necessary precondition (e.g., `Earnshaw's Theorem → Laplace's Equation`, `Tidal Tensor → Earnshaw's Theorem`, `Liouville → Hamiltonian Phase Space`, `Closed-Loop Cubic → State-Space Feedback`).
+- **`weight = 3–4` (Load-bearing dependency):** Structural physical link or quantitative constraint (e.g., `Paul Trap → Pseudopotential`, `Parseval Quietness → Fourier & Parseval`, `Finite Withdrawal → Impulse & Momentum`).
+- **`weight = 1–2` (Contextual / cross-branch bridge):** Secondary geometric or comparative connection.
+
+Inspecting the resulting Schematic exposed three **reconverging diamonds** that collapse all 32 concepts into **3 interactive Intuition Holograms** (`breathing_saddle`, `phase_space_cloud`, `withdrawal_carriage`) — see `docs/HOW_TO_BUILD_HOLOGRAMS.md`.
 
 ## 4. Layer 3 Critical Path Selection (`BSEE Twin → Proxima VIII Horizon`)
 

@@ -50,7 +50,26 @@
       "isEntry": true,
       "summary": "Proxima VIII verdict: a 50 kg gravitational machine can deliver a free particle 60 cm in 60 h and withdraw cleanly — open-loop works for one exact initial state (PPPP), while robust 50/50 quiet delivery requires closed-loop sensing and physical withdrawal.",
       "file": "kg/concepts/h0_can_we_let_go.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "Proxima VIII · Plain-Language Decision",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/DECISION.md",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "MONOGRAPH-VIII §0 · Executive Summary & Epistemic Ledger",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#0-executive-summary--epistemic-ledger",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8_core.py · Shared 3D Ring & Cubic Gravity Core",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8_core.py",
+          "kind": "Simulation Code"
+        }
+      ]
     },
     {
       "id": "h0_open_vs_closed_verdict",
@@ -60,7 +79,26 @@
       "isEntry": true,
       "summary": "Explains the central P8C–P8D contrast: open-loop Hamiltonian trapping preserves phase-space area (0.9999x) and fails 0/50 held-out trials at 156 E tide, whereas optical closed-loop feedback exports entropy for 51,437x compression, <0.01 E tide, and 50/50 delivery.",
       "file": "kg/concepts/h0_open_vs_closed_verdict.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "feedback_cooling",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §4.2 · Held-Out Monte Carlo (0/50 vs 50/50)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#42-combined-held-out-monte-carlo-seed--202699-n--50-trials-per-regime",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8d_limits_and_robustness.py · Monte Carlo & Liouville Audit",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8d_limits_and_robustness.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "PAPERS_TO_CODE.md · Auditing §4.2 Hardware vs. Feedback",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/docs/PAPERS_TO_CODE.md",
+          "kind": "Audit Guide"
+        }
+      ]
     },
     {
       "id": "h0_receiver_and_agency",
@@ -70,7 +108,26 @@
       "isEntry": true,
       "summary": "Returning 50 kg to X=0 pulls the delivered particle 1,109 mm back; only physical withdrawal (-120 m intact or ±8 m recoil-free split) releases cleanly, fixed railways fail, and any passive witness >= 0.74 µg captures the particle gravitationally.",
       "file": "kg/concepts/h0_receiver_and_agency.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "intact_w1",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §2.3 · Receiver & Reference Mass Audit (P8B.3)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#23-independently-evolved-receiver--reference-mass-audit-p8b3",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "MONOGRAPH-VIII §4.4 · Agency, CoM, Reaction Forces & Fixed Railway",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#44-agency-center-of-mass-reaction-forces-self-gravity--moving-carriage-vs-fixed-railway-p8d4",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8b_deliver_and_withdraw.py · Withdrawal & Receiver Simulation",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8b_deliver_and_withdraw.py",
+          "kind": "Simulation Code"
+        }
+      ]
     },
     {
       "id": "m1_paul_trap",
@@ -83,6 +140,25 @@
       "mergedFrom": [
         "P8A alternating-gradient trap",
         "P8C continuous 3-ring baseline"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §1.2 · Falsification Controls (Tow vs. Paul Trap)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#12-falsification-controls--what-alternating-focusing-actually-buys",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8a_verify_and_controls.py · 3D Verification & Controls",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8a_verify_and_controls.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "W. Paul (1990) · Electromagnetic Traps for Charged and Neutral Particles (Nobel Lecture)",
+          "url": "https://www.nobelprize.org/uploads/2018/06/paul-lecture.pdf",
+          "kind": "Prior Art"
+        }
       ]
     },
     {
@@ -93,7 +169,26 @@
       "isEntry": false,
       "summary": "Captures a particle from a static zero-tide park (0.02 E) by ramping ring oscillation along an exact cycle-averaged zero-DC curve <T_xx(η)> = 0, avoiding the -48.15 E defocusing bias that causes naive midpoint ramps to spill.",
       "file": "kg/concepts/m1_quiet_start_ramp.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "dc_bias_spill",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §1.3 · Capture from Initially Quiet Configuration",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#13-capture-from-an-initially-quiet-source-configuration-distinct-from-initial-loading",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8_core.py · zero_dc_ring_radii(eta, phase) Spline Solver",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8_core.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "p8a_quiet_capture.csv · Midpoint Failure vs. Zero-DC Ramp Data",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8a_quiet_capture.csv",
+          "kind": "Data Table"
+        }
+      ]
     },
     {
       "id": "m1_two_pulse_brake",
@@ -103,7 +198,26 @@
       "isEntry": false,
       "summary": "Uses front-back mirror symmetry at X=0.60 m to decouple axial and radial braking into two timed defocusing pulses, dropping one nominal trajectory to 1.02 mm and 0.013 µm/s — at the price of razor-thin ±120 s timing fragility.",
       "file": "kg/concepts/m1_two_pulse_brake.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "separatrix_brake",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §2.2 · Two-Pulse Separatrix Brake (B4-W1)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#22-why-single-stage-open-loop-releases-miss--and-how-the-two-pulse-separatrix-brake-passes-pppp",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "MONOGRAPH-VIII §4.1 · Single-Parameter Perturbation Cliffs (±120 s)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#41-single-parameter-perturbation-thresholds-open-loop-b4-w1",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8b_deliver_and_withdraw.py · Protocol Scorecard B1–B4",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8b_deliver_and_withdraw.py",
+          "kind": "Simulation Code"
+        }
+      ]
     },
     {
       "id": "m1_finite_withdrawal",
@@ -116,6 +230,25 @@
       "mergedFrom": [
         "P8B.1 withdrawal impulse scaling",
         "P8D.4 intact vs split park"
+      ],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "intact_w1",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §2.1 · Finite Withdrawal Impulse Law & Parking Distance",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#21-finite-withdrawal-physics-impulse-law--parking-distance",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8b_withdrawal_impulse.csv · Intact vs. Split Park Sweep",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8b_withdrawal_impulse.csv",
+          "kind": "Data Table"
+        },
+        {
+          "title": "Lu & Love (2005) · Gravitational Tractor for Towing Asteroids (Nature 438)",
+          "url": "https://www.nature.com/articles/438177a",
+          "kind": "Prior Art"
+        }
       ]
     },
     {
@@ -129,6 +262,25 @@
       "mergedFrom": [
         "P8C quiet closed-loop carriage",
         "P8D.2 held-out winner"
+      ],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "feedback_cooling",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · Quietness vs. Capture & Cubic 3-Design Bore",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#3-p8c--can-quietness-coexist-with-capture",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8c_quietness_vs_capture.py · 6-Architecture Quietness Audit",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8c_quietness_vs_capture.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "Armano et al. (2016) · LISA Pathfinder Sub-Femto-g Free Fall (PRL 116)",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.231101",
+          "kind": "Prior Art"
+        }
       ]
     },
     {
@@ -139,7 +291,21 @@
       "isEntry": false,
       "summary": "A stationary array of modulated mass stations along the track fails both transit (21-station radial-iris spills at 2.11 h) and release (even symmetric retracted stations exert 5.7–105 mm/day static tidal pull).",
       "file": "kg/concepts/m1_moving_vs_railway.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "fixed_railway",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §4.4 · Moving Carriage vs. Fixed Modulated Railway",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#44-agency-center-of-mass-reaction-forces-self-gravity--moving-carriage-vs-fixed-railway-p8d4",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8d_agency_and_railway.csv · Parked Railway Tidal Pull Audit",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8d_agency_and_railway.csv",
+          "kind": "Data Table"
+        }
+      ]
     },
     {
       "id": "m1_catcher_threshold",
@@ -149,7 +315,21 @@
       "isEntry": false,
       "summary": "At B4-W1's ultra-slow release (0.01 µm/s at 1 mm), any passive receiver heavier than 0.74 µg gravitationally captures the particle; meanwhile an unclamped target present during transit gets pulled 8.50 m off station.",
       "file": "kg/concepts/m1_catcher_threshold.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "catcher_check",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §2.3 · Gravitational Catcher Threshold (0.74 µg)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#23-independently-evolved-receiver--reference-mass-audit-p8b3",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8b_receiver_audit.csv · Unclamped Target, Beacon & Witness Masses",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8b_receiver_audit.csv",
+          "kind": "Data Table"
+        }
+      ]
     },
     {
       "id": "t2_tidal_tensor",
@@ -165,6 +345,25 @@
         "Separatrix hill curvature (P8B.2)",
         "P8C quietness metric |λ|_max (E)",
         "Fixed railway static residual tide (P8D.4)"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "static_earnshaw",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · 3D Tidal Tensor T_ij & Eötvös Scoring",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#3-p8c--can-quietness-coexist-with-capture",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8_core.py · ring_acc_and_tide_3d Exact Tidal Tensor",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8_core.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "Wikipedia · Tidal Tensor & Gravity Gradiometry (Eötvös Unit)",
+          "url": "https://en.wikipedia.org/wiki/Tidal_tensor",
+          "kind": "Physics Reference"
+        }
       ]
     },
     {
@@ -179,6 +378,20 @@
         "Paul trap 3D confinement (P8A)",
         "P8C Parseval stiffness bound",
         "Quiet-start capture well"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · Ponderomotive Secular Stiffness Bound",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "W. Paul (1990) · Pseudopotential Derivation in RF Quadrupoles",
+          "url": "https://www.nobelprize.org/uploads/2018/06/paul-lecture.pdf",
+          "kind": "Prior Art"
+        }
       ]
     },
     {
@@ -193,6 +406,25 @@
         "Paul trap drive period limit",
         "P8C 25%-duty pulsed spill",
         "Quiet-start DC bias stability"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "mathieu_spill",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · 25%-Duty Pulsed Spill at q_max ≈ 0.908",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8c_quietness_comparison.csv · 50% vs 25% Duty Stability Data",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8c_quietness_comparison.csv",
+          "kind": "Data Table"
+        },
+        {
+          "title": "DLMF §28 · Mathieu Functions & Hill Stability Chart",
+          "url": "https://dlmf.nist.gov/28.17",
+          "kind": "Math Reference"
+        }
       ]
     },
     {
@@ -207,6 +439,25 @@
         "Open-loop 0/50 Monte Carlo ceiling (P8D.2)",
         "Two-pulse brake velocity stretch (P8B/P8D.3)",
         "Closed-loop dissipative entropy export (P8D.3)"
+      ],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "liouville_shear",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §4.3 · Explicit Liouville Phase-Space Conservation Proof (P8D.3)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#43-explicit-liouville-phase-space-conservation-proof-p8d3",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8d_limits_and_robustness.py · 24-Point Shoelace Phase-Area Audit",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8d_limits_and_robustness.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "Wikipedia · Liouville's Theorem (Hamiltonian Mechanics)",
+          "url": "https://en.wikipedia.org/wiki/Liouville%27s_theorem_(Hamiltonian)",
+          "kind": "Physics Reference"
+        }
       ]
     },
     {
@@ -217,7 +468,21 @@
       "isEntry": false,
       "summary": "Combines the ponderomotive stiffness bound ω_sec² <= T_rms²/Ω² with Parseval's theorem to prove that open-loop linear Paul capture cannot simultaneously stay below 1 E and hold a particle during 60 cm / 60 h transit.",
       "file": "kg/concepts/t2_parseval_quietness.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "parseval_pulsed",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · Open-Loop Parseval + Mathieu Obstruction",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8c_quietness_vs_capture.py · RMS Tide & Quiet% Comparison",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8c_quietness_vs_capture.py",
+          "kind": "Simulation Code"
+        }
+      ]
     },
     {
       "id": "t2_separatrix_braking",
@@ -227,7 +492,21 @@
       "isEntry": false,
       "summary": "A static defocusing gravitational hill (x'' = +λ² x) creates a hyperbolic saddle in (x, v) phase space whose stable manifold (separatrix) decelerates an inbound particle to rest at the crest — with exponential e^{+λt} sensitivity.",
       "file": "kg/concepts/t2_separatrix_braking.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "separatrix_brake",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §2.2 · Two-Pulse Separatrix Braking Physics",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#22-why-single-stage-open-loop-releases-miss--and-how-the-two-pulse-separatrix-brake-passes-pppp",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "Ammann & Christensen (1997) · Delta Kick Cooling (PRL 78)",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.78.2088",
+          "kind": "Prior Art"
+        }
+      ]
     },
     {
       "id": "t2_multipole_cancellation",
@@ -240,6 +519,20 @@
       "mergedFrom": [
         "P8C l=4 Gerlich box",
         "P8C 8-mass Cubic 3-Design cavity"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §3 · Gravitational Gerlich Box (l=4) & Cubic 3-Design",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "D. Gerlich (1992) · Inhomogeneous RF Fields (Adv. Chem. Phys. 82)",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/9780470141397.ch1",
+          "kind": "Prior Art"
+        }
       ]
     },
     {
@@ -250,7 +543,21 @@
       "isEntry": false,
       "summary": "Slowly varying trap strength preserves phase-space action J = ∮ p dq — which helps capture during a zero-DC ramp-up, hurts during ramp-down (widening the orbit), and fails immediately if any static DC tide tilts the well.",
       "file": "kg/concepts/t2_adiabatic_ramp.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "liouville_shear",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §1.3 & §2.2 · Quiet-Start Ramp-Up vs. B3 Ramp-Down",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#13-capture-from-an-initially-quiet-source-configuration-distinct-from-initial-loading",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "Wikipedia · Adiabatic Invariant (Action-Angle Conservation)",
+          "url": "https://en.wikipedia.org/wiki/Adiabatic_invariant",
+          "kind": "Physics Reference"
+        }
+      ]
     },
     {
       "id": "b3_earnshaw_theorem",
@@ -264,6 +571,20 @@
         "Why static gravity cannot trap (P8A)",
         "Trace-free tidal tensor constraint (P8C)",
         "Why multipole cavities need active feedback (P8C)"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "static_earnshaw",
+      "primarySources": [
+        {
+          "title": "Wikipedia · Earnshaw's Theorem (Harmonic Saddle Proof)",
+          "url": "https://en.wikipedia.org/wiki/Earnshaw%27s_theorem",
+          "kind": "Physics Reference"
+        },
+        {
+          "title": "MONOGRAPH-VIII §1.2 · Why Static Single & 4-Ring Maxwell Traps Spill",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#12-falsification-controls--what-alternating-focusing-actually-buys",
+          "kind": "Proxima Monograph"
+        }
       ]
     },
     {
@@ -277,6 +598,20 @@
       "mergedFrom": [
         "Ponderomotive derivation",
         "Adiabatic slow-envelope capture"
+      ],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "Wikipedia · Kapitza's Pendulum (Fast/Slow Method of Averaging)",
+          "url": "https://en.wikipedia.org/wiki/Kapitza%27s_pendulum",
+          "kind": "Physics Reference"
+        },
+        {
+          "title": "MONOGRAPH-VIII §3 · Secular vs. Micromotion Stiffness",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        }
       ]
     },
     {
@@ -287,7 +622,21 @@
       "isEntry": false,
       "summary": "When an oscillator's stiffness varies periodically (ω²(t + T) = ω²(t)), one-period evolution is a 2×2 matrix M (monodromy matrix). Stability holds iff both eigenvalues satisfy |μ| <= 1; |μ| > 1 causes exponential pumping.",
       "file": "kg/concepts/b3_parametric_floquet.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "mathieu_spill",
+      "primarySources": [
+        {
+          "title": "Wikipedia · Floquet Theory & Parametric Resonance",
+          "url": "https://en.wikipedia.org/wiki/Floquet_theory",
+          "kind": "Math Reference"
+        },
+        {
+          "title": "MONOGRAPH-VIII §3 · Pulsed Paul Trap Mathieu Boundary",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#key-physical-discoveries-in-p8c",
+          "kind": "Proxima Monograph"
+        }
+      ]
     },
     {
       "id": "b3_hamiltonian_phase_space",
@@ -301,6 +650,20 @@
         "Liouville proof substrate",
         "Separatrix phase portrait",
         "Adiabatic action area ∮ p dq"
+      ],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "liouville_shear",
+      "primarySources": [
+        {
+          "title": "Wikipedia · Hamiltonian Mechanics & Symplectic Phase Flow",
+          "url": "https://en.wikipedia.org/wiki/Hamiltonian_mechanics",
+          "kind": "Physics Reference"
+        },
+        {
+          "title": "MONOGRAPH-VIII §4.3 · Open-Loop Phase-Space Audit",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#43-explicit-liouville-phase-space-conservation-proof-p8d3",
+          "kind": "Proxima Monograph"
+        }
       ]
     },
     {
@@ -314,6 +677,20 @@
       "mergedFrom": [
         "Closed-loop cooling (P8D.3)",
         "Cubic 3-Design servo control (P8C)"
+      ],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "feedback_cooling",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §4.3 · Non-Hamiltonian Feedback Cooling (51,437×)",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#43-explicit-liouville-phase-space-conservation-proof-p8d3",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "Åström & Murray · Feedback Systems (Free Online Textbook, Ch. 6–7)",
+          "url": "https://fbswiki.org/wiki/index.php/Main_Page",
+          "kind": "Control Reference"
+        }
       ]
     },
     {
@@ -328,6 +705,20 @@
         "Carriage frame equivalence (P8A.1)",
         "Withdrawal reaction audit (P8D.4)",
         "Mutual receiver pull (P8B.3)"
+      ],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "split_w2",
+      "primarySources": [
+        {
+          "title": "MONOGRAPH-VIII §1.1 & §4.4 · Lab vs. Carriage Frame & Recoil Budget",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#44-agency-center-of-mass-reaction-forces-self-gravity--moving-carriage-vs-fixed-railway-p8d4",
+          "kind": "Proxima Monograph"
+        },
+        {
+          "title": "p8d_agency_and_railway.csv · External Momentum & Recoil Accounting",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_data/p8d_agency_and_railway.csv",
+          "kind": "Data Table"
+        }
       ]
     },
     {
@@ -344,6 +735,20 @@
         "Withdrawal impulse exact integral",
         "Helmholtz-cone Gerlich condition",
         "Fixed railway retracted ring tide"
+      ],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "intact_w1",
+      "primarySources": [
+        {
+          "title": "p8_core.py · Exact Ring Potential & Elliptic Integral Kernel",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/p8_code/p8_core.py",
+          "kind": "Simulation Code"
+        },
+        {
+          "title": "MONOGRAPH-VIII §1.3 & §2.1 · R = √2 d_flank Sign Flip & Withdrawal Integral",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#21-finite-withdrawal-physics-impulse-law--parking-distance",
+          "kind": "Proxima Monograph"
+        }
       ]
     },
     {
@@ -354,7 +759,21 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: inverse-square gravity g = -∇Φ with Φ = -GM/r obeys linear superposition just like Coulomb electrostatics (q/4πε₀ ↔ -GM), except mass is strictly positive (no negative shielding).",
       "file": "kg/concepts/f4_newton_gravity.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "return_start",
+      "primarySources": [
+        {
+          "title": "Feynman Lectures Vol. I Ch. 7 · The Theory of Gravitation",
+          "url": "https://www.feynmanlectures.caltech.edu/I_07.html",
+          "kind": "Foundations"
+        },
+        {
+          "title": "MONOGRAPH-VIII §2.1 · Inverse-Square Tail Pull at 0.60 m vs. 120 m",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#21-finite-withdrawal-physics-impulse-law--parking-distance",
+          "kind": "Proxima Monograph"
+        }
+      ]
     },
     {
       "id": "f4_laplace_gauss",
@@ -364,7 +783,16 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: ∇·g = -4πGρ reduces to Laplace's equation ∇²Φ = 0 in empty space — the exact twin of Gauss's law in source-free electrostatics/conductors, powering Earnshaw's theorem and zero-trace tides.",
       "file": "kg/concepts/f4_laplace_gauss.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "static_earnshaw",
+      "primarySources": [
+        {
+          "title": "Feynman Lectures Vol. II Ch. 4–5 · Gauss's Law & Laplace's Equation",
+          "url": "https://www.feynmanlectures.caltech.edu/II_05.html",
+          "kind": "Foundations"
+        }
+      ]
     },
     {
       "id": "f4_harmonic_oscillator",
@@ -374,7 +802,16 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: x'' + ω² x = 0 (imaginary poles ±jω, stable oscillation) vs. x'' - λ² x = 0 (real poles ±λ, unstable saddle) — identical to lossless LC tanks vs. unstable positive-feedback circuits.",
       "file": "kg/concepts/f4_harmonic_oscillator.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "paul_trapped",
+      "primarySources": [
+        {
+          "title": "Feynman Lectures Vol. I Ch. 21 · The Harmonic Oscillator",
+          "url": "https://www.feynmanlectures.caltech.edu/I_21.html",
+          "kind": "Foundations"
+        }
+      ]
     },
     {
       "id": "f4_fourier_parseval",
@@ -384,7 +821,16 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: DSP core — Parseval equates time-domain RMS power to spectral energy Σ|X_k|², and multiplying two signals at frequency Ω rectifies cos²(Ωt) into a 1/2 DC component.",
       "file": "kg/concepts/f4_fourier_parseval.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "breathing_saddle",
+      "hologramPreset": "parseval_pulsed",
+      "primarySources": [
+        {
+          "title": "Wikipedia · Parseval's Theorem & RMS Harmonic Energy",
+          "url": "https://en.wikipedia.org/wiki/Parseval%27s_theorem",
+          "kind": "DSP Foundations"
+        }
+      ]
     },
     {
       "id": "f4_taylor_jacobian",
@@ -394,7 +840,16 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: linearizing nonlinear dynamics around an operating point via first derivatives (Jacobian J), curvatures (Hessian H), and local volume scaling |det J| — shared by Control, ML, and mechanics.",
       "file": "kg/concepts/f4_taylor_jacobian.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "liouville_shear",
+      "primarySources": [
+        {
+          "title": "3Blue1Brown · The Determinant & Local Area Scaling (Essence of Linear Algebra)",
+          "url": "https://www.3blue1brown.com/lessons/determinant",
+          "kind": "Foundations"
+        }
+      ]
     },
     {
       "id": "f4_impulse_momentum",
@@ -404,7 +859,21 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: Δp = m Δv = ∫ F(t) dt and Newton's 3rd law (internal forces sum to zero, conserving center of mass). Directly governs withdrawal speed scaling and recoil-free split parking.",
       "file": "kg/concepts/f4_impulse_momentum.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "withdrawal_carriage",
+      "hologramPreset": "intact_w1",
+      "primarySources": [
+        {
+          "title": "Feynman Lectures Vol. I Ch. 10 · Conservation of Momentum",
+          "url": "https://www.feynmanlectures.caltech.edu/I_10.html",
+          "kind": "Foundations"
+        },
+        {
+          "title": "MONOGRAPH-VIII §2.1 · Impulse-Momentum Scaling |Δv|_w ∝ 1/v_w",
+          "url": "https://github.com/CorelliaLab/proxima/blob/main/study/Proxima-P8-Stage/MONOGRAPH-VIII.md#21-finite-withdrawal-physics-impulse-law--parking-distance",
+          "kind": "Proxima Monograph"
+        }
+      ]
     },
     {
       "id": "f4_feedback_control",
@@ -414,7 +883,16 @@
       "isEntry": false,
       "summary": "Familiar BSEE leaf: undergraduate Control & DSP — measuring output with noise/latency and feeding back proportional + derivative corrections stabilizes unstable plants and rejects unknown disturbances.",
       "file": "kg/concepts/f4_feedback_control.md",
-      "mergedFrom": []
+      "mergedFrom": [],
+      "hologramId": "phase_space_cloud",
+      "hologramPreset": "feedback_cooling",
+      "primarySources": [
+        {
+          "title": "Åström & Murray · Feedback Systems (Ch. 1–2: Feedback & Dynamics)",
+          "url": "https://fbswiki.org/wiki/index.php/Main_Page",
+          "kind": "Control Foundations"
+        }
+      ]
     }
   ],
   "edges": [
@@ -1044,6 +1522,70 @@
     {
       "entry": "m1_closed_loop_cubic",
       "name": "Quiet Cubic 3-Design"
+    }
+  ],
+  "holograms": [
+    {
+      "id": "breathing_saddle",
+      "title": "The Breathing Saddle",
+      "subtitle": "Earnshaw, Tidal Tensor, Pseudopotential & Mathieu Stability",
+      "invariant": "Tr(T) = T_xx + T_yy + T_zz = 0 (Laplace vacuum constraint)",
+      "diamond": "Paul Trap → {Pseudopotential, Tidal Tensor} → Earnshaw → Laplace (∇²Φ = 0)",
+      "summary": "Try to make a static 3D gravity trap — Laplace's law forces the orthogonal axis to bend into a runaway cliff. Then oscillate the saddle at frequency Ω to watch fast micromotion rectify into a stable 3D bowl, and slow Ω down past q = 0.908 to trigger parametric Mathieu spill.",
+      "conceptIds": [
+        "h0_can_we_let_go",
+        "m1_paul_trap",
+        "m1_quiet_start_ramp",
+        "t2_tidal_tensor",
+        "t2_pseudopotential",
+        "t2_mathieu_stability",
+        "t2_parseval_quietness",
+        "t2_multipole_cancellation",
+        "b3_earnshaw_theorem",
+        "b3_time_scale_averaging",
+        "b3_parametric_floquet",
+        "f4_laplace_gauss",
+        "f4_harmonic_oscillator",
+        "f4_fourier_parseval"
+      ]
+    },
+    {
+      "id": "phase_space_cloud",
+      "title": "The Incompressible Ink Cloud",
+      "subtitle": "Liouville Conservation, Separatrix Fragility & Feedback Cooling",
+      "invariant": "det(J) = 1 open-loop (0.9999×) vs. Tr(A - BK) < 0 closed-loop (51,437×)",
+      "diamond": "Open vs. Closed Verdict → {Two-Pulse Brake, Closed-Loop Cubic} → Liouville → Jacobian",
+      "summary": "Watch a 64-particle ink cloud evolve in (x, v) phase space. Under any open-loop gravity schedule or separatrix braking pulse, the cloud shears and stretches velocity 25× while its area stays glued to 1.000×. Flip on optical PD feedback to watch entropy export shrink the cloud to the sensor-noise floor.",
+      "conceptIds": [
+        "h0_open_vs_closed_verdict",
+        "m1_two_pulse_brake",
+        "m1_closed_loop_cubic",
+        "t2_liouville_theorem",
+        "t2_separatrix_braking",
+        "t2_adiabatic_ramp",
+        "b3_hamiltonian_phase_space",
+        "b3_state_space_feedback",
+        "f4_taylor_jacobian",
+        "f4_feedback_control"
+      ]
+    },
+    {
+      "id": "withdrawal_carriage",
+      "title": "The Retreating 50 kg Carriage",
+      "subtitle": "Withdrawal Impulse Law, Recoil-Free Split Park & Catcher Threshold",
+      "invariant": "|Δv|_w ≈ GM / (R_max · v_w) and Σ F_internal = 0 (CoM Conservation)",
+      "diamond": "Withdrawal & Agency → {Finite Withdrawal, Fixed Railway, Catcher} → Recoil & Newton 1/r",
+      "summary": "Slide withdrawal speed v_w and parking distance D_w as the 50 kg carriage pulls away from the delivered particle. Watch the shaded impulse area ∫ g(t) dt collapse as 1/v_w, see returning to X = 0 drag the particle 1.1 m back, switch to recoil-free ±25 kg split parking, and test the 0.74 µg gravitational catcher threshold.",
+      "conceptIds": [
+        "h0_receiver_and_agency",
+        "m1_finite_withdrawal",
+        "m1_moving_vs_railway",
+        "m1_catcher_threshold",
+        "b3_recoil_and_com",
+        "b3_ring_potential",
+        "f4_newton_gravity",
+        "f4_impulse_momentum"
+      ]
     }
   ]
 }

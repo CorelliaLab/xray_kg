@@ -55,6 +55,16 @@ class TestKGExtractor(unittest.TestCase):
         self.assertGreaterEqual(nmap["concept:b3_earnshaw_theorem"].metrics.fanIn, 3)
         self.assertGreaterEqual(nmap["concept:t2_liouville_theorem"].metrics.fanIn, 3)
 
+    def test_hologram_and_primary_source_coverage(self) -> None:
+        import json
+
+        manifest = json.loads((KG_DIR / "graph_manifest.json").read_text(encoding="utf-8"))
+        holo_ids = {h["id"] for h in manifest["holograms"]}
+        self.assertEqual(holo_ids, {"breathing_saddle", "phase_space_cloud", "withdrawal_carriage"})
+        for c in manifest["concepts"]:
+            self.assertIn(c["hologramId"], holo_ids, f"Concept {c['id']} missing valid hologramId")
+            self.assertTrue(c.get("primarySources"), f"Concept {c['id']} missing primarySources")
+
 
 if __name__ == "__main__":
     unittest.main()
