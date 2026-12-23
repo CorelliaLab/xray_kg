@@ -26,4 +26,8 @@ npm run build   # production bundle -> web/dist/
 
 ## 3. GitHub Pages Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which executes all Python tests, regenerates the IR and extras deterministically, builds `web/dist`, and deploys to `https://corellialab.github.io/xray_kg/`.
+Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which executes all Python tests, regenerates the IR and extras deterministically, builds `web/dist`, and deploys to GitHub Pages (canonical demo: `https://corellialab.github.io/xray_kg/`).
+
+## 4. Copying This Repo Forward
+
+When reusing this repository (or any derivative repo) for a new research horizon, keep `AGENTS.md`, `BUILD.md`, `docs/HOW_TO_BUILD_AN_XRAY.md`, `docs/HOW_TO_BUILD_HOLOGRAMS.md`, and `schema/xray-ir.schema.json` bundled in the new repository and preserve the upstream link back to **[https://github.com/CorelliaLab/xray_kg](https://github.com/CorelliaLab/xray_kg)**.

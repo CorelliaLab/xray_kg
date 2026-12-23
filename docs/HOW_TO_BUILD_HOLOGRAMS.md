@@ -91,4 +91,10 @@ Keep every Hologram focused and uncluttered:
 2. Bind every concept in `concepts[]` to `hologramId` + `hologramPreset` (the exact preset that demonstrates that concept!) and attach `primarySources[]`.
 3. Run `python3 scripts/build_kg.py` to regenerate `proxima_viii_kg.xray.{json,xml}` and `proxima_viii_extras.json` deterministically.
 4. Run `PYTHONPATH=python/src python3 -m unittest discover -s python/tests -v` (verifies 100% Hologram and Primary Source coverage) and `cd web && npm run build`.
-5. **Browser sanity test:** Open every Hologram tab, drag every lever across the failure boundary, verify the invariant meter pushes back and matches the source paper's quantitative claims, and click an attached concept chip to confirm it jumps straight to that node in the Schematic.
+5. **Browser sanity test:** Open every Hologram tab, drag every lever across the failure boundary, verify the invariant meter pushes back and matches the source paper's quantitative claims, click an attached concept chip (or **Peek Map**) to verify the Hologram minimizes into the top **`Return to Hologram ↩`** bookmark bar while highlighting that concept underneath, and click **Return to Hologram** to confirm slider and physics state stay intact.
+
+---
+
+## Copy-Forward Provenance
+
+When copying or adapting this Hologram recipe for a new repository, **keep this guide (`docs/HOW_TO_BUILD_HOLOGRAMS.md`) together with `AGENTS.md`, `BUILD.md`, `docs/HOW_TO_BUILD_AN_XRAY.md`, and `schema/xray-ir.schema.json`** inside the new repo, and preserve the upstream link back to the original canonical recipe at **[https://github.com/CorelliaLab/xray_kg](https://github.com/CorelliaLab/xray_kg)** so downstream builders can always copy forward and trace back to the origin.

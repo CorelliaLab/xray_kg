@@ -32,24 +32,46 @@
 
 ---
 
+## Status & Work in Progress
+
+> **Work in Progress — Digital Twin Creation:** This pilot demonstrates the full X-Ray KG viewer, prerequisite DAG compiler, and interactive Intuition Holograms using a **hand-authored sample learner profile** (`twin/bsee_twin.md`). We are still actively developing a repeatable, principled method for creating accurate **digital twins** tailored to real individual learners (capturing what a specific person genuinely remembers, what is rusty, and which intuition anchors actually click for them). Expect the twin-generation layer to evolve substantially.
+
+---
+
+## Copy-Forward Recipe (Reusing This Repo for Your Own Research)
+
+Every repo built from this recipe is designed to be **self-replicating**: you can copy this repository (or any downstream repository built from it) and ask an AI agent—or follow the guides yourself—to generate an X-Ray Knowledge Map for a new paper, codebase, or research horizon.
+
+When creating a derivative repository:
+1. **Keep the instruction suite bundled inside your new repo** (`AGENTS.md`, `docs/HOW_TO_BUILD_AN_XRAY.md`, `docs/HOW_TO_BUILD_HOLOGRAMS.md`, `BUILD.md`, and `schema/xray-ir.schema.json`) so the next person can copy *your* repo directly without hunting down missing instructions.
+2. **Preserve the upstream provenance link** back to the canonical recipe at **[github.com/CorelliaLab/xray_kg](https://github.com/CorelliaLab/xray_kg)** (and upstream X-Ray IR viewer **[github.com/CorelliaLab/xray](https://github.com/CorelliaLab/xray)**) so readers and downstream builders can always find their way back to the original project.
+
+---
+
 ## Repository Structure
 
 ```text
 xray_kg/
-├── twin/bsee_twin.md                   # Faux BSEE digital twin profile & stopping rubric
+├── AGENTS.md                           # Copy-forward agent invariants & recipe rules
+├── BUILD.md                            # Local build, test & GitHub Pages workflow
+├── twin/bsee_twin.md                   # Sample faux BSEE digital twin profile (WIP layer)
 ├── kg/
 │   ├── graph_manifest.json             # 32-concept DAG, weights, Critical Path, Holograms & sources
 │   ├── expansion_log.md                # Recursive expansion trace & post-expansion merge ledger
 │   └── concepts/*.md                   # 32 BSEE-tailored Markdown concept notes
 ├── docs/
+│   ├── HOW_TO_BUILD_AN_XRAY.md         # Complete end-to-end X-Ray KG architecture & UI recipe
 │   └── HOW_TO_BUILD_HOLOGRAMS.md       # General recipe for deriving Holograms from any concept DAG
+├── schema/xray-ir.schema.json          # Canonical X-Ray IR v1 JSON Schema
 ├── python/src/xray/                    # Deterministic X-Ray IR v1 engine + KGMarkdownExtractor
 ├── scripts/build_kg.py                 # Compiles kg/ -> .xray.{json,xml} + extras.json
-├── web/                                # Streamlined Schematic-first React viewer + 3 Hologram labs
+├── web/                                # Streamlined educational Schematic viewer + 3 Hologram labs
 └── .github/workflows/deploy-pages.yml
 ```
 
-See [BUILD.md](BUILD.md) for local build commands, [AGENTS.md](AGENTS.md) for repo invariants, and [docs/HOW_TO_BUILD_HOLOGRAMS.md](docs/HOW_TO_BUILD_HOLOGRAMS.md) for the general Hologram synthesis recipe.
+- **Canonical Recipe Repo:** [CorelliaLab/xray_kg](https://github.com/CorelliaLab/xray_kg)
+- **Upstream X-Ray IR Viewer:** [CorelliaLab/xray](https://github.com/CorelliaLab/xray)
+- See [BUILD.md](BUILD.md) for local build commands, [AGENTS.md](AGENTS.md) for repo invariants, [docs/HOW_TO_BUILD_AN_XRAY.md](docs/HOW_TO_BUILD_AN_XRAY.md) for the full UI & IR blueprint, and [docs/HOW_TO_BUILD_HOLOGRAMS.md](docs/HOW_TO_BUILD_HOLOGRAMS.md) for the general Hologram synthesis recipe.
 
 ## License
 
