@@ -65,6 +65,7 @@ export const TetherOverlay: React.FC<TetherOverlayProps> = ({
 
       const expRect = explorerEl.getBoundingClientRect();
       const canRect = canvasEl.getBoundingClientRect();
+      const explorerOnRight = expRect.left >= canRect.left + canRect.width * 0.5;
       const computed: ComputedTether[] = [];
 
       const raw: {
@@ -116,8 +117,10 @@ export const TetherOverlay: React.FC<TetherOverlayProps> = ({
           continue;
         }
 
-        const startX = expRect.right - 14;
-        const endX = Math.max(canRect.left + 6, cRect.left - 4);
+        const startX = explorerOnRight ? expRect.left : expRect.right - 14;
+        const endX = explorerOnRight
+          ? Math.min(canRect.right - 6, cRect.right + 4)
+          : Math.max(canRect.left + 6, cRect.left - 4);
         const endY = cCenterY;
 
         raw.push({ spec, startX, startY, endX, endY, isCollapsedAncestor });
@@ -126,19 +129,34 @@ export const TetherOverlay: React.FC<TetherOverlayProps> = ({
       raw.sort((a, b) => a.startY - b.startY);
 
       raw.forEach((item, idx) => {
-        const gutterX = expRect.right + 16 + (idx % 5) * 9;
-        const elbowX = Math.min(item.endX - 18, Math.max(gutterX + 12, gutterX + (item.endX - gutterX) * 0.28));
-
-        const launchY = Math.min(item.startY, canRect.bottom - 12 - (idx % 5) * 4);
+        const launchY = Math.min(item.startY, canRect.bottom - 14 - (idx % 5) * 4);
         const dy = item.endY - launchY;
-        const diagRun = Math.min(Math.abs(dy) * 0.45, Math.max(18, (item.endX - elbowX) * 0.45));
-        const midX2 = Math.min(item.endX - 12, elbowX + diagRun);
+        let path: string;
 
-        const path = launchY < item.startY
-          ? `M ${item.startX} ${item.startY} H ${expRect.right - 1} V ${launchY} H ${elbowX} L ${midX2} ${item.endY} H ${item.endX}`
-          : Math.abs(dy) < 6
-            ? `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`
-            : `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${elbowX.toFixed(1)} ${item.startY.toFixed(1)} L ${midX2.toFixed(1)} ${item.endY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`;
+        if (explorerOnRight) {
+          const gutterX = expRect.left - 18 - (idx % 5) * 9;
+          const span = Math.max(0, gutterX - item.endX);
+          const elbowX = Math.max(item.endX + 18, Math.min(gutterX - 10, gutterX - span * 0.26));
+          const diagRun = Math.min(Math.abs(dy) * 0.45, Math.max(18, (elbowX - item.endX) * 0.45));
+          const midX2 = Math.max(item.endX + 12, elbowX - diagRun);
+
+          path = launchY < item.startY
+            ? `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} H ${(expRect.left - 4).toFixed(1)} V ${launchY.toFixed(1)} H ${elbowX.toFixed(1)} L ${midX2.toFixed(1)} ${item.endY.toFixed(1)} H ${item.endX.toFixed(1)}`
+            : Math.abs(dy) < 6
+              ? `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`
+              : `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${elbowX.toFixed(1)} ${item.startY.toFixed(1)} L ${midX2.toFixed(1)} ${item.endY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`;
+        } else {
+          const gutterX = expRect.right + 16 + (idx % 5) * 9;
+          const elbowX = Math.min(item.endX - 18, Math.max(gutterX + 12, gutterX + (item.endX - gutterX) * 0.28));
+          const diagRun = Math.min(Math.abs(dy) * 0.45, Math.max(18, (item.endX - elbowX) * 0.45));
+          const midX2 = Math.min(item.endX - 12, elbowX + diagRun);
+
+          path = launchY < item.startY
+            ? `M ${item.startX} ${item.startY} H ${expRect.right - 1} V ${launchY} H ${elbowX} L ${midX2} ${item.endY} H ${item.endX}`
+            : Math.abs(dy) < 6
+              ? `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`
+              : `M ${item.startX.toFixed(1)} ${item.startY.toFixed(1)} L ${elbowX.toFixed(1)} ${item.startY.toFixed(1)} L ${midX2.toFixed(1)} ${item.endY.toFixed(1)} L ${item.endX.toFixed(1)} ${item.endY.toFixed(1)}`;
+        }
 
         computed.push({
           id: item.spec.id,

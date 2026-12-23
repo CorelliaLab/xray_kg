@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, Home, Route, Sparkles, X } from 'lucide-react';
+import { ChevronRight, CornerUpLeft, Home, Route, Sparkles, X } from 'lucide-react';
 import type {
   GhostPortNode,
   HologramId,
@@ -7,6 +7,7 @@ import type {
   ViewEdge,
   ViewMode,
   XRayDocument,
+  XRayNode,
 } from './types/xray';
 import {
   buildNodeMap,
@@ -21,7 +22,7 @@ import {
   buildEdgeContextPack,
   buildNodeContextPack,
 } from './engine/exporters';
-import { TopBar } from './components/TopBar';
+import { TopBar, type HologramSessionMode } from './components/TopBar';
 import { ExplorerPane } from './components/ExplorerPane';
 import { GraphCanvas } from './components/GraphCanvas';
 import { ListView } from './components/ListView';
@@ -29,6 +30,7 @@ import { InspectorPane } from './components/InspectorPane';
 import { TetherOverlay, type TetherSpec } from './components/TetherOverlay';
 import { SitemapModal } from './components/SitemapModal';
 import { HologramModal } from './components/HologramModal';
+import { NodeContextMenu } from './components/NodeContextMenu';
 import proximaKg from './demos/proxima_viii_kg.xray.json';
 import proximaExtras from './demos/proxima_viii_extras.json';
 
@@ -48,6 +50,10 @@ export default function App() {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [activeCircuitId, setActiveCircuitId] = useState<string | null>(null);
   const [isolateCircuit, setIsolateCircuit] = useState<boolean>(false);
+  const [inspectorFocusSection, setInspectorFocusSection] = useState<{
+    section: 'joints' | 'sources';
+    rev: number;
+  } | null>(null);
 
   // Interactive Instrument Toggles
   const [tethersEnabled, setTethersEnabled] = useState<boolean>(true);
@@ -55,15 +61,23 @@ export default function App() {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Modals & Hologram Studio State
+  // Right-click Node Context Menu
+  const [contextMenu, setContextMenu] = useState<{
+    node: XRayNode;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  // Modals & Persistent Hologram Studio State
   const [xmlModalOpen, setXmlModalOpen] = useState(false);
   const [hologramState, setHologramState] = useState<{
-    open: boolean;
+    mode: HologramSessionMode;
     id: HologramId;
     conceptId?: string;
     preset?: string;
+    peekingConceptName?: string;
   }>({
-    open: false,
+    mode: 'closed',
     id: 'breathing_saddle',
   });
   const [toast, setToast] = useState<string | null>(null);
@@ -118,7 +132,7 @@ export default function App() {
     initializeDocument(BUNDLED_DOC);
   }, [initializeDocument]);
 
-  // Keyboard shortcuts: T (Tethers), D (Dominator Spine), Escape (Close modals / Clear path)
+  // Keyboard shortcuts: T (Tethers), D (Dominator Spine), Escape (Close menu / Minimize Hologram / Clear path)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -128,15 +142,18 @@ export default function App() {
       } else if (e.key === 'd' || e.key === 'D') {
         setHighlightDominators((prev) => !prev);
       } else if (e.key === 'Escape') {
-        if (hologramState.open) setHologramState((prev) => ({ ...prev, open: false }));
-        else if (xmlModalOpen) setXmlModalOpen(false);
+        if (contextMenu) setContextMenu(null);
+        else if (hologramState.mode === 'open') {
+          setHologramState((prev) => ({ ...prev, mode: 'minimized' }));
+          bumpTethers();
+        } else if (xmlModalOpen) setXmlModalOpen(false);
         else if (isolateCircuit) setIsolateCircuit(false);
         else if (activeCircuitId) setActiveCircuitId(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [hologramState.open, xmlModalOpen, isolateCircuit, activeCircuitId]);
+  }, [contextMenu, hologramState.mode, xmlModalOpen, isolateCircuit, activeCircuitId, bumpTethers]);
 
   const nodeMap = useMemo(() => (doc ? buildNodeMap(doc) : new Map()), [doc]);
 
@@ -196,6 +213,7 @@ export default function App() {
     (id: string) => {
       setSelectedNodeId(id);
       setSelectedEdge(null);
+      setInspectorFocusSection(null);
       const ancestors = getAncestors(id, nodeMap);
       setExpandedIds((prev) => {
         const next = new Set(prev);
@@ -204,6 +222,25 @@ export default function App() {
         }
         return next;
       });
+      bumpTethers();
+    },
+    [nodeMap, bumpTethers],
+  );
+
+  const handleFocusInspectorSection = useCallback(
+    (nodeId: string, section: 'joints' | 'sources') => {
+      setSelectedNodeId(nodeId);
+      setSelectedEdge(null);
+      setPane('inspector');
+      const ancestors = getAncestors(nodeId, nodeMap);
+      setExpandedIds((prev) => {
+        const next = new Set(prev);
+        for (const a of ancestors) {
+          if (a.id !== nodeId) next.add(a.id);
+        }
+        return next;
+      });
+      setInspectorFocusSection({ section, rev: Date.now() });
       bumpTethers();
     },
     [nodeMap, bumpTethers],
@@ -218,6 +255,7 @@ export default function App() {
       setScopeId(id);
       setSelectedNodeId(id);
       setSelectedEdge(null);
+      setInspectorFocusSection(null);
       setExpandedIds((prev) => {
         const next = new Set(prev);
         getAncestors(id, nodeMap).forEach((a) => next.add(a.id));
@@ -291,14 +329,56 @@ export default function App() {
 
   const handleOpenHologram = useCallback(
     (hologramId: HologramId, conceptId?: string, preset?: string) => {
-      setHologramState({ open: true, id: hologramId, conceptId, preset });
+      setXmlModalOpen(false);
+      setContextMenu(null);
+      setHologramState({
+        mode: 'open',
+        id: hologramId,
+        conceptId,
+        preset,
+        peekingConceptName: undefined,
+      });
     },
     [],
   );
 
+  const handleMinimizeHologram = useCallback(() => {
+    setHologramState((prev) => ({
+      ...prev,
+      mode: prev.mode === 'closed' ? 'closed' : 'minimized',
+    }));
+    bumpTethers();
+  }, [bumpTethers]);
+
+  const handleRestoreHologram = useCallback(() => {
+    setXmlModalOpen(false);
+    setContextMenu(null);
+    setHologramState((prev) => ({
+      ...prev,
+      mode: 'open',
+      peekingConceptName: undefined,
+    }));
+  }, []);
+
+  const handleCloseHologram = useCallback(() => {
+    setHologramState((prev) => ({
+      ...prev,
+      mode: 'closed',
+      peekingConceptName: undefined,
+    }));
+    bumpTethers();
+  }, [bumpTethers]);
+
   const handleJumpFromHologram = useCallback(
     (conceptId: string) => {
-      setHologramState((prev) => ({ ...prev, open: false }));
+      const conceptName = BUNDLED_EXTRAS.concepts[conceptId]?.name;
+      // Minimize (not close) so the learner can peek underneath and return right back!
+      setHologramState((prev) => ({
+        ...prev,
+        mode: 'minimized',
+        conceptId,
+        peekingConceptName: conceptName,
+      }));
       const fileId = `file:${conceptId}`;
       if (nodeMap.has(fileId)) {
         setIsolateCircuit(false);
@@ -307,9 +387,14 @@ export default function App() {
         setViewMode('schematic');
         handleSelectNode(fileId);
       }
+      bumpTethers();
     },
-    [doc, handleSelectNode, nodeMap],
+    [doc, handleSelectNode, nodeMap, bumpTethers],
   );
+
+  const handleContextMenuNode = useCallback((node: XRayNode, x: number, y: number) => {
+    setContextMenu({ node, x, y });
+  }, []);
 
   // Compute Altium OutJob Cross-Pane Tether Specifications
   const tetherSpecs = useMemo<TetherSpec[]>(() => {
@@ -373,7 +458,7 @@ export default function App() {
           id: `tether:hov:${hoveredNodeId}`,
           treeNodeId: hoveredNodeId,
           canvasNodeId: hoverVis,
-          badge: '→',
+          badge: '←',
           primary: true,
         });
       }
@@ -416,21 +501,43 @@ export default function App() {
 
   const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) ?? null : null;
   const isRootScope = projection.scopeNode.id === doc.rootId && !projection.isCircuitIsolated;
+  const activeHologramDef =
+    BUNDLED_EXTRAS.holograms.find((h) => h.id === hologramState.id) ?? BUNDLED_EXTRAS.holograms[0];
 
   return (
     <div className="xray-shell">
       <TopBar
         doc={doc}
         viewMode={viewMode}
+        hologramMode={hologramState.mode}
+        xmlModalOpen={xmlModalOpen}
         tethersEnabled={tethersEnabled}
         highlightDominators={highlightDominators}
         hologramCount={BUNDLED_EXTRAS.holograms.length}
-        onChangeViewMode={setViewMode}
+        onChangeViewMode={(nextMode) => {
+          setXmlModalOpen(false);
+          if (hologramState.mode === 'open') {
+            setHologramState((prev) => ({ ...prev, mode: 'minimized' }));
+          }
+          setViewMode(nextMode);
+          bumpTethers();
+        }}
         onToggleTethers={() => setTethersEnabled((prev) => !prev)}
         onToggleDominators={() => setHighlightDominators((prev) => !prev)}
-        onOpenXmlModal={() => setXmlModalOpen(true)}
+        onOpenXmlModal={() => {
+          setContextMenu(null);
+          if (hologramState.mode === 'open') {
+            setHologramState((prev) => ({ ...prev, mode: 'minimized' }));
+          }
+          setXmlModalOpen(true);
+        }}
         onOpenHolograms={() => {
-          // Open the Hologram tied to the currently selected concept if available!
+          setXmlModalOpen(false);
+          setContextMenu(null);
+          if (hologramState.mode === 'minimized') {
+            handleRestoreHologram();
+            return;
+          }
           const cid = selectedNode?.id.startsWith('file:')
             ? selectedNode.id.slice(5)
             : selectedNode?.id.startsWith('concept:')
@@ -438,7 +545,7 @@ export default function App() {
               : undefined;
           const extra = cid ? BUNDLED_EXTRAS.concepts[cid] : undefined;
           setHologramState({
-            open: true,
+            mode: 'open',
             id: extra?.hologramId ?? 'breathing_saddle',
             conceptId: cid,
             preset: extra?.hologramPreset ?? undefined,
@@ -533,35 +640,80 @@ export default function App() {
       </div>
 
       <div className="narrow">
-        {['index', 'map', 'inspector'].map((x) => (
+        {['inspector', 'map', 'index'].map((x) => (
           <button key={x} className={'tool-btn ' + (x === pane ? 'active' : '')} onClick={() => setPane(x)}>
             {x}
           </button>
         ))}
       </div>
 
+      {/* Swapped Educational Layout: Inspector (Left) | Schematic (Center) | Concept Sitemap (Right) */}
       <main className={`workspace-grid pane-${pane} ${viewMode === 'list' ? 'list-mode' : ''}`}>
-        <ExplorerPane
+        <InspectorPane
           doc={doc}
+          extras={BUNDLED_EXTRAS}
           nodeMap={nodeMap}
-          expandedIds={expandedIds}
-          selectedNodeId={selectedNodeId}
-          hoveredNodeId={hoveredNodeId}
-          circuitStepMap={projection.circuitStepMap}
-          activeCircuitNodeIds={activeCircuitNodeIds}
-          isCriticalPathActive={activeCircuit?.kind === 'critical_path'}
-          tetheredTreeIds={tetheredTreeIds}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onToggleExpand={handleToggleExpand}
+          selectedNode={selectedNode}
+          selectedEdge={selectedEdge}
+          activeCircuit={activeCircuit}
+          focusSection={inspectorFocusSection}
           onSelectNode={handleSelectNode}
           onDrillNode={handleDrillNode}
-          onHoverNode={setHoveredNodeId}
-          onTreeScroll={bumpTethers}
-          scrollContainerRef={explorerScrollRef}
+          onSelectCircuit={handleSelectCircuit}
+          onOpenHologram={handleOpenHologram}
+          onCopyNodePack={(node) => void copyText(buildNodeContextPack(doc, node), `Agent Pack for ${node.name}`)}
+          onCopyEdgePack={(edge) => void copyText(buildEdgeContextPack(doc, edge), 'Joint Context Pack')}
+          onCopyCircuitPack={(circ) =>
+            void copyText(buildCircuitContextPack(doc, circ), `Study Path Pack for ${circ.name}`)
+          }
         />
 
         <div className="study-map study-map-full">
+          {/* Textbook-Bookmark Bar when Peeking Underneath an Active Hologram */}
+          {hologramState.mode === 'minimized' && activeHologramDef && (
+            <div
+              id="hologram-return-dock"
+              className="holo-bookmark-bar"
+              role="region"
+              aria-label="Paused Intuition Hologram bookmark"
+            >
+              <div className="holo-bookmark-info">
+                <span className="holo-bookmark-pill">
+                  <Sparkles size={11.5} />
+                  Hologram paused
+                </span>
+                <strong className="holo-bookmark-title">{activeHologramDef.title}</strong>
+                {hologramState.peekingConceptName && (
+                  <span className="holo-bookmark-peek">
+                    · Peeking at <em>{hologramState.peekingConceptName}</em>
+                  </span>
+                )}
+              </div>
+              <div className="holo-bookmark-actions">
+                <button
+                  id="return-to-hologram-btn"
+                  type="button"
+                  className="tool-btn hologram-return-btn"
+                  onClick={handleRestoreHologram}
+                  title="Flip right back into your paused Hologram without losing slider or simulation state"
+                >
+                  <CornerUpLeft size={13} />
+                  Return to Hologram
+                </button>
+                <button
+                  id="dismiss-hologram-dock-btn"
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Close bookmarked Hologram"
+                  title="Close Hologram session"
+                  onClick={handleCloseHologram}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            </div>
+          )}
+
           {viewMode === 'list' ? (
             <ListView
               doc={doc}
@@ -581,6 +733,7 @@ export default function App() {
               selectedNodeId={selectedNodeId}
               selectedEdgeId={selectedEdge?.id ?? null}
               hoveredNodeId={hoveredNodeId}
+              contextNodeId={contextMenu?.node.id ?? null}
               activeCircuit={activeCircuit}
               isolateCircuit={isolateCircuit}
               rootStratum={rootStratum}
@@ -593,6 +746,7 @@ export default function App() {
               onDrillNode={handleDrillNode}
               onJumpToGhost={handleJumpToGhost}
               onHoverNode={setHoveredNodeId}
+              onContextMenuNode={handleContextMenuNode}
               onChangeRootStratum={(s) => {
                 setRootStratum(s);
                 bumpTethers();
@@ -619,28 +773,31 @@ export default function App() {
           )}
         </div>
 
-        <InspectorPane
+        <ExplorerPane
           doc={doc}
-          extras={BUNDLED_EXTRAS}
           nodeMap={nodeMap}
-          selectedNode={selectedNode}
-          selectedEdge={selectedEdge}
-          activeCircuit={activeCircuit}
+          expandedIds={expandedIds}
+          selectedNodeId={selectedNodeId}
+          hoveredNodeId={hoveredNodeId}
+          circuitStepMap={projection.circuitStepMap}
+          activeCircuitNodeIds={activeCircuitNodeIds}
+          isCriticalPathActive={activeCircuit?.kind === 'critical_path'}
+          tetheredTreeIds={tetheredTreeIds}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onToggleExpand={handleToggleExpand}
           onSelectNode={handleSelectNode}
           onDrillNode={handleDrillNode}
-          onSelectCircuit={handleSelectCircuit}
-          onOpenHologram={handleOpenHologram}
-          onCopyNodePack={(node) => void copyText(buildNodeContextPack(doc, node), `Agent Pack for ${node.name}`)}
-          onCopyEdgePack={(edge) => void copyText(buildEdgeContextPack(doc, edge), 'Joint Context Pack')}
-          onCopyCircuitPack={(circ) =>
-            void copyText(buildCircuitContextPack(doc, circ), `Study Path Pack for ${circ.name}`)
-          }
+          onHoverNode={setHoveredNodeId}
+          onContextMenuNode={handleContextMenuNode}
+          onTreeScroll={bumpTethers}
+          scrollContainerRef={explorerScrollRef}
         />
       </main>
 
-      {/* Altium OutJob Full-Viewport Vector Tethers */}
+      {/* Altium OutJob Full-Viewport Vector Tethers (Mirrored from Right Sitemap -> Schematic) */}
       <TetherOverlay
-        enabled={tethersEnabled && viewMode !== 'list' && !hologramState.open}
+        enabled={tethersEnabled && viewMode !== 'list' && hologramState.mode !== 'open'}
         accent={activeCircuit?.kind === 'critical_path' ? 'critical' : 'signal'}
         specs={tetherSpecs}
         nodeMap={nodeMap}
@@ -649,21 +806,48 @@ export default function App() {
         revision={tetherRev}
       />
 
+      {/* Right-Click Node Context Menu */}
+      {contextMenu && (
+        <NodeContextMenu
+          doc={doc}
+          extras={BUNDLED_EXTRAS}
+          nodeMap={nodeMap}
+          node={contextMenu.node}
+          x={contextMenu.x}
+          y={contextMenu.y}
+          onClose={() => setContextMenu(null)}
+          onSelectNode={handleSelectNode}
+          onDrillNode={handleDrillNode}
+          onOpenHologram={handleOpenHologram}
+          onFocusInspectorSection={handleFocusInspectorSection}
+          onCopyNodePack={(node) => void copyText(buildNodeContextPack(doc, node), `Agent Pack for ${node.name}`)}
+        />
+      )}
+
       {xmlModalOpen && (
         <SitemapModal doc={doc} onClose={() => setXmlModalOpen(false)} onNotify={notify} />
       )}
 
-      {hologramState.open && (
+      {/* Keep Hologram mounted while minimized so lab sliders & physics state stay intact */}
+      {hologramState.mode !== 'closed' && (
         <HologramModal
           extras={BUNDLED_EXTRAS}
           activeHologramId={hologramState.id}
           activePreset={hologramState.preset}
           focusedConceptId={hologramState.conceptId}
+          hidden={hologramState.mode === 'minimized'}
           onSelectHologram={(id) =>
-            setHologramState({ open: true, id, conceptId: undefined, preset: undefined })
+            setHologramState({
+              mode: 'open',
+              id,
+              conceptId: undefined,
+              preset: undefined,
+              peekingConceptName: undefined,
+            })
           }
           onJumpToConcept={handleJumpFromHologram}
-          onClose={() => setHologramState((prev) => ({ ...prev, open: false }))}
+          onMinimize={handleMinimizeHologram}
+          onClose={handleCloseHologram}
         />
       )}
 

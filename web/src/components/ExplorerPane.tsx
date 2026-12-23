@@ -30,6 +30,7 @@ interface ExplorerPaneProps {
   onSelectNode: (id: string) => void;
   onDrillNode: (id: string) => void;
   onHoverNode: (id: string | null) => void;
+  onContextMenuNode?: (node: XRayNode, clientX: number, clientY: number) => void;
   onTreeScroll: () => void;
   scrollContainerRef: React.RefObject<HTMLDivElement>;
 }
@@ -67,6 +68,7 @@ export const ExplorerPane: React.FC<ExplorerPaneProps> = ({
   onSelectNode,
   onDrillNode,
   onHoverNode,
+  onContextMenuNode,
   onTreeScroll,
   scrollContainerRef,
 }) => {
@@ -191,9 +193,14 @@ export const ExplorerPane: React.FC<ExplorerPaneProps> = ({
                   onDrillNode(node.id);
                 }
               }}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onContextMenuNode?.(node, e.clientX, e.clientY);
+              }}
               onMouseEnter={() => onHoverNode(node.id)}
               onMouseLeave={() => onHoverNode(null)}
-              title={`${node.qualifiedName} (${node.kind}) — double-click containers to drill down`}
+              title={`${node.qualifiedName} (${node.kind}) — double-click containers to drill · right-click for actions`}
             >
               {hasChildren ? (
                 <button

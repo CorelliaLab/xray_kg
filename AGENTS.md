@@ -7,11 +7,12 @@ This repository pairs a **twin-filtered prerequisite knowledge graph + Intuition
 1. **Preserve X-Ray IR v1 compatibility (`schema/xray-ir.schema.json`).** All emitted snapshots must remain valid X-Ray IR v1 JSON/XML so they load cleanly in both `xray_kg` and upstream [CorelliaLab/xray](https://github.com/CorelliaLab/xray). Keep Hologram and Primary Source metadata in the deterministic companion `proxima_viii_extras.json` generated alongside the IR.
 2. **Deterministic compilation:** Running `python3 scripts/build_kg.py` twice must emit byte-for-byte identical JSON and XML (`python/tests/test_kg_extractor.py`).
 3. **True DAG with merged prerequisites:** Merge duplicate concepts across branches into single canonical nodes before finalizing `kg/graph_manifest.json` so PageRank, betweenness, reconverging diamonds, and Dominator Spine choke-points reflect real shared foundations.
-4. **Schematic-first, zero-clutter UI:**
-   - Primary visualization is **ELK Layered Schematic** (`Schematic` + `Metrics List` only — **do not re-introduce Constellation view**, the dataset dropdown, `DETERMINISTIC` badge, `Try Your Code` modal, or a redundant bottom study-note panel).
-   - Keep the subbar split into **two rows** (Row 1: full-width breadcrumbs; Row 2: `flex-wrap: wrap` Paths & Circuits so every chip stays visible).
-   - Keep the bottom-left legend to a **single compact row** (Critical Path violet, Sub-Circuit emerald, Spine amber, double-click drill hint).
-   - Keep **Primary Sources**, **Hologram launch**, and **Grounded Source + Open in new tab** inside the Right Inspector.
+4. **Schematic-first, educational zero-clutter UI:**
+   - Primary visualization is **ELK Layered Schematic** flowing **left-to-right from Child/Foundations (`L4`) → Parent/Horizon (`L0`)**, with a subtle rounded-corner **Project Scope watermark enclosure** around the target project nodes (`L1 → L0`) and a **Start · Foundations** frame around `L4` leaves so project boundaries stay unmistakable.
+   - Workspace pane order is **Concept Inspector (left)** | **Schematic (center)** | **Concept Sitemap (right)** with mirrored Altium tethers.
+   - Promote **Schematic · Metrics List · Holograms · XML Sitemap** together in the center primary workspace switcher, keeping **Tethers (`T`)** and **Spine (`D`)** as secondary map overlay toggles on the right. **Do not re-introduce Constellation view**, the dataset dropdown, `DETERMINISTIC` badge, `Try Your Code` modal, or a redundant bottom study-note panel.
+   - Keep the subbar split into **two rows** (Row 1: full-width breadcrumbs; Row 2: `flex-wrap: wrap` Paths & Circuits so every chip stays visible) and the bottom-left legend to a **single compact row**.
+   - Keep **Primary Sources**, **Hologram launch**, and **Grounded Source + Open in new tab** inside the Left Inspector, expose quick node actions (**Hologram**, **Drill Inside**, **Joints**, **Primary Sources**, **Open Note**, **Copy Pack**) via **right-click context menu**, and keep Holograms **minimizable/bookmarked** (`Return to Hologram`) when peeking at concepts underneath.
 5. **Ground every horizon claim & Hologram simulation:** Preserve exact quantitative results, caveats, and failure modes from the source material in `kg/concepts/*.md`, and drive every Hologram from the real governing equations with a physical pushback invariant (see [docs/HOW_TO_BUILD_HOLOGRAMS.md](docs/HOW_TO_BUILD_HOLOGRAMS.md)).
 
 ## Adapting This Recipe to a New Twin or Horizon

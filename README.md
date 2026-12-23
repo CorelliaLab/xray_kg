@@ -22,12 +22,13 @@
 
 ---
 
-## Streamlined Schematic-First UI
+## Streamlined Educational Schematic UI
 
-- **Header:** Minimal controls — **X-Ray**, concept/bone/joint summary, **Schematic | Metrics List** toggle, **Holograms (3)** launcher, **Tethers (`T`)**, **Spine (`D`)**, and **XML Sitemap**.
+- **Header:** Primary workspace switcher in the center (**Schematic · Metrics List · Holograms (3) · XML Sitemap**) separated cleanly from secondary map overlay toggles on the right (**Overlays: Tethers `T` · Spine `D`**).
 - **Two-Row Subbar:** Full-width semantic-zoom **Breadcrumbs** on row 1; wrapping **Paths** strip (`Clear`, Royal Violet **Critical Path**, and all 6 Emerald sub-circuits) on row 2 so nothing is clipped.
-- **Schematic Canvas:** ELK Layered left-to-right orthogonal diagram with a compact single-row bottom-left legend, **Layers | Concepts** stratum switcher, **Isolate Concepts**, and double-click drill-down with Ghost Boundary Ports.
-- **Concept Inspector (Right Pane):** Twin status pills (`horizon`, `unfamiliar`, `rusty-review`, `familiar-leaf`, `merged hub`), context-aware **Hologram** launcher, **Critical Path Study Order (`1 → 18`)**, clickable **Primary Sources** (linking directly to `CorelliaLab/proxima` monograph sections, Python code, and prior art), and **Grounded Source** Markdown preview with **`Open in new tab`** formatted reader.
+- **Educational Schematic Canvas (Center):** Partitioned ELK Layered diagram flowing **left-to-right from Child/Foundations (`L4`) → Parent/Horizon (`L0`)** with arrows pointing from prerequisites into the concepts they unlock. Subtle rounded-corner background watermark boxes mark **Start · Foundations (`L4`)** on the left and **Proxima VIII · Project Scope (`L1 → L0`)** on the right so project boundaries stay unmistakable.
+- **Concept Inspector (Left) & Concept Sitemap (Right):** Swapped panel layout paired with mirrored Altium tethers. The Left Inspector holds twin status pills, context-aware **Hologram** launch, **Critical Path Study Order (`1 → 18`)**, clickable **Primary Sources**, **Joints** (`Prerequisites → Unlocks`), and **Grounded Source** Markdown preview with **`Open in new tab`**.
+- **Textbook-Bookmark Hologram Peeking & Right-Click Context Menu:** Clicking any concept chip inside a Hologram (or **Peek Map**) minimizes the Hologram into a top bookmark bar (**Return to Hologram ↩**) while preserving exact simulation/slider state. Right-clicking any Schematic or Sitemap node opens a quick menu for **Hologram**, **Drill Inside**, expandable **Joints**, **Primary Sources**, **Open Note in New Tab**, and **Copy Agent Pack**.
 
 ---
 

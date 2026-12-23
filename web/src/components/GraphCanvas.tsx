@@ -12,6 +12,7 @@ interface GraphCanvasProps {
   selectedNodeId: string | null;
   selectedEdgeId: string | null;
   hoveredNodeId: string | null;
+  contextNodeId?: string | null;
   activeCircuit: XRayCircuit | null;
   isolateCircuit: boolean;
   rootStratum: 'files' | 'packages';
@@ -22,6 +23,7 @@ interface GraphCanvasProps {
   onDrillNode: (id: string) => void;
   onJumpToGhost: (ghost: GhostPortNode) => void;
   onHoverNode: (id: string | null) => void;
+  onContextMenuNode?: (node: XRayNode, clientX: number, clientY: number) => void;
   onChangeRootStratum: (stratum: 'files' | 'packages') => void;
   onToggleIsolateCircuit: () => void;
   onViewportChange: () => void;
@@ -40,6 +42,39 @@ function formatNodeSublabel(node: XRayNode): string {
   return node.role === 'container' ? `${node.kind} · ${node.metrics.loc}L` : node.role;
 }
 
+function computeZoneBox(
+  nodes: XRayNode[],
+  layout: GraphLayoutResult,
+  padX = 28,
+  padTop = 44,
+  padBottom = 26,
+) {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  let count = 0;
+
+  for (const n of nodes) {
+    const pos = layout.nodes.get(n.id);
+    if (!pos) continue;
+    minX = Math.min(minX, pos.x - pos.width / 2);
+    minY = Math.min(minY, pos.y - pos.height / 2);
+    maxX = Math.max(maxX, pos.x + pos.width / 2);
+    maxY = Math.max(maxY, pos.y + pos.height / 2);
+    count++;
+  }
+
+  if (count === 0 || !Number.isFinite(minX)) return null;
+  return {
+    x: minX - padX,
+    y: minY - padTop,
+    width: maxX - minX + padX * 2,
+    height: maxY - minY + padTop + padBottom,
+    count,
+  };
+}
+
 export const GraphCanvas: React.FC<GraphCanvasProps> = ({
   projection,
   layout,
@@ -47,6 +82,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
   selectedNodeId,
   selectedEdgeId,
   hoveredNodeId,
+  contextNodeId = null,
   activeCircuit,
   isolateCircuit,
   rootStratum,
@@ -57,6 +93,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
   onDrillNode,
   onJumpToGhost,
   onHoverNode,
+  onContextMenuNode,
   onChangeRootStratum,
   onToggleIsolateCircuit,
   onViewportChange,
@@ -339,32 +376,142 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
         </defs>
 
         <g transform={`translate(${transform.x.toFixed(1)}, ${transform.y.toFixed(1)}) scale(${transform.k.toFixed(4)})`}>
-          {/* Ghost Boundary Lane Headers when drilled in */}
-          {layout && projection.ghostIn.length > 0 && (() => {
-            const positions = projection.ghostIn
-              .map((g) => layout.nodes.get(g.id))
-              .filter((p): p is NonNullable<typeof p> => Boolean(p));
-            if (positions.length === 0) return null;
-            const minTopY = Math.min(...positions.map((p) => p.y - p.height / 2));
-            const avgX = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+          {/* Architectural Background Watermark Zones: Foundations (Left) -> Project Scope (Right) */}
+          {layout && (() => {
+            const foundationNodes = projection.visibleNodes.filter(
+              (n) => n.tags.includes('layer:4') || n.tags.includes('familiar-leaf'),
+            );
+            const projectNodes = projection.visibleNodes.filter(
+              (n) => n.tags.includes('layer:0') || n.tags.includes('layer:1') || n.tags.includes('horizon'),
+            );
+            const foundBox = foundationNodes.length > 0
+              ? computeZoneBox(foundationNodes, layout, 34, 68, 34)
+              : null;
+            const projBox = projectNodes.length > 0
+              ? computeZoneBox(projectNodes, layout, 42, 78, 56)
+              : null;
+
             return (
-              <text
-                x={avgX}
-                y={minTopY - 14}
-                textAnchor="middle"
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: '0.07em',
-                  fill: '#76808f',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Upstream Concepts (In-Ports)
-              </text>
+              <g className="watermark-zones" aria-hidden="true" style={{ pointerEvents: 'none' }}>
+                {foundBox && (
+                  <g>
+                    <rect
+                      x={foundBox.x}
+                      y={foundBox.y}
+                      width={foundBox.width}
+                      height={foundBox.height}
+                      rx={26}
+                      ry={26}
+                      fill="rgba(107, 122, 133, 0.042)"
+                      stroke="rgba(107, 122, 133, 0.3)"
+                      strokeWidth={2.4}
+                      strokeDasharray="10 8"
+                    />
+                    <text
+                      x={foundBox.x + 18}
+                      y={foundBox.y + 38}
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 18,
+                        fontWeight: 700,
+                        letterSpacing: '0.06em',
+                        fill: 'rgba(84, 98, 110, 0.78)',
+                      }}
+                    >
+                      START · FOUNDATIONS
+                    </text>
+                  </g>
+                )}
+
+                {projBox && (
+                  <g>
+                    <rect
+                      x={projBox.x}
+                      y={projBox.y}
+                      width={projBox.width}
+                      height={projBox.height}
+                      rx={30}
+                      ry={30}
+                      fill="rgba(14, 88, 98, 0.055)"
+                      stroke="rgba(14, 88, 98, 0.34)"
+                      strokeWidth={3}
+                      strokeDasharray="14 10"
+                    />
+                    {/* Crisp architectural top badge inside the project boundary */}
+                    <rect
+                      x={projBox.x + 20}
+                      y={projBox.y + 14}
+                      width={Math.min(projBox.width - 40, 520)}
+                      height={42}
+                      rx={10}
+                      fill="rgba(14, 88, 98, 0.1)"
+                      stroke="rgba(14, 88, 98, 0.24)"
+                      strokeWidth={1.6}
+                    />
+                    <text
+                      x={projBox.x + 36}
+                      y={projBox.y + 42}
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 20,
+                        fontWeight: 700,
+                        letterSpacing: '0.07em',
+                        fill: 'rgba(14, 88, 98, 0.9)',
+                      }}
+                    >
+                      PROXIMA VIII · PROJECT SCOPE (L1 → L0)
+                    </text>
+                    {/* Understated watermark stamp in the lower-right corner */}
+                    <text
+                      x={projBox.x + projBox.width - 28}
+                      y={projBox.y + projBox.height - 22}
+                      textAnchor="end"
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 56,
+                        fontWeight: 800,
+                        letterSpacing: '0.12em',
+                        fill: 'rgba(14, 88, 98, 0.085)',
+                      }}
+                    >
+                      PROXIMA VIII
+                    </text>
+                  </g>
+                )}
+
+                {foundBox && projBox && (
+                  <g>
+                    <line
+                      x1={foundBox.x + foundBox.width + 36}
+                      y1={Math.max(foundBox.y + foundBox.height, projBox.y + projBox.height) + 46}
+                      x2={projBox.x - 36}
+                      y2={Math.max(foundBox.y + foundBox.height, projBox.y + projBox.height) + 46}
+                      stroke="rgba(107, 122, 133, 0.36)"
+                      strokeWidth={2.2}
+                      strokeDasharray="8 7"
+                      markerEnd="url(#arrow-default)"
+                    />
+                    <text
+                      x={(foundBox.x + foundBox.width + projBox.x) / 2}
+                      y={Math.max(foundBox.y + foundBox.height, projBox.y + projBox.height) + 32}
+                      textAnchor="middle"
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 20,
+                        fontWeight: 600,
+                        letterSpacing: '0.07em',
+                        fill: 'rgba(84, 98, 110, 0.72)',
+                      }}
+                    >
+                      PREREQUISITE CLIMB · FOUNDATIONS → PROJECT HORIZON
+                    </text>
+                  </g>
+                )}
+              </g>
             );
           })()}
 
+          {/* Ghost Boundary Lane Headers when drilled in (Left = Prerequisites, Right = Unlocks/Parents) */}
           {layout && projection.ghostOut.length > 0 && (() => {
             const positions = projection.ghostOut
               .map((g) => layout.nodes.get(g.id))
@@ -385,12 +532,37 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Prerequisites (Out-Ports)
+                Prerequisites (Foundations)
               </text>
             );
           })()}
 
-          {/* Edges Layer */}
+          {layout && projection.ghostIn.length > 0 && (() => {
+            const positions = projection.ghostIn
+              .map((g) => layout.nodes.get(g.id))
+              .filter((p): p is NonNullable<typeof p> => Boolean(p));
+            if (positions.length === 0) return null;
+            const minTopY = Math.min(...positions.map((p) => p.y - p.height / 2));
+            const avgX = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+            return (
+              <text
+                x={avgX}
+                y={minTopY - 14}
+                textAnchor="middle"
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  letterSpacing: '0.07em',
+                  fill: '#76808f',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Unlocks / Parents
+              </text>
+            );
+          })()}
+
+          {/* Edges Layer (routed Child/Prerequisite -> Parent/Horizon) */}
           {layout &&
             projection.edges.map((edge) => {
               const routed = layout.edges.get(edge.id);
@@ -483,11 +655,12 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               );
             })}
 
-          {/* Ghost Boundary Port Nodes */}
+          {/* Ghost Boundary Port Nodes (ghostOut on LEFT = prereq, ghostIn on RIGHT = parent/unlocks) */}
           {layout &&
-            [...projection.ghostIn, ...projection.ghostOut].map((ghost) => {
+            [...projection.ghostOut, ...projection.ghostIn].map((ghost) => {
               const pos = layout.nodes.get(ghost.id);
               if (!pos) return null;
+              const isPrereqLeft = ghost.side === 'out';
               return (
                 <g
                   key={ghost.id}
@@ -499,11 +672,11 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                   }}
                 >
                   <title>
-                    External {ghost.side === 'in' ? 'Upstream' : 'Prerequisite'}: {ghost.node.qualifiedName} — Click to jump there
+                    External {isPrereqLeft ? 'Prerequisite' : 'Parent / Unlocks'}: {ghost.node.qualifiedName} — Click to jump there
                   </title>
                   <rect width={pos.width} height={pos.height} className="ghost-card" />
                   <circle
-                    cx={ghost.side === 'in' ? pos.width : 0}
+                    cx={isPrereqLeft ? pos.width : 0}
                     cy={pos.height / 2}
                     r={4}
                     fill="#ffffff"
@@ -533,7 +706,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                       pointerEvents: 'none',
                     }}
                   >
-                    {ghost.side === 'in' ? 'upstream' : 'prereq'} · {ghost.weight} link{ghost.weight > 1 ? 's' : ''}
+                    {isPrereqLeft ? 'prereq' : 'unlocks'} · {ghost.weight} link{ghost.weight > 1 ? 's' : ''}
                   </text>
                 </g>
               );
@@ -546,6 +719,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               if (!pos) return null;
 
               const isSelected = selectedNodeId === node.id;
+              const isContextTarget = contextNodeId === node.id;
               const stepNum = projection.circuitStepMap.get(node.id);
               const isCircuitNode = stepNum !== undefined;
               const isDominator =
@@ -554,8 +728,8 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               const drillable = canDrillInto(node, nodeMap);
 
               const dimmed =
-                (hasCircuit && !isCircuitNode && !isSelected && !focusNeighbors.has(node.id)) ||
-                (Boolean(focusId) && !focusNeighbors.has(node.id) && !isCircuitNode && !isSelected);
+                (hasCircuit && !isCircuitNode && !isSelected && !isContextTarget && !focusNeighbors.has(node.id)) ||
+                (Boolean(focusId) && !focusNeighbors.has(node.id) && !isCircuitNode && !isSelected && !isContextTarget);
 
               const fill = getDepthColor(node.metrics.depth);
 
@@ -566,6 +740,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                   className={[
                     'graph-node',
                     isSelected ? 'selected' : '',
+                    isContextTarget ? 'context-target' : '',
                     isCircuitNode ? (isCriticalActive ? 'critical-node' : 'circuit-node') : '',
                     isDominator ? 'dominator-node' : '',
                     dimmed ? 'dimmed' : '',
@@ -581,11 +756,17 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                     ev.stopPropagation();
                     if (drillable) onDrillNode(node.id);
                   }}
+                  onContextMenu={(ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    onContextMenuNode?.(node, ev.clientX, ev.clientY);
+                  }}
                   onMouseEnter={() => onHoverNode(node.id)}
                   onMouseLeave={() => onHoverNode(null)}
                 >
                   <title>
-                    {node.qualifiedName} ({formatNodeSublabel(node)}){drillable ? ' — Double-click to drill inside' : ''}
+                    {node.qualifiedName} ({formatNodeSublabel(node)} · {node.metrics.fanOut} prereq → unlocks {node.metrics.fanIn})
+                    {drillable ? ' — Double-click to drill · Right-click for actions' : ' — Right-click for actions'}
                   </title>
                   <rect width={pos.width} height={pos.height} className="schematic-card" />
                   <rect x={0} y={0} width={5.5} height={pos.height} rx={2.5} fill={fill} />
@@ -629,7 +810,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
                       pointerEvents: 'none',
                     }}
                   >
-                    {formatNodeSublabel(node)} · in:{node.metrics.fanIn} out:{node.metrics.fanOut}
+                    {formatNodeSublabel(node)} · ←{node.metrics.fanOut} →{node.metrics.fanIn}
                   </text>
 
                   {stepNum !== undefined && (
@@ -701,7 +882,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               Spine
             </span>
             <span className="legend-dot" style={{ color: 'var(--ink-muted)' }}>
-              <ZoomIn size={11} /> Dbl-click to drill
+              <ZoomIn size={11} /> Dbl-click drill · Right-click menu
             </span>
           </div>
         </div>

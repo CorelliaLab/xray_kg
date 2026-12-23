@@ -10,9 +10,13 @@ import {
 } from 'lucide-react';
 import type { ViewMode, XRayDocument } from '../types/xray';
 
+export type HologramSessionMode = 'closed' | 'open' | 'minimized';
+
 interface TopBarProps {
   doc: XRayDocument | null;
   viewMode: ViewMode;
+  hologramMode: HologramSessionMode;
+  xmlModalOpen: boolean;
   tethersEnabled: boolean;
   highlightDominators: boolean;
   hologramCount: number;
@@ -26,6 +30,8 @@ interface TopBarProps {
 export const TopBar: React.FC<TopBarProps> = ({
   doc,
   viewMode,
+  hologramMode,
+  xmlModalOpen,
   tethersEnabled,
   highlightDominators,
   hologramCount,
@@ -35,6 +41,12 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenXmlModal,
   onOpenHolograms,
 }) => {
+  const isSchematicActive = viewMode === 'schematic' && hologramMode !== 'open' && !xmlModalOpen;
+  const isListActive = viewMode === 'list' && hologramMode !== 'open' && !xmlModalOpen;
+  const isHologramActive = hologramMode === 'open';
+  const isHologramMinimized = hologramMode === 'minimized';
+  const overlaysDimmed = viewMode === 'list';
+
   return (
     <header className="topbar">
       <div className="topbar-left">
@@ -52,55 +64,83 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
       </div>
 
+      {/* Primary Workspace Views: Schematic, Metrics List, Holograms, XML Sitemap */}
       <div className="topbar-center">
-        <div className="segmented" role="tablist" aria-label="Visualization mode">
+        <nav className="primary-views-bar" role="tablist" aria-label="Primary workspaces">
           <button
             id="mode-schematic"
             type="button"
             role="tab"
-            aria-selected={viewMode === 'schematic'}
-            className={`seg-btn ${viewMode === 'schematic' ? 'active' : ''}`}
+            aria-selected={isSchematicActive}
+            className={`view-tab ${isSchematicActive ? 'active' : ''}`}
             onClick={() => onChangeViewMode('schematic')}
-            title="ELK Layered left-to-right orthogonal schematic"
+            title="ELK Layered educational schematic flowing left-to-right from Foundations → Horizon"
           >
-            <Workflow size={13.5} />
-            Schematic
+            <Workflow size={14} />
+            <span>Schematic</span>
           </button>
+
           <button
             id="mode-list"
             type="button"
             role="tab"
-            aria-selected={viewMode === 'list'}
-            className={`seg-btn ${viewMode === 'list' ? 'active' : ''}`}
+            aria-selected={isListActive}
+            className={`view-tab ${isListActive ? 'active' : ''}`}
             onClick={() => onChangeViewMode('list')}
             title="Sortable structural metrics table"
           >
-            <Table2 size={13.5} />
-            Metrics List
+            <Table2 size={14} />
+            <span>Metrics List</span>
           </button>
-        </div>
+
+          <span className="view-tab-sep" aria-hidden="true" />
+
+          <button
+            id="open-holograms-btn"
+            type="button"
+            role="tab"
+            aria-selected={isHologramActive}
+            className={`view-tab view-tab-hologram ${isHologramActive ? 'active' : ''} ${isHologramMinimized ? 'minimized' : ''}`}
+            onClick={onOpenHolograms}
+            title={
+              isHologramMinimized
+                ? 'Resume your paused Intuition Hologram right where you left off'
+                : 'Open the interactive Intuition Holograms workspace collapsing this map into 3 physical sculptures'
+            }
+          >
+            <Sparkles size={14} />
+            <span>Holograms</span>
+            <span className="view-tab-count">{hologramCount}</span>
+            {isHologramMinimized && <span className="view-tab-dot" aria-label="Hologram paused" />}
+          </button>
+
+          <button
+            id="open-xml-btn"
+            type="button"
+            role="tab"
+            aria-selected={xmlModalOpen}
+            className={`view-tab view-tab-xml ${xmlModalOpen ? 'active' : ''}`}
+            onClick={onOpenXmlModal}
+            title="Inspect & export the canonical X-Ray IR v1 XML / JSON Sitemap Ontology"
+          >
+            <Code2 size={14} />
+            <span>XML Sitemap</span>
+          </button>
+        </nav>
       </div>
 
-      <div className="topbar-right">
-        <button
-          id="open-holograms-btn"
-          type="button"
-          className="tool-btn hologram-trigger"
-          onClick={onOpenHolograms}
-          title="Open the interactive intuition holograms that collapse this knowledge map into 3 physical sculptures"
-        >
-          <Sparkles size={13.5} />
-          Holograms ({hologramCount})
-        </button>
+      {/* Secondary Map Overlay Toggles */}
+      <div className={`topbar-right overlays-cluster ${overlaysDimmed ? 'dimmed' : ''}`}>
+        <span className="overlays-label">Overlays</span>
 
         <button
           id="toggle-tethers-btn"
           type="button"
-          className={`tool-btn ${tethersEnabled ? 'active-signal' : ''}`}
+          className={`overlay-toggle ${tethersEnabled ? 'active-signal' : ''}`}
           onClick={onToggleTethers}
-          title="Toggle Altium-style numbered leader arrows linking Explorer concepts directly to Schematic nodes (Hotkey: T)"
+          title="Toggle Altium-style numbered leader arrows linking Sitemap concepts to Schematic nodes (Hotkey: T)"
         >
-          <Share2 size={13.5} />
+          <Share2 size={12.5} />
           Tethers
           <span className="kbd">T</span>
         </button>
@@ -108,24 +148,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           id="toggle-dominators-btn"
           type="button"
-          className={`tool-btn ${highlightDominators ? 'active-dominator' : ''}`}
+          className={`overlay-toggle ${highlightDominators ? 'active-dominator' : ''}`}
           onClick={onToggleDominators}
           title="Highlight mandatory Dominator Spine choke-points (Hotkey: D)"
         >
-          <GitBranch size={13.5} />
+          <GitBranch size={12.5} />
           Spine
           <span className="kbd">D</span>
-        </button>
-
-        <button
-          id="open-xml-btn"
-          type="button"
-          className="tool-btn"
-          onClick={onOpenXmlModal}
-          title="Inspect & download the canonical XML Sitemap Ontology"
-        >
-          <Code2 size={13.5} />
-          XML Sitemap
         </button>
       </div>
     </header>

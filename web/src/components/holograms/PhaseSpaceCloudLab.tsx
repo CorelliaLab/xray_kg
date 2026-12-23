@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
 
 interface PhaseSpaceCloudLabProps {
   initialPreset?: string;
+  externalPaused?: boolean;
 }
 
 type RegimeMode = 'liouville_shear' | 'separatrix_brake' | 'feedback_cooling';
@@ -71,7 +72,10 @@ function makeEllipse(cx: number, cv: number, rx = 0.24, rv = 0.24): { x: number;
   return pts;
 }
 
-export const PhaseSpaceCloudLab: React.FC<PhaseSpaceCloudLabProps> = ({ initialPreset }) => {
+export const PhaseSpaceCloudLab: React.FC<PhaseSpaceCloudLabProps> = ({
+  initialPreset,
+  externalPaused = false,
+}) => {
   const startPreset = PRESETS.find((p) => p.id === initialPreset) ?? PRESETS[1];
   const [regime, setRegime] = useState<RegimeMode>(startPreset.id);
   const [timingShiftS, setTimingShiftS] = useState(startPreset.timingShiftS);
@@ -83,8 +87,22 @@ export const PhaseSpaceCloudLab: React.FC<PhaseSpaceCloudLabProps> = ({ initialP
   const [metrics, setMetrics] = useState({ areaRatio: 1.0, rmsX: 0.25, rmsV: 0.25 });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const paramsRef = useRef({ regime, timingShiftS, feedbackKd, noiseUm, latencyS, paused });
-  paramsRef.current = { regime, timingShiftS, feedbackKd, noiseUm, latencyS, paused };
+  const paramsRef = useRef({
+    regime,
+    timingShiftS,
+    feedbackKd,
+    noiseUm,
+    latencyS,
+    paused: paused || externalPaused,
+  });
+  paramsRef.current = {
+    regime,
+    timingShiftS,
+    feedbackKd,
+    noiseUm,
+    latencyS,
+    paused: paused || externalPaused,
+  };
 
   const cloudRef = useRef({
     t: 0,

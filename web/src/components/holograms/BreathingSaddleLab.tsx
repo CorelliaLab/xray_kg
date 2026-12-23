@@ -3,6 +3,7 @@ import { Play, Pause, RotateCcw } from 'lucide-react';
 
 interface BreathingSaddleLabProps {
   initialPreset?: string;
+  externalPaused?: boolean;
 }
 
 type DutyMode = 'sine' | 'pulse50' | 'pulse25';
@@ -92,7 +93,10 @@ function waveformAt(phase: number, duty: DutyMode): number {
   return 0;
 }
 
-export const BreathingSaddleLab: React.FC<BreathingSaddleLabProps> = ({ initialPreset }) => {
+export const BreathingSaddleLab: React.FC<BreathingSaddleLabProps> = ({
+  initialPreset,
+  externalPaused = false,
+}) => {
   const defaultPreset = PRESETS.find((p) => p.id === initialPreset) ?? PRESETS[1];
   const [tdc, setTdc] = useState(defaultPreset.tdc);
   const [tac, setTac] = useState(defaultPreset.tac);
@@ -104,8 +108,8 @@ export const BreathingSaddleLab: React.FC<BreathingSaddleLabProps> = ({ initialP
   const [status, setStatus] = useState<'TRAPPED' | 'SPILLED'>('TRAPPED');
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const paramsRef = useRef({ tdc, tac, omega, duty, showPseudo, paused });
-  paramsRef.current = { tdc, tac, omega, duty, showPseudo, paused };
+  const paramsRef = useRef({ tdc, tac, omega, duty, showPseudo, paused: paused || externalPaused });
+  paramsRef.current = { tdc, tac, omega, duty, showPseudo, paused: paused || externalPaused };
 
   const simStateRef = useRef({
     t: 0,

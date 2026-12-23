@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 interface WithdrawalCarriageLabProps {
   initialPreset?: string;
+  externalPaused?: boolean;
 }
 
 type WithdrawMode = 'intact' | 'split' | 'fixed_railway' | 'catcher';
@@ -84,7 +85,10 @@ const PRESETS: WithdrawPreset[] = [
   },
 ];
 
-export const WithdrawalCarriageLab: React.FC<WithdrawalCarriageLabProps> = ({ initialPreset }) => {
+export const WithdrawalCarriageLab: React.FC<WithdrawalCarriageLabProps> = ({
+  initialPreset,
+  externalPaused = false,
+}) => {
   const start = PRESETS.find((p) => p.id === initialPreset) ?? PRESETS[2];
   const [mode, setMode] = useState<WithdrawMode>(start.mode);
   const [distanceM, setDistanceM] = useState(start.distanceM);
@@ -107,6 +111,7 @@ export const WithdrawalCarriageLab: React.FC<WithdrawalCarriageLabProps> = ({ in
   }, [initialPreset]);
 
   useEffect(() => {
+    if (externalPaused) return;
     let raf = 0;
     const tick = () => {
       setAnimPhase((prev) => (prev + 0.012) % 1);
@@ -114,7 +119,7 @@ export const WithdrawalCarriageLab: React.FC<WithdrawalCarriageLabProps> = ({ in
     };
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, []);
+  }, [externalPaused]);
 
   // Exact Proxima VIII nonlinear ring-gravity withdrawal & 24 h coast integration
   const physics = useMemo(() => {

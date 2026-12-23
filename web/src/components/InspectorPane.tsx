@@ -32,6 +32,7 @@ interface InspectorPaneProps {
   selectedNode: XRayNode | null;
   selectedEdge: ViewEdge | null;
   activeCircuit: XRayCircuit | null;
+  focusSection?: { section: 'joints' | 'sources'; rev: number } | null;
   onSelectNode: (id: string) => void;
   onDrillNode: (id: string) => void;
   onSelectCircuit: (circuitId: string | null) => void;
@@ -41,7 +42,7 @@ interface InspectorPaneProps {
   onCopyCircuitPack: (circuit: XRayCircuit) => void;
 }
 
-function resolveConceptId(node: XRayNode | null): string | null {
+export function resolveConceptId(node: XRayNode | null): string | null {
   if (!node) return null;
   if (node.id.startsWith('file:')) return node.id.slice(5);
   if (node.id.startsWith('concept:')) return node.id.slice(8);
@@ -59,6 +60,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
   selectedNode,
   selectedEdge,
   activeCircuit,
+  focusSection = null,
   onSelectNode,
   onDrillNode,
   onSelectCircuit,
@@ -69,12 +71,25 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
 }) => {
   const inspectorScrollRef = useRef<HTMLDivElement>(null);
   const codeScrollRef = useRef<HTMLDivElement>(null);
+  const jointsSectionRef = useRef<HTMLDivElement>(null);
+  const sourcesSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (inspectorScrollRef.current) {
+    if (inspectorScrollRef.current && !focusSection) {
       inspectorScrollRef.current.scrollTop = 0;
     }
-  }, [selectedNode?.id, selectedEdge?.id, activeCircuit?.id]);
+  }, [selectedNode?.id, selectedEdge?.id, activeCircuit?.id, focusSection]);
+
+  useEffect(() => {
+    if (!focusSection) return;
+    const target =
+      focusSection.section === 'joints'
+        ? jointsSectionRef.current
+        : sourcesSectionRef.current;
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [focusSection]);
 
   useEffect(() => {
     const scroller = codeScrollRef.current;
@@ -91,41 +106,43 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
     }
   }, [selectedNode?.id, selectedNode?.kind, selectedNode?.span?.startLine]);
 
-  const { incomingJoints, outgoingJoints } = useMemo(() => {
-    if (!selectedNode) return { incomingJoints: [], outgoingJoints: [] };
-    const inc: { other: XRayNode; kind: string; weight: number }[] = [];
-    const out: { other: XRayNode; kind: string; weight: number }[] = [];
-    const incMap = new Map<string, { other: XRayNode; kind: string; weight: number }>();
-    const outMap = new Map<string, { other: XRayNode; kind: string; weight: number }>();
+  // In IR v1: e.source = parent (dependent), e.target = child (prerequisite).
+  // So outgoing edges in IR are prerequisites (feeding in from LEFT), and
+  // incoming edges in IR are unlocked parents (building out to RIGHT).
+  const { prereqJoints, unlocksJoints } = useMemo(() => {
+    if (!selectedNode) return { prereqJoints: [], unlocksJoints: [] };
+    const prereqMap = new Map<string, { other: XRayNode; kind: string; weight: number }>();
+    const unlocksMap = new Map<string, { other: XRayNode; kind: string; weight: number }>();
 
     for (const e of doc.edges) {
       const srcIn = isDescendantOrSelf(e.source, selectedNode.id, nodeMap);
       const dstIn = isDescendantOrSelf(e.target, selectedNode.id, nodeMap);
       if (srcIn && !dstIn) {
-        const target = nodeMap.get(e.target);
-        if (target) {
-          const prev = outMap.get(target.id);
+        const prereq = nodeMap.get(e.target);
+        if (prereq) {
+          const prev = prereqMap.get(prereq.id);
           if (prev) prev.weight += e.weight;
-          else outMap.set(target.id, { other: target, kind: e.kind, weight: e.weight });
+          else prereqMap.set(prereq.id, { other: prereq, kind: e.kind, weight: e.weight });
         }
       } else if (!srcIn && dstIn) {
-        const source = nodeMap.get(e.source);
-        if (source) {
-          const prev = incMap.get(source.id);
+        const parent = nodeMap.get(e.source);
+        if (parent) {
+          const prev = unlocksMap.get(parent.id);
           if (prev) prev.weight += e.weight;
-          else incMap.set(source.id, { other: source, kind: e.kind, weight: e.weight });
+          else unlocksMap.set(parent.id, { other: parent, kind: e.kind, weight: e.weight });
         }
       }
     }
-    inc.push(...Array.from(incMap.values()).sort((a, b) => b.weight - a.weight).slice(0, 10));
-    out.push(...Array.from(outMap.values()).sort((a, b) => b.weight - a.weight).slice(0, 10));
-    return { incomingJoints: inc, outgoingJoints: out };
+    return {
+      prereqJoints: Array.from(prereqMap.values()).sort((a, b) => b.weight - a.weight).slice(0, 12),
+      unlocksJoints: Array.from(unlocksMap.values()).sort((a, b) => b.weight - a.weight).slice(0, 12),
+    };
   }, [doc.edges, nodeMap, selectedNode]);
 
-  // Mode 1: Joint (Edge) Inspector
+  // Mode 1: Joint (Edge) Inspector (displayed Child/Prerequisite -> Parent/Unlocks)
   if (selectedEdge) {
-    const srcNode = nodeMap.get(selectedEdge.source.replace(/^ghost:(in|out):/, ''));
-    const dstNode = nodeMap.get(selectedEdge.target.replace(/^ghost:(in|out):/, ''));
+    const parentNode = nodeMap.get(selectedEdge.source.replace(/^ghost:(in|out):/, ''));
+    const childNode = nodeMap.get(selectedEdge.target.replace(/^ghost:(in|out):/, ''));
     return (
       <aside className="inspector-pane" aria-label="Joint Inspector">
         <div className="pane-header">
@@ -141,13 +158,13 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
               {selectedEdge.isCircuitEdge && <span className="pill-tag role-sink">Active Path Joint</span>}
             </div>
             <h2 className="inspector-title" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <span>{srcNode?.name ?? selectedEdge.source}</span>
+              <span>{childNode?.name ?? selectedEdge.target}</span>
               <ArrowRight size={15} />
-              <span>{dstNode?.name ?? selectedEdge.target}</span>
+              <span>{parentNode?.name ?? selectedEdge.source}</span>
             </h2>
             <p className="inspector-doc">
-              Aggregated prerequisite link lifting {selectedEdge.underlyingEdges.length} underlying edge
-              {selectedEdge.underlyingEdges.length === 1 ? '' : 's'} across this stratum.
+              Prerequisite progression joint lifting {selectedEdge.underlyingEdges.length} underlying link
+              {selectedEdge.underlyingEdges.length === 1 ? '' : 's'} from foundation to parent concept.
             </p>
             <div className="inspector-actions">
               <button
@@ -167,18 +184,18 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
             </div>
             <div className="joint-list">
               {selectedEdge.underlyingEdges.map((u) => {
-                const s = nodeMap.get(u.source);
-                const t = nodeMap.get(u.target);
+                const parent = nodeMap.get(u.source);
+                const child = nodeMap.get(u.target);
                 return (
                   <button
                     key={u.id}
                     type="button"
                     className="joint-item"
-                    onClick={() => onSelectNode(u.source)}
-                    title="Jump to source concept"
+                    onClick={() => onSelectNode(u.target)}
+                    title="Jump to prerequisite concept"
                   >
                     <span className="joint-item-name">
-                      {s?.name ?? u.source} → {t?.name ?? u.target}
+                      {child?.name ?? u.target} → {parent?.name ?? u.source}
                     </span>
                     <span className="joint-kind">
                       {u.label || u.kind}
@@ -320,13 +337,13 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
             <span className="metric-cell-val">{Math.round(activeNode.metrics.betweenness * 100)}</span>
             <span className="metric-cell-lbl">Hinge</span>
           </div>
-          <div className="metric-cell" title="Incoming upstream dependents">
-            <span className="metric-cell-val">{activeNode.metrics.fanIn}</span>
-            <span className="metric-cell-lbl">Fan-In</span>
-          </div>
-          <div className="metric-cell" title="Outgoing prerequisites">
+          <div className="metric-cell" title="Prerequisites feeding into this concept from the left">
             <span className="metric-cell-val">{activeNode.metrics.fanOut}</span>
-            <span className="metric-cell-lbl">Fan-Out</span>
+            <span className="metric-cell-lbl">Prereqs</span>
+          </div>
+          <div className="metric-cell" title="Higher-level parent concepts unlocked on the right">
+            <span className="metric-cell-val">{activeNode.metrics.fanIn}</span>
+            <span className="metric-cell-lbl">Unlocks</span>
           </div>
         </div>
 
@@ -360,8 +377,8 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
             </div>
             <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: -3 }}>
               {activeCircuit.kind === 'critical_path'
-                ? 'Layer 3 Critical Path (BSEE Twin): climb from familiar sophomore leaves → dominator spine → Horizon.'
-                : 'Learn bottom-up: foundational leaves → dominator spine → target concept.'}
+                ? 'Layer 3 Critical Path (BSEE Twin): climb left-to-right from familiar sophomore leaves → dominator spine → Horizon.'
+                : 'Learn left-to-right: foundational leaves → dominator spine → target concept.'}
             </div>
             <div className="walkback-list">
               {activeCircuit.readingOrderIds.map((nid, idx) => {
@@ -427,7 +444,7 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
 
         {/* Primary Sources & Grounded References */}
         {conceptExtra && conceptExtra.primarySources.length > 0 && (
-          <div className="insp-section">
+          <div ref={sourcesSectionRef} id="inspector-sources-section" className="insp-section">
             <div className="insp-section-title">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <Link2 size={12} />
@@ -454,43 +471,45 @@ export const InspectorPane: React.FC<InspectorPaneProps> = ({
           </div>
         )}
 
-        {/* Incoming & Outgoing Joints */}
-        {(incomingJoints.length > 0 || outgoingJoints.length > 0) && (
-          <div className="insp-section">
+        {/* Prerequisites (Left) & Unlocks/Parents (Right) Joints */}
+        {(prereqJoints.length > 0 || unlocksJoints.length > 0) && (
+          <div ref={jointsSectionRef} id="inspector-joints-section" className="insp-section">
             <div className="insp-section-title">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <GitMerge size={12} />
-                Joints ({incomingJoints.length} in · {outgoingJoints.length} out)
+                Joints ({prereqJoints.length} prereqs · {unlocksJoints.length} unlocks)
               </span>
             </div>
             <div className="joint-list">
-              {incomingJoints.map((j) => (
+              {prereqJoints.map((j) => (
                 <button
-                  key={`in-${j.other.id}`}
+                  key={`pre-${j.other.id}`}
                   type="button"
                   className="joint-item"
                   onClick={() => onSelectNode(j.other.id)}
+                  title="Prerequisite feeding into this concept"
                 >
                   <span className="joint-item-name">← {j.other.name}</span>
                   <span className="joint-kind">
-                    {j.kind}
+                    prereq
                     {j.weight > 1 ? ` ×${j.weight}` : ''}
                   </span>
                 </button>
               ))}
-              {outgoingJoints.map((j) => (
+              {unlocksJoints.map((j) => (
                 <button
-                  key={`out-${j.other.id}`}
+                  key={`unl-${j.other.id}`}
                   type="button"
                   className="joint-item"
                   onClick={() => onSelectNode(j.other.id)}
+                  title="Parent concept unlocked by this concept"
                 >
                   <span className="joint-item-name">
                     <CornerDownRight size={11} style={{ marginRight: 4, verticalAlign: 'middle' }} />
                     {j.other.name}
                   </span>
                   <span className="joint-kind">
-                    {j.kind}
+                    unlocks
                     {j.weight > 1 ? ` ×${j.weight}` : ''}
                   </span>
                 </button>

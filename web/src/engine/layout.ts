@@ -27,9 +27,17 @@ export interface GraphLayoutResult {
 
 const elk = new ELK();
 
+function extractLayerIndex(node: XRayNode): number | null {
+  const tag = node.tags.find((t) => t.startsWith('layer:'));
+  if (!tag) return null;
+  const parsed = Number(tag.slice(6));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 /**
  * Deterministic ELK Layered Schematic Layout (`elkjs`) with orthogonal routed traces.
- * Renders concept cards flowing cleanly left-to-right from Horizon (L0) to Foundations (L4).
+ * Educational progression: Child / Prerequisite Foundations (L4) sit on the LEFT and
+ * arrows flow left-to-right into Parent / Unlocked concepts up to the Horizon (L0) on the RIGHT.
  */
 export async function computeSchematicLayout(
   visibleNodes: XRayNode[],
@@ -42,33 +50,63 @@ export async function computeSchematicLayout(
   const ghostW = 156;
   const ghostH = 40;
 
-  const allChildren = [
-    ...ghostIn.map((g) => ({
-      id: g.id,
-      width: ghostW,
-      height: ghostH,
-      layoutOptions: { 'elk.layered.layering.layerConstraint': 'FIRST' },
-    })),
-    ...visibleNodes.map((n) => ({
-      id: n.id,
-      width: cardW,
-      height: cardH,
-    })),
+  const layerValues = visibleNodes
+    .map((n) => extractLayerIndex(n))
+    .filter((v): v is number => v !== null);
+  const useLayerPartitioning =
+    layerValues.length > 0 && layerValues.length === visibleNodes.length;
+  const maxLayer = useLayerPartitioning ? Math.max(...layerValues) : 4;
+
+  // In X-Ray IR v1, edge.source = parent (dependent) and edge.target = child (prerequisite).
+  // For educational progression (left -> right), prerequisites (ghostOut) enter on the LEFT (FIRST)
+  // and unlocked parents (ghostIn) exit on the RIGHT (LAST).
+  const allChildren: {
+    id: string;
+    width: number;
+    height: number;
+    layoutOptions?: Record<string, string>;
+  }[] = [
     ...ghostOut.map((g) => ({
       id: g.id,
       width: ghostW,
       height: ghostH,
-      layoutOptions: { 'elk.layered.layering.layerConstraint': 'LAST' },
+      layoutOptions: useLayerPartitioning
+        ? ({ 'elk.partitioning.partition': '0' } as Record<string, string>)
+        : ({ 'elk.layered.layering.layerConstraint': 'FIRST' } as Record<string, string>),
+    })),
+    ...visibleNodes.map((n) => {
+      const layer = extractLayerIndex(n);
+      const partition =
+        useLayerPartitioning && layer !== null
+          ? String(maxLayer - layer + (ghostOut.length > 0 ? 1 : 0))
+          : undefined;
+      return {
+        id: n.id,
+        width: cardW,
+        height: cardH,
+        ...(partition !== undefined
+          ? { layoutOptions: { 'elk.partitioning.partition': partition } as Record<string, string> }
+          : {}),
+      };
+    }),
+    ...ghostIn.map((g) => ({
+      id: g.id,
+      width: ghostW,
+      height: ghostH,
+      layoutOptions: useLayerPartitioning
+        ? ({ 'elk.partitioning.partition': String(maxLayer + (ghostOut.length > 0 ? 2 : 1)) } as Record<string, string>)
+        : ({ 'elk.layered.layering.layerConstraint': 'LAST' } as Record<string, string>),
     })),
   ];
 
   const validIds = new Set(allChildren.map((c) => c.id));
+  // Route edges from child/prerequisite (e.target) -> parent/unlocked concept (e.source)
   const elkEdges = edges
     .filter((e) => validIds.has(e.source) && validIds.has(e.target) && e.source !== e.target)
     .map((e) => ({
       id: e.id,
-      sources: [e.source],
-      targets: [e.target],
+      sources: [e.target],
+      targets: [e.source],
     }));
 
   const graph = {
@@ -77,6 +115,7 @@ export async function computeSchematicLayout(
       'elk.algorithm': 'layered',
       'elk.direction': 'RIGHT',
       'elk.edgeRouting': 'ORTHOGONAL',
+      ...(useLayerPartitioning ? { 'elk.partitioning.activate': 'true' } : {}),
       'elk.layered.spacing.nodeNodeBetweenLayers': '76',
       'elk.spacing.nodeNode': '30',
       'elk.spacing.edgeNode': '22',
@@ -119,10 +158,10 @@ export async function computeSchematicLayout(
       isGhost: isIn || isOut,
       ghostSide: isIn ? 'in' : isOut ? 'out' : undefined,
     });
-    minX = Math.min(minX, x0 - 24);
-    minY = Math.min(minY, y0 - 24);
-    maxX = Math.max(maxX, x0 + w + 24);
-    maxY = Math.max(maxY, y0 + h + 24);
+    minX = Math.min(minX, x0 - 54);
+    minY = Math.min(minY, y0 - 92);
+    maxX = Math.max(maxX, x0 + w + 54);
+    maxY = Math.max(maxY, y0 + h + 84);
   }
 
   const outEdges = new Map<string, RoutedEdge>();
