@@ -55,8 +55,8 @@ export default function App() {
     rev: number;
   } | null>(null);
 
-  // Interactive Instrument Toggles
-  const [tethersEnabled, setTethersEnabled] = useState<boolean>(true);
+  // Interactive Instrument Toggles (Tethers off by default for an uncluttered first-glance Schematic)
+  const [tethersEnabled, setTethersEnabled] = useState<boolean>(false);
   const [highlightDominators, setHighlightDominators] = useState<boolean>(true);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
